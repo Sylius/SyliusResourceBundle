@@ -51,9 +51,13 @@ final class FormFactory implements FormFactoryInterface
     }
 
     /**
-     * @param array<string, mixed> $formOptions
+     * The nested options can be lists (e.g. "constraints"), so their keys are not always strings.
      *
-     * @return array<string, mixed>
+     * @template TKey of array-key
+     *
+     * @param array<TKey, mixed> $formOptions
+     *
+     * @return array<TKey, mixed>
      */
     private function parseFormOptions(array $formOptions): array
     {
