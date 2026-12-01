@@ -19,6 +19,7 @@ use Sylius\Resource\Context\Context;
 use Sylius\Resource\Context\Option\RequestOption;
 use Sylius\Resource\Metadata\BulkDelete;
 use Sylius\Resource\Metadata\Create;
+use Sylius\Resource\Metadata\Delete;
 use Sylius\Resource\Metadata\ResourceMetadata;
 use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;
 use Sylius\Resource\Symfony\Session\Flash\FlashHelper;
@@ -186,6 +187,28 @@ final class FlashHelperTest extends TestCase
         $this->assertSame('Admin user was created successfully.', $session->getFlashBag()->all()['success'][0]);
     }
 
+    public function testItAddsSuccessFlashesWithTranslatedResourceInTheMessage(): void
+    {
+        $session = new Session();
+        $request = new Request();
+        $request->setSession($session);
+
+        $translator = $this->createTranslator([
+            'sylius.resource.create' => '%resource% was created successfully.',
+        ], [
+            'app.ui.promotion' => 'Cart promotion',
+        ]);
+
+        $flashHelper = new FlashHelper($translator);
+
+        $operation = (new Create())->withResource(new ResourceMetadata(alias: 'app.promotion', name: 'promotion', applicationName: 'app'));
+        $context = new Context(new RequestOption($request));
+
+        $flashHelper->addSuccessFlash($operation, $context);
+
+        $this->assertSame('Cart promotion was created successfully.', $session->getFlashBag()->all()['success'][0]);
+    }
+
     public function testItAddsSuccessFlashesWithHumanizedMessageAndPluralNameOnBulkOperation(): void
     {
         $session = new Session();
@@ -204,6 +227,28 @@ final class FlashHelperTest extends TestCase
         $flashHelper->addSuccessFlash($operation, $context);
 
         $this->assertSame('Admin users was removed successfully.', $session->getFlashBag()->all()['success'][0]);
+    }
+
+    public function testItAddsSuccessFlashesWithTranslatedResourceWithPluralNameInTheMessageOnBulkOperation(): void
+    {
+        $session = new Session();
+        $request = new Request();
+        $request->setSession($session);
+
+        $translator = $this->createTranslator([
+            'app.promotion.bulk_delete' => '%resources% was removed successfully.',
+        ], [
+            'app.ui.promotions' => 'Cart promotions',
+        ]);
+
+        $flashHelper = new FlashHelper($translator);
+
+        $operation = (new BulkDelete())->withResource(new ResourceMetadata(alias: 'app.promotion', name: 'promotion', pluralName: 'promotions', applicationName: 'app'));
+        $context = new Context(new RequestOption($request));
+
+        $flashHelper->addSuccessFlash($operation, $context);
+
+        $this->assertSame('Cart promotions was removed successfully.', $session->getFlashBag()->all()['success'][0]);
     }
 
     public function testItAddsErrorFlashesWithCustomMessage(): void
@@ -343,6 +388,68 @@ final class FlashHelperTest extends TestCase
         $this->assertSame('Cannot delete Dummy resource.', $session->getFlashBag()->all()['error'][0]);
     }
 
+    public function testItAddsErrorFlashesWithTheTranslatedMessageOfTheWriteException(): void
+    {
+        $session = new Session();
+        $request = new Request(attributes: ['error' => 'app.dummy.delete_error_has_children']);
+        $request->setSession($session);
+
+        $translator = $this->createTranslator([
+            'app.dummy.delete_error_has_children' => 'Cannot delete %resource%, it still has children.',
+            'app.dummy.delete_error' => 'Cannot delete %resource% resource!!',
+        ]);
+
+        $flashHelper = new FlashHelper($translator);
+
+        $operation = (new Delete())->withResource(new ResourceMetadata(alias: 'app.dummy', name: 'dummy', applicationName: 'app'));
+        $context = new Context(new RequestOption($request));
+
+        $flashHelper->addErrorFlash($operation, $context);
+
+        $this->assertSame('Cannot delete Dummy, it still has children.', $session->getFlashBag()->all()['error'][0]);
+    }
+
+    public function testItAddsErrorFlashesWithTheConventionalMessageWhenTheWriteExceptionMessageIsNotATranslationKey(): void
+    {
+        $session = new Session();
+        $request = new Request(attributes: ['error' => 'Cannot delete, the resource is in use.']);
+        $request->setSession($session);
+
+        $translator = $this->createTranslator([
+            'app.dummy.delete_error' => 'Cannot delete %resource% resource!!',
+        ]);
+
+        $flashHelper = new FlashHelper($translator);
+
+        $operation = (new Delete())->withResource(new ResourceMetadata(alias: 'app.dummy', name: 'dummy', applicationName: 'app'));
+        $context = new Context(new RequestOption($request));
+
+        $flashHelper->addErrorFlash($operation, $context);
+
+        $this->assertSame('Cannot delete Dummy resource!!', $session->getFlashBag()->all()['error'][0]);
+    }
+
+    public function testItDoesNotUseTheWriteExceptionMessageForSuccessFlashes(): void
+    {
+        $session = new Session();
+        $request = new Request(attributes: ['error' => 'app.dummy.delete_error_has_children']);
+        $request->setSession($session);
+
+        $translator = $this->createTranslator([
+            'app.dummy.delete_error_has_children' => 'Cannot delete %resource%, it still has children.',
+            'app.dummy.delete' => '%resource% was removed successfully.',
+        ]);
+
+        $flashHelper = new FlashHelper($translator);
+
+        $operation = (new Delete())->withResource(new ResourceMetadata(alias: 'app.dummy', name: 'dummy', applicationName: 'app'));
+        $context = new Context(new RequestOption($request));
+
+        $flashHelper->addSuccessFlash($operation, $context);
+
+        $this->assertSame('Dummy was removed successfully.', $session->getFlashBag()->all()['success'][0]);
+    }
+
     public function testItTranslatesFlashesFromEventWhenTranslatorIsNotABag(): void
     {
         $session = new Session();
@@ -417,17 +524,24 @@ final class FlashHelperTest extends TestCase
     }
 
     /**
-     * @param array<string, string> $translations
+     * @param array<string, string> $flashesTranslations
+     * @param array<string, string> $messagesTranslations
      */
-    private function createTranslator(array $translations = []): TranslatorInterface&TranslatorBagInterface
+    private function createTranslator(array $flashesTranslations = [], array $messagesTranslations = []): TranslatorInterface&TranslatorBagInterface
     {
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
 
-        foreach ($translations as $key => $translation) {
+        foreach ($flashesTranslations as $key => $translation) {
             $translator->addResource('array', [
                 $key => $translation,
             ], 'en', 'flashes');
+        }
+
+        foreach ($messagesTranslations as $key => $translation) {
+            $translator->addResource('array', [
+                $key => $translation,
+            ], 'en', 'messages');
         }
 
         return $translator;

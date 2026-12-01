@@ -17,13 +17,18 @@ final class ResourceMetadata
 {
     private ?Operations $operations;
 
+    /**
+     * @param array<string, string>|null $routeRequirements
+     */
     public function __construct(
         private ?string $alias = null,
         private ?string $section = null,
         private ?string $formType = null,
         private ?string $templatesDir = null,
         private ?string $routePrefix = null,
+        private ?array $routeRequirements = null,
         private ?string $routeCondition = null,
+        private ?int $routePriority = null,
         private ?string $name = null,
         private ?string $pluralName = null,
         private ?string $applicationName = null,
@@ -156,6 +161,25 @@ final class ResourceMetadata
         return $self;
     }
 
+    /**
+     * @return array<string, string>|null
+     */
+    public function getRouteRequirements(): ?array
+    {
+        return $this->routeRequirements;
+    }
+
+    /**
+     * @param array<string, string>|null $routeRequirements
+     */
+    public function withRouteRequirements(?array $routeRequirements): self
+    {
+        $self = clone $this;
+        $self->routeRequirements = $routeRequirements;
+
+        return $self;
+    }
+
     public function getRouteCondition(): ?string
     {
         return $this->routeCondition;
@@ -165,6 +189,19 @@ final class ResourceMetadata
     {
         $self = clone $this;
         $self->routeCondition = $routeCondition;
+
+        return $self;
+    }
+
+    public function getRoutePriority(): ?int
+    {
+        return $this->routePriority;
+    }
+
+    public function withRoutePriority(?int $routePriority): self
+    {
+        $self = clone $this;
+        $self->routePriority = $routePriority;
 
         return $self;
     }
