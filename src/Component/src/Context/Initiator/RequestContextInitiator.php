@@ -15,12 +15,16 @@ namespace Sylius\Resource\Context\Initiator;
 
 use Sylius\Resource\Context\Context;
 use Sylius\Resource\Context\Option\RequestOption;
+use Sylius\Resource\Context\Option\VariablesOption;
 use Symfony\Component\HttpFoundation\Request;
 
 final class RequestContextInitiator implements RequestContextInitiatorInterface
 {
     public function initializeContext(Request $request): Context
     {
-        return new Context(new RequestOption($request));
+        return new Context(
+            new RequestOption($request),
+            VariablesOption::fromRouteParameters($request->attributes->all('_route_params')),
+        );
     }
 }
