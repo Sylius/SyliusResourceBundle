@@ -20,6 +20,7 @@ use Sylius\Bundle\ResourceBundle\Doctrine\ORM\Form\Builder\DefaultFormBuilder as
 use Sylius\Bundle\ResourceBundle\EventListener\ORMMappedSuperClassSubscriber;
 use Sylius\Bundle\ResourceBundle\EventListener\ORMRepositoryClassSubscriber;
 use Sylius\Bundle\ResourceBundle\EventListener\ORMTranslatableListener as TranslatableListener;
+use Sylius\Resource\Doctrine\ORM\FieldGuesser\FieldGuesser;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();
@@ -49,6 +50,11 @@ return static function (ContainerConfigurator $container) {
 
     $services->alias(DefaultFormBuilderInterface::class, 'sylius.form_builder.default')
         ->private();
+
+    $services->set('sylius.doctrine.orm.field_guesser', FieldGuesser::class)
+        ->private()
+        ->args([service('doctrine')])
+        ->tag('sylius.resource.field_guesser', ['priority' => -100]);
 
     $services->set('sylius.doctrine.orm.container_repository_factory', ContainerRepositoryFactory::class)
         ->private()
