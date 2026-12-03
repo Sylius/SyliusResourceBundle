@@ -43,6 +43,34 @@ sylius_resource:
 
 Please note this configuration is not recommended for SEO.
 
+#### Default resource form
+
+The default form (`Sylius\Bundle\ResourceBundle\Form\Type\DefaultResourceType`, used when a resource has no form type)
+now renders Doctrine enum fields (`enumType` mapping) with an `EnumType`. Before, they could not be rendered nor submitted.
+
+A better default form, built with the new field guessers, can be enabled. It is opt-in, as it changes the rendered fields,
+and will be enabled by default in 2.0:
+
+```yaml
+# config/packages/sylius_resource.yaml
+sylius_resource:
+    default_form:
+        field_guessing: true
+```
+
+With this option:
+
+* date, datetime and time fields use the `single_text` widget (with the right `input` option for immutable types);
+* enums use an `EnumType`;
+* relations are labelled with `__toString()`, else the first readable `name`, `title`, `label` or `code` property, else `id`;
+* inverse-side relations (one-to-many, `mappedBy` side), json, simple_array and binary fields are not added anymore,
+  as their changes could not be persisted;
+* labels use the `<app>.form.<resource>.<field>` or `<app>.ui.<field>` translation key when it exists
+  (e.g. `app.form.book.published_at` or `app.ui.published_at`), else the humanized field name as before.
+
+`Sylius\Bundle\ResourceBundle\Form\Builder\DefaultFormBuilderInterface` has been moved to
+`Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface`. The old name is kept as an alias.
+
 ## UPGRADE FOR `1.14.x`
 
 ### FROM `1.14.1` to `1.14.2`

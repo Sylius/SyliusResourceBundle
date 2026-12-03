@@ -1339,12 +1339,6 @@ parameters:
 			path: src/Bundle/ExpressionLanguage/ExpressionLanguage.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\Builder\\DefaultFormBuilderInterface\:\:build\(\) has parameter \$options with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Bundle/Form/Builder/DefaultFormBuilderInterface.php
-
-		-
 			message: '#^Class Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\CollectionToStringTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1

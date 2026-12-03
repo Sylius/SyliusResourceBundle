@@ -21,10 +21,15 @@ use Sylius\Bundle\ResourceBundle\Form\Extension\HttpFoundation\HttpFoundationReq
 use Sylius\Bundle\ResourceBundle\Form\Type\DefaultResourceType;
 use Sylius\Bundle\ResourceBundle\Form\Type\DefaultResourceType as DefaultResourceTypeInterface;
 use Sylius\Component\Registry\ServiceRegistry;
+use Sylius\Resource\FieldGuesser\ChainFieldGuesser;
+use Sylius\Resource\FieldGuesser\FieldGuesserInterface;
+use Sylius\Resource\FieldGuesser\LabelPropertyGuesser;
+use Sylius\Resource\FieldGuesser\LabelPropertyGuesserInterface;
 use Sylius\Resource\Generator\RandomnessGenerator;
 use Sylius\Resource\Generator\RandomnessGeneratorInterface;
 use Sylius\Resource\Metadata\Registry;
 use Sylius\Resource\Metadata\RegistryInterface;
+use Sylius\Resource\Symfony\Form\Builder\FieldGuessingFormBuilder;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();
@@ -91,6 +96,26 @@ return static function (ContainerConfigurator $container) {
 
     $services->alias(DefaultResourceTypeInterface::class, 'sylius.form.type.default');
 
+    $services->set('sylius.resource.field_guesser', ChainFieldGuesser::class)
+        ->private()
+        ->args([tagged_iterator('sylius.resource.field_guesser')]);
+
+    $services->alias(FieldGuesserInterface::class, 'sylius.resource.field_guesser');
+
+    $services->set('sylius.resource.label_property_guesser', LabelPropertyGuesser::class)
+        ->private();
+
+    $services->alias(LabelPropertyGuesserInterface::class, 'sylius.resource.label_property_guesser');
+
+    // Registered as the default form builder of the drivers when "sylius_resource.default_form.field_guessing" is enabled
+    $services->set('sylius.form_builder.field_guessing', FieldGuessingFormBuilder::class)
+        ->private()
+        ->args([
+            service('sylius.resource.field_guesser'),
+            service('sylius.resource.label_property_guesser'),
+            service('translator')->nullOnInvalid(),
+        ]);
+
     $services->set('sylius.registry.resource_repository', ServiceRegistry::class)
         ->private()
         ->args([
@@ -101,7 +126,7 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.registry.form_builder', ServiceRegistry::class)
         ->private()
         ->args([
-            'Sylius\Bundle\ResourceBundle\Form\Builder\DefaultFormBuilderInterface',
+            'Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface',
             'form builder',
         ]);
 };

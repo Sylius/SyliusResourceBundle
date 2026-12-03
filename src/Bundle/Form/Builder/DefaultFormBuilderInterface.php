@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Form\Builder;
 
-use Sylius\Resource\Metadata\MetadataInterface;
-use Symfony\Component\Form\FormBuilderInterface;
+\interface_exists(\Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface::class);
 
-interface DefaultFormBuilderInterface
-{
-    public function build(MetadataInterface $metadata, FormBuilderInterface $formBuilder, array $options): void;
+if (false) {
+    interface DefaultFormBuilderInterface extends \Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface
+    {
+    }
 }

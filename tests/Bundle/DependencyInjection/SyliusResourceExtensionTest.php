@@ -276,6 +276,28 @@ final class SyliusResourceExtensionTest extends AbstractExtensionTestCase
         $this->assertSame('sylius.metadata.path_segment_name_generator.underscore', $this->container->getAlias('sylius.path_segment_name_generator')->__toString());
     }
 
+    /** @test */
+    public function it_keeps_the_doctrine_orm_default_form_builder_by_default(): void
+    {
+        $this->load(['drivers' => ['doctrine/orm']]);
+
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius.form_builder.default', 'sylius.default_resource_form.builder', ['type' => 'doctrine/orm']);
+        $this->assertFalse($this->container->getDefinition('sylius.form_builder.field_guessing')->hasTag('sylius.default_resource_form.builder'));
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius.doctrine.orm.field_guesser', 'sylius.resource.field_guesser', ['priority' => -100]);
+    }
+
+    /** @test */
+    public function it_uses_the_field_guessing_default_form_builder_when_enabled(): void
+    {
+        $this->load([
+            'drivers' => ['doctrine/orm'],
+            'default_form' => ['field_guessing' => true],
+        ]);
+
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius.form_builder.field_guessing', 'sylius.default_resource_form.builder', ['type' => 'doctrine/orm']);
+        $this->assertFalse($this->container->getDefinition('sylius.form_builder.default')->hasTag('sylius.default_resource_form.builder'));
+    }
+
     protected function getContainerExtensions(): array
     {
         $this->setParameter('kernel.bundles', []);

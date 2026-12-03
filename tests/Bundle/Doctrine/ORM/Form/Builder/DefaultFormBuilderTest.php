@@ -19,9 +19,17 @@ use Doctrine\ORM\Mapping\ClassMetadata;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ResourceBundle\Doctrine\ORM\Form\Builder\DefaultFormBuilder;
-use Sylius\Bundle\ResourceBundle\Form\Builder\DefaultFormBuilderInterface;
+use Sylius\Resource\Metadata\Metadata;
 use Sylius\Resource\Metadata\MetadataInterface;
+use Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface;
+use Sylius\Resource\Tests\Dummy\FieldGuesser\Book;
+use Sylius\Resource\Tests\Dummy\FieldGuesser\BookStatus;
+use Sylius\Resource\Tests\Dummy\FieldGuesser\SingleManagerRegistry;
+use Symfony\Bridge\Doctrine\Form\DoctrineOrmExtension;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
+use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\Forms;
 
 final class DefaultFormBuilderTest extends TestCase
 {
@@ -266,5 +274,29 @@ final class DefaultFormBuilderTest extends TestCase
         ;
 
         $this->defaultFormBuilder->build($this->metadataMock, $this->formBuilderMock, []);
+    }
+
+    public function testUsesEnumTypeForEnumFields(): void
+    {
+        $managerRegistry = new SingleManagerRegistry();
+        $formBuilder = Forms::createFormFactoryBuilder()
+            ->addExtension(new DoctrineOrmExtension($managerRegistry))
+            ->getFormFactory()
+            ->createBuilder(FormType::class, null, ['data_class' => Book::class])
+        ;
+
+        (new DefaultFormBuilder($managerRegistry->getEntityManager()))->build(
+            Metadata::fromAliasAndConfiguration('app.book', ['driver' => 'doctrine/orm', 'classes' => ['model' => Book::class]]),
+            $formBuilder,
+            [],
+        );
+
+        $form = $formBuilder->getForm();
+
+        $this->assertInstanceOf(EnumType::class, $form->get('status')->getConfig()->getType()->getInnerType());
+        $this->assertSame(BookStatus::class, $form->get('status')->getConfig()->getOption('class'));
+        $this->assertTrue($form->get('status')->getConfig()->getOption('required'));
+        $this->assertInstanceOf(EnumType::class, $form->get('previousStatus')->getConfig()->getType()->getInnerType());
+        $this->assertFalse($form->get('previousStatus')->getConfig()->getOption('required'));
     }
 }

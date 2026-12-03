@@ -24,6 +24,7 @@ use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
 use Sylius\Component\Resource\Factory\FactoryInterface as LegacyFactoryInterface;
 use Sylius\Resource\Factory\Factory;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Resource\FieldGuesser\FieldGuesserInterface;
 use Sylius\Resource\Metadata\AsOperationMutator;
 use Sylius\Resource\Metadata\AsResource;
 use Sylius\Resource\Metadata\AsResourceMutator;
@@ -94,6 +95,10 @@ final class SyliusResourceExtension extends Extension implements PrependExtensio
         $this->autoRegisterResources($config, $container);
 
         $this->loadPersistence($config['drivers'], $config['resources'], $loader, $container);
+
+        if ($config['default_form']['field_guessing']) {
+            $this->enableDefaultFormFieldGuessing($container);
+        }
         $this->loadResources($config['resources'], $container);
 
         $container->registerAttributeForAutoconfiguration(AsResource::class, static function (ChildDefinition $definition): void {
@@ -152,11 +157,28 @@ final class SyliusResourceExtension extends Extension implements PrependExtensio
             ->addTag('sylius.twig_context_factory')
         ;
 
+        $container->registerForAutoconfiguration(FieldGuesserInterface::class)
+            ->addTag('sylius.resource.field_guesser')
+        ;
+
         $container->addObjectResource(Metadata::class);
         $container->addObjectResource(DriverProvider::class);
         $container->addObjectResource(DoctrineORMDriver::class);
         $container->addObjectResource(DoctrineODMDriver::class);
         $container->addObjectResource(DoctrinePHPCRDriver::class);
+    }
+
+    /**
+     * Replaces the Doctrine ORM default form builder with the one based on the field guessers.
+     */
+    private function enableDefaultFormFieldGuessing(ContainerBuilder $container): void
+    {
+        if (!$container->hasDefinition('sylius.form_builder.default')) {
+            return;
+        }
+
+        $container->getDefinition('sylius.form_builder.default')->clearTag('sylius.default_resource_form.builder');
+        $container->getDefinition('sylius.form_builder.field_guessing')->addTag('sylius.default_resource_form.builder', ['type' => SyliusResourceBundle::DRIVER_DOCTRINE_ORM]);
     }
 
     public function getConfiguration(array $config, ContainerBuilder $container): Configuration
