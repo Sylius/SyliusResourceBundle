@@ -37,6 +37,11 @@ final class SingleManagerRegistry implements ManagerRegistry
 
         if (\PHP_VERSION_ID >= 80400 && method_exists($configuration, 'enableNativeLazyObjects')) {
             $configuration->enableNativeLazyObjects(true);
+        } else {
+            // Proxies are generated on demand, only when an association is loaded lazily
+            $configuration->setProxyDir(sys_get_temp_dir() . '/sylius_resource_field_guesser_proxies');
+            $configuration->setProxyNamespace('Sylius\Resource\Tests\Dummy\FieldGuesser\Proxies');
+            $configuration->setAutoGenerateProxyClasses(true);
         }
 
         $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true], $configuration);
