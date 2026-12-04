@@ -13,116 +13,127 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Tests\Grid\View;
 
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Controller\ParametersParserInterface;
+use Sylius\Bundle\ResourceBundle\Controller\Parameters as RequestParameters;
+use Sylius\Bundle\ResourceBundle\Controller\ParametersParser;
 use Sylius\Bundle\ResourceBundle\Controller\RequestConfiguration;
-use Sylius\Bundle\ResourceBundle\Grid\View\ResourceGridView;
+use Sylius\Bundle\ResourceBundle\Grid\Parser\LegacyGridExpressionParser;
 use Sylius\Bundle\ResourceBundle\Grid\View\ResourceGridViewFactory;
 use Sylius\Bundle\ResourceBundle\Grid\View\ResourceGridViewFactoryInterface;
 use Sylius\Component\Grid\Data\DataProviderInterface;
 use Sylius\Component\Grid\Definition\Grid;
+use Sylius\Component\Grid\ExpressionLanguage\ExpressionEvaluator;
+use Sylius\Component\Grid\ExpressionLanguage\VariablesCollectionAggregate;
 use Sylius\Component\Grid\Parameters;
+use Sylius\Resource\Metadata\Metadata;
 use Sylius\Resource\Metadata\MetadataInterface;
+use Symfony\Component\DependencyInjection\Container;
+use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\HttpFoundation\Request;
 
 final class ResourceGridViewFactoryTest extends TestCase
 {
-    private const DRIVER_CONFIG_BEFORE = [
-        'repository' => [
-            'method' => 'createByCustomerQueryBuilder',
-            'arguments' => ['$customerId'],
-        ],
-    ];
-
-    private const DRIVER_CONFIG_AFTER = [
-        'repository' => [
-            'method' => 'createByCustomerQueryBuilder',
-            'arguments' => [5],
-        ],
-    ];
-
-    private const GRID_DATA = ['foo', 'bar'];
-
-    /** @var DataProviderInterface&MockObject */
-    private DataProviderInterface $dataProvider;
-
-    /** @var ParametersParserInterface&MockObject */
-    private ParametersParserInterface $parametersParser;
-
-    private ResourceGridViewFactory $factory;
+    private MetadataInterface $metadata;
 
     protected function setUp(): void
     {
-        $this->dataProvider = $this->createMock(DataProviderInterface::class);
-        $this->parametersParser = $this->createMock(ParametersParserInterface::class);
-        $this->factory = new ResourceGridViewFactory($this->dataProvider, $this->parametersParser);
+        $this->metadata = Metadata::fromAliasAndConfiguration('app.order', [
+            'driver' => 'doctrine/orm',
+            'classes' => ['model' => 'App\\Order'],
+        ]);
     }
 
     public function testItImplementsResourceGridViewFactoryInterface(): void
     {
-        $this->assertInstanceOf(ResourceGridViewFactoryInterface::class, $this->factory);
+        $this->assertInstanceOf(ResourceGridViewFactoryInterface::class, $this->createFactory($this->createDataProvider()));
     }
 
-    public function testItUsesDataProviderToCreateAViewWithDataAndDefinition(): void
+    public function testItUsesDataProviderToCreateAViewWithDataAndResolvedDefinition(): void
     {
         $parameters = new Parameters();
-        $resourceMetadata = $this->createMock(MetadataInterface::class);
-        $request = $this->createMock(Request::class);
-        $requestConfiguration = $this->createConfiguredMock(RequestConfiguration::class, [
-            'getRequest' => $request,
+        $requestConfiguration = $this->createRequestConfiguration(['customerId' => 5]);
+        $grid = $this->createOrderGrid(['$customerId']);
+        $gridView = $this->createFactory($this->createDataProvider())->create($grid, $parameters, $this->metadata, $requestConfiguration);
+
+        $this->assertSame($gridView->getDefinition(), $gridView->getData());
+        $this->assertSame(
+            ['repository' => ['method' => 'createByCustomerQueryBuilder', 'arguments' => [5]]],
+            $gridView->getDefinition()->getDriverConfiguration(),
+        );
+        $this->assertSame($parameters, $gridView->getParameters());
+        $this->assertSame($this->metadata, $gridView->getMetadata());
+        $this->assertSame($requestConfiguration, $gridView->getRequestConfiguration());
+    }
+
+    public function testItEvaluatesTheExpressionsOfTheDriverConfigurationWithTheRequestValues(): void
+    {
+        $grid = $this->createOrderGrid(['$customerId', "@=variables['customerId'] + 1"]);
+
+        $gridView = $this->createFactory($this->createDataProvider(), $this->createExpressionParser())
+            ->create($grid, new Parameters(), $this->metadata, $this->createRequestConfiguration(['customerId' => 5]))
+        ;
+
+        $this->assertSame(
+            ['repository' => ['method' => 'createByCustomerQueryBuilder', 'arguments' => [5, 6]]],
+            $gridView->getDefinition()->getDriverConfiguration(),
+        );
+    }
+
+    public function testItDoesNotChangeTheGivenGridSoItCanBeRenderedAgainWithOtherValues(): void
+    {
+        $grid = $this->createOrderGrid(['$customerId', "@=variables['customerId'] + 1"]);
+        $factory = $this->createFactory($this->createDataProvider(), $this->createExpressionParser());
+
+        $firstGridView = $factory->create($grid, new Parameters(), $this->metadata, $this->createRequestConfiguration(['customerId' => 5]));
+        $secondGridView = $factory->create($grid, new Parameters(), $this->metadata, $this->createRequestConfiguration(['customerId' => 7]));
+
+        $this->assertSame(
+            ['repository' => ['method' => 'createByCustomerQueryBuilder', 'arguments' => ['$customerId', "@=variables['customerId'] + 1"]]],
+            $grid->getDriverConfiguration(),
+        );
+        $this->assertSame([5, 6], $firstGridView->getDefinition()->getDriverConfiguration()['repository']['arguments']);
+        $this->assertSame([7, 8], $secondGridView->getDefinition()->getDriverConfiguration()['repository']['arguments']);
+    }
+
+    /** @param list<mixed> $arguments */
+    private function createOrderGrid(array $arguments): Grid
+    {
+        return Grid::fromCodeAndDriverConfiguration('app_order', 'doctrine/orm', [
+            'repository' => [
+                'method' => 'createByCustomerQueryBuilder',
+                'arguments' => $arguments,
+            ],
         ]);
-        $grid = $this->createGridMock();
-
-        $this->configureParametersParser($request);
-        $this->configureDataProvider($grid, $parameters);
-
-        $result = $this->factory->create($grid, $parameters, $resourceMetadata, $requestConfiguration);
-
-        $this->assertResourceGridView($result, $grid, $parameters, $resourceMetadata, $requestConfiguration);
     }
 
-    private function createGridMock(): Grid&MockObject
+    /** @param array<string, mixed> $attributes */
+    private function createRequestConfiguration(array $attributes): RequestConfiguration
     {
-        return $this->createConfiguredMock(Grid::class, [
-            'getDriverConfiguration' => self::DRIVER_CONFIG_BEFORE,
-        ]);
+        return new RequestConfiguration($this->metadata, new Request(attributes: $attributes), new RequestParameters());
     }
 
-    private function configureParametersParser(Request $request): void
+    private function createFactory(DataProviderInterface $dataProvider, ?LegacyGridExpressionParser $expressionParser = null): ResourceGridViewFactory
     {
-        $this->parametersParser->expects($this->once())
-            ->method('parseRequestValues')
-            ->with(self::DRIVER_CONFIG_BEFORE, $request)
-            ->willReturn(self::DRIVER_CONFIG_AFTER);
+        return new ResourceGridViewFactory(
+            $dataProvider,
+            new ParametersParser(new Container(), new ExpressionLanguage()),
+            $expressionParser,
+        );
     }
 
-    private function configureDataProvider(Grid&MockObject $grid, Parameters $parameters): void
+    private function createExpressionParser(): LegacyGridExpressionParser
     {
-        /** @var MockObject $gridMock */
-        $gridMock = $grid;
-        $gridMock->expects($this->once())
-            ->method('setDriverConfiguration')
-            ->with(self::DRIVER_CONFIG_AFTER);
-
-        $this->dataProvider->expects($this->once())
-            ->method('getData')
-            ->with($grid, $parameters)
-            ->willReturn(self::GRID_DATA);
+        return new LegacyGridExpressionParser(new ExpressionEvaluator(new ExpressionLanguage(), new VariablesCollectionAggregate()));
     }
 
-    private function assertResourceGridView(
-        ResourceGridView $result,
-        Grid $grid,
-        Parameters $parameters,
-        MetadataInterface $resourceMetadata,
-        RequestConfiguration $requestConfiguration,
-    ): void {
-        $this->assertInstanceOf(ResourceGridView::class, $result);
-        $this->assertSame(self::GRID_DATA, $result->getData());
-        $this->assertSame($grid, $result->getDefinition());
-        $this->assertSame($parameters, $result->getParameters());
-        $this->assertSame($resourceMetadata, $result->getMetadata());
-        $this->assertSame($requestConfiguration, $result->getRequestConfiguration());
+    /** Returns the grid it is given as data, to check which grid the view's data comes from */
+    private function createDataProvider(): DataProviderInterface
+    {
+        return new class() implements DataProviderInterface {
+            public function getData(Grid $grid, Parameters $parameters): Grid
+            {
+                return $grid;
+            }
+        };
     }
 }
