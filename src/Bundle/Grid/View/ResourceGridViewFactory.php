@@ -57,8 +57,10 @@ final class ResourceGridViewFactory implements ResourceGridViewFactoryInterface
             $driverConfiguration = $this->expressionParser->parseExpressions($driverConfiguration, $variables);
         }
 
-        $grid->setDriverConfiguration($driverConfiguration);
+        // Resolves a clone: the given grid may be shared, and must keep its unresolved configuration for the next renders
+        $resolvedGrid = clone $grid;
+        $resolvedGrid->setDriverConfiguration($driverConfiguration);
 
-        return new ResourceGridView($this->dataProvider->getData($grid, $parameters), $grid, $parameters, $metadata, $requestConfiguration);
+        return new ResourceGridView($this->dataProvider->getData($resolvedGrid, $parameters), $resolvedGrid, $parameters, $metadata, $requestConfiguration);
     }
 }
