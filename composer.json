@@ -70,7 +70,7 @@
         "phpunit/phpunit": "^10.0",
         "rector/rector": "^2.0",
         "sylius-labs/coding-standard": "^4.4",
-        "sylius/grid-bundle": "^1.13 || ^1.15@alpha",
+        "sylius/grid-bundle": "^1.17@dev",
         "symfony/browser-kit": "^6.4 || ^7.4 || ^8.0",
         "symfony/console": "^6.4 || ^7.4 || ^8.0",
         "symfony/css-selector": "^6.4 || ^7.4 || ^8.0",

@@ -194,7 +194,7 @@ jobs:
                     composer remove sylius/grid-bundle --no-scripts --dev
                     (cd tests/Application && bin/console cache:clear --env=test_without_twig)
                     (cd tests/Application && bin/console lint:container --env=test_without_twig)
-                    composer require "sylius/grid-bundle: ^1.13 || ^1.15@alpha" --no-scripts --dev
+                    composer require "sylius/grid-bundle: ^1.17@dev" --no-scripts --dev
 
     tests_with_skeleton:
         runs-on: ubuntu-latest
