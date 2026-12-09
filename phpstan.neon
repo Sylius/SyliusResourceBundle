@@ -156,6 +156,14 @@ parameters:
         -
             message: '#If condition is always false#'
             path: src/Bundle/Event/ResourceControllerEvent.php
+        # Same for DefaultFormBuilderInterface, aliased in src/Component/src/Symfony/Form/Builder/DefaultFormBuilderInterface.php
+        -
+            message: '#If condition is always false#'
+            path: src/Bundle/Form/Builder/DefaultFormBuilderInterface.php
+        # The alias guard checks both class_exists() and interface_exists(), see Sylius/SyliusResourceBundle#1184
+        -
+            identifier: function.impossibleType
+            path: src/Component/src/Symfony/Form/Builder/DefaultFormBuilderInterface.php
         # Symfony <7.4 - TreeBuilder and ArrayNodeDefinition are not generic in Symfony < 7.4
         # but are generic in Symfony 7.4+. We use generics for better type safety in newer versions.
         - message: '#^PHPDoc tag .+ is not generic\.$#'
