@@ -135,6 +135,6 @@ trait TranslatableTrait
     abstract protected function createTranslation(): TranslationInterface;
 }
 
-if (!class_exists(\Sylius\Component\Resource\Model\TranslatableTrait::class, false)) {
+if (!class_exists(\Sylius\Component\Resource\Model\TranslatableTrait::class, false) && !trait_exists(\Sylius\Component\Resource\Model\TranslatableTrait::class, false)) {
     class_alias(TranslatableTrait::class, \Sylius\Component\Resource\Model\TranslatableTrait::class);
 }

@@ -60,6 +60,6 @@ interface MetadataInterface
     public function getPermissionCode(string $permissionName): string;
 }
 
-if (!class_exists(\Sylius\Component\Resource\Metadata\MetadataInterface::class, false)) {
+if (!class_exists(\Sylius\Component\Resource\Metadata\MetadataInterface::class, false) && !interface_exists(\Sylius\Component\Resource\Metadata\MetadataInterface::class, false)) {
     class_alias(MetadataInterface::class, \Sylius\Component\Resource\Metadata\MetadataInterface::class);
 }
