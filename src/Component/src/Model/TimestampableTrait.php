@@ -42,6 +42,6 @@ trait TimestampableTrait
     }
 }
 
-if (!class_exists(\Sylius\Component\Resource\Model\TimestampableTrait::class, false)) {
+if (!class_exists(\Sylius\Component\Resource\Model\TimestampableTrait::class, false) && !trait_exists(\Sylius\Component\Resource\Model\TimestampableTrait::class, false)) {
     class_alias(TimestampableTrait::class, \Sylius\Component\Resource\Model\TimestampableTrait::class);
 }
