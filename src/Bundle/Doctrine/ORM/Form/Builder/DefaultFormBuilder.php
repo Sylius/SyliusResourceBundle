@@ -16,8 +16,9 @@ namespace Sylius\Bundle\ResourceBundle\Doctrine\ORM\Form\Builder;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Sylius\Bundle\ResourceBundle\Form\Builder\DefaultFormBuilderInterface;
 use Sylius\Resource\Metadata\MetadataInterface;
+use Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Webmozart\Assert\Assert;
 
@@ -58,6 +59,18 @@ class DefaultFormBuilder implements DefaultFormBuilderInterface
             }
 
             if (in_array($fieldName, ['createdAt', 'updatedAt'], true)) {
+                continue;
+            }
+
+            // Symfony does not guess enum types: without it, the field cannot be rendered nor submitted
+            $enumClass = $classMetadata->fieldMappings[$fieldName]['enumType'] ?? null;
+
+            if (null !== $enumClass) {
+                $formBuilder->add($fieldName, EnumType::class, [
+                    'class' => $enumClass,
+                    'required' => !$classMetadata->isNullable($fieldName),
+                ]);
+
                 continue;
             }
 
