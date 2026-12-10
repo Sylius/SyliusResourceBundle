@@ -27,10 +27,12 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.storage.session', SessionStorage::class)
         ->args([service('request_stack')]);
 
+    $services->alias('sylius_resource.storage.session', 'sylius.storage.session');
     $services->alias(SessionStorageInterface::class, 'sylius.storage.session');
 
     $services->set('sylius.storage.cookie', CookieStorage::class)
         ->tag('kernel.event_subscriber');
 
+    $services->alias('sylius_resource.storage.cookie', 'sylius.storage.cookie');
     $services->alias(CookieStorageInterface::class, 'sylius.storage.cookie');
 };

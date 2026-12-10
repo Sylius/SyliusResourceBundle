@@ -65,6 +65,8 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('routing.route_loader');
 
+    $services->alias('sylius_resource.routing.loader.crud_routes_attributes', 'sylius.routing.loader.crud_routes_attributes')
+        ->private();
     $services->alias(CrudRoutesAttributesLoader::class, 'sylius.routing.loader.crud_routes_attributes')
         ->private();
 
@@ -84,13 +86,17 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.routing.factory.operation_route_name_factory', OperationRouteNameFactory::class)
         ->private();
 
+    $services->alias('sylius_resource.routing.factory.operation_route_name_factory', 'sylius.routing.factory.operation_route_name_factory')
+        ->private();
     $services->alias(OperationRouteNameFactoryInterface::class, 'sylius.routing.factory.operation_route_name_factory');
 
     $services->set('sylius.routing.factory.operation_route_path_factory.default', OperationRoutePathFactory::class)
         ->private();
 
+    $services->alias('sylius_resource.routing.factory.operation_route_path_factory.default', 'sylius.routing.factory.operation_route_path_factory.default')
+        ->private();
     $services->alias('sylius.routing.factory.operation_route_path_factory', 'sylius.routing.factory.operation_route_path_factory.default');
-
+    $services->alias('sylius_resource.routing.factory.operation_route_path_factory', 'sylius.routing.factory.operation_route_path_factory');
     $services->alias(OperationRoutePathFactoryInterface::class, 'sylius.routing.factory.operation_route_path_factory');
 
     $services->set('sylius.routing.factory.operation_route_path_factory.collection', CollectionOperationRoutePathFactory::class)
@@ -101,6 +107,8 @@ return static function (ContainerConfigurator $container) {
         ])
     ;
 
+    $services->alias('sylius_resource.routing.factory.operation_route_path_factory.collection', 'sylius.routing.factory.operation_route_path_factory.collection');
+
     $services->set('sylius.routing.factory.operation_route_path_factory.create', CreateOperationRoutePathFactory::class)
         ->decorate('sylius.routing.factory.operation_route_path_factory.default', null, -50)
         ->args([
@@ -109,12 +117,16 @@ return static function (ContainerConfigurator $container) {
         ])
     ;
 
+    $services->alias('sylius_resource.routing.factory.operation_route_path_factory.create', 'sylius.routing.factory.operation_route_path_factory.create');
+
     $services->set('sylius.routing.factory.operation_route_path_factory.bulk_operation', BulkOperationRoutePathFactory::class)
         ->decorate('sylius.routing.factory.operation_route_path_factory.default', null, -40)
         ->args([
             service('.inner'),
             service('sylius.path_segment_name_generator'),
         ]);
+
+    $services->alias('sylius_resource.routing.factory.operation_route_path_factory.bulk_operation', 'sylius.routing.factory.operation_route_path_factory.bulk_operation');
 
     $services->set('sylius.routing.factory.operation_route_path_factory.update', UpdateOperationRoutePathFactory::class)
         ->decorate('sylius.routing.factory.operation_route_path_factory.default', null, -30)
@@ -124,6 +136,8 @@ return static function (ContainerConfigurator $container) {
         ])
     ;
 
+    $services->alias('sylius_resource.routing.factory.operation_route_path_factory.update', 'sylius.routing.factory.operation_route_path_factory.update');
+
     $services->set('sylius.routing.factory.operation_route_path_factory.delete', DeleteOperationRoutePathFactory::class)
         ->decorate('sylius.routing.factory.operation_route_path_factory.default', null, -20)
         ->args([
@@ -131,6 +145,8 @@ return static function (ContainerConfigurator $container) {
             service('sylius.path_segment_name_generator'),
         ])
     ;
+
+    $services->alias('sylius_resource.routing.factory.operation_route_path_factory.delete', 'sylius.routing.factory.operation_route_path_factory.delete');
 
     $services->set('sylius.routing.factory.operation_route_path_factory.show', ShowOperationRoutePathFactory::class)
         ->decorate('sylius.routing.factory.operation_route_path_factory.default', null, -10)
@@ -140,9 +156,13 @@ return static function (ContainerConfigurator $container) {
         ])
     ;
 
+    $services->alias('sylius_resource.routing.factory.operation_route_path_factory.show', 'sylius.routing.factory.operation_route_path_factory.show');
+
     $services->set('sylius.routing.factory.route_attributes', RouteAttributesFactory::class)
         ->private();
 
+    $services->alias('sylius_resource.routing.factory.route_attributes', 'sylius.routing.factory.route_attributes')
+        ->private();
     $services->alias(RouteAttributesFactoryInterface::class, 'sylius.routing.factory.route_attributes');
 
     $services->set('sylius.routing.factory.attributes_operation_route', AttributesOperationRouteFactory::class)
@@ -165,6 +185,8 @@ return static function (ContainerConfigurator $container) {
             param('sylius.routing_path_bc_layer'),
         ]);
 
+    $services->alias('sylius_resource.routing.factory.operation_route', 'sylius.routing.factory.operation_route')
+        ->private();
     $services->alias(OperationRouteFactoryInterface::class, 'sylius.routing.factory.operation_route');
 
     $services->set('sylius.routing.redirect_handler', RedirectHandler::class)
@@ -175,5 +197,6 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.filter_storage')->nullOnInvalid(),
         ]);
 
+    $services->alias('sylius_resource.routing.redirect_handler', 'sylius.routing.redirect_handler');
     $services->alias(RedirectHandlerInterface::class, 'sylius.routing.redirect_handler');
 };

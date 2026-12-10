@@ -22,6 +22,7 @@ return static function (ContainerConfigurator $container) {
 
     $services->set('sylius.context.initiator.request_context', RequestContextInitiator::class);
 
+    $services->alias('sylius_resource.context.initiator.request_context', 'sylius.context.initiator.request_context');
     $services->alias(RequestContextInitiatorInterface::class, 'sylius.context.initiator.request_context');
 
     $services->set('sylius.context.initiator.legacy_request_context', LegacyRequestContextInitiator::class)
@@ -32,4 +33,6 @@ return static function (ContainerConfigurator $container) {
             service('.inner'),
             service('sylius.expression_language.vars_resolver.metadata'),
         ]);
+
+    $services->alias('sylius_resource.context.initiator.legacy_request_context', 'sylius.context.initiator.legacy_request_context');
 };

@@ -19,4 +19,6 @@ return static function (ContainerConfigurator $container) {
     $services = $container->services();
 
     $services->set('sylius.repository_argument_resolver.request', RepositoryArgumentResolver::class);
+
+    $services->alias('sylius_resource.repository_argument_resolver.request', 'sylius.repository_argument_resolver.request');
 };

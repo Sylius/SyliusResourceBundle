@@ -29,5 +29,6 @@ final class UnregisterHateoasDefinitionsPass implements CompilerPassInterface
         }
 
         $container->removeDefinition('sylius.resource_controller.pagerfanta_representation_factory');
+        $container->removeAlias('sylius_resource.controller.pagerfanta_representation_factory');
     }
 }

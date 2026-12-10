@@ -25,9 +25,13 @@ return static function (ContainerConfigurator $container) {
         ])
     ;
 
+    $services->alias('sylius_resource.metadata.path_segment_name_generator.underscore', 'sylius.metadata.path_segment_name_generator.underscore');
+
     $services->set('sylius.metadata.path_segment_name_generator.dash', DashPathSegmentNameGenerator::class)
         ->args([
             service('sylius.metadata.inflector'),
         ])
     ;
+
+    $services->alias('sylius_resource.metadata.path_segment_name_generator.dash', 'sylius.metadata.path_segment_name_generator.dash');
 };

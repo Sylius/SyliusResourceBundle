@@ -107,6 +107,9 @@ final class RegisterStateMachinePassTest extends AbstractCompilerPassTestCase
         $this->assertContainerBuilderHasService('sylius.resource_controller.state_machine', StateMachine::class);
         $this->assertContainerBuilderHasService('sylius.resource_controller.state_machine.winzou', StateMachine::class);
         $this->assertContainerBuilderHasService('sylius.resource_controller.state_machine.symfony', Workflow::class);
+        $this->assertContainerBuilderHasAlias('sylius_resource.controller.state_machine', 'sylius.resource_controller.state_machine');
+        $this->assertContainerBuilderHasAlias('sylius_resource.controller.state_machine.winzou', 'sylius.resource_controller.state_machine.winzou');
+        $this->assertContainerBuilderHasAlias('sylius_resource.controller.state_machine.symfony', 'sylius.resource_controller.state_machine.symfony');
     }
 
     protected function registerCompilerPass(ContainerBuilder $container): void

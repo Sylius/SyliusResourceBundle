@@ -29,5 +29,6 @@ final class UnregisterFosRestDefinitionsPass implements CompilerPassInterface
         }
 
         $container->removeDefinition('sylius.resource_controller.view_handler');
+        $container->removeAlias('sylius_resource.controller.view_handler');
     }
 }

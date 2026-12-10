@@ -22,6 +22,8 @@ return static function (ContainerConfigurator $container) {
 
     $services->set('sylius.negotiator', Negotiator::class);
 
+    $services->alias('sylius_resource.negotiator', 'sylius.negotiator');
+
     $services->set('sylius.listener.add_format', AddFormatListener::class)
         ->args([
             service('sylius.resource_metadata_operation.initiator.http_operation'),
@@ -29,8 +31,12 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('kernel.event_listener', ['event' => 'kernel.request', 'priority' => 28]);
 
+    $services->alias('sylius_resource.listener.add_format', 'sylius.listener.add_format');
+
     $services->set('sylius.listener.exception.validation', ValidationExceptionListener::class)
         ->args([service('serializer')->nullOnInvalid()])
         ->tag('kernel.event_listener', ['event' => 'kernel.exception', 'method' => 'onKernelException'])
         ->lazy();
+
+    $services->alias('sylius_resource.listener.exception.validation', 'sylius.listener.exception.validation');
 };

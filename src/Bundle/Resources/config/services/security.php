@@ -28,5 +28,6 @@ return static function (ContainerConfigurator $container) {
             service('security.authorization_checker')->nullOnInvalid(),
         ]);
 
+    $services->alias('sylius_resource.security.operation_access_checker', 'sylius.security.operation_access_checker');
     $services->alias(OperationAccessCheckerInterface::class, 'sylius.security.operation_access_checker');
 };

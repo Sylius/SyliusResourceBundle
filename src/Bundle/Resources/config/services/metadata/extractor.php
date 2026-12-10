@@ -23,4 +23,6 @@ return static function (ContainerConfigurator $container) {
             [],
             service('service_container'),
         ]);
+
+    $services->alias('sylius_resource.metadata.resource_extractor.php_file', 'sylius.metadata.resource_extractor.php_file');
 };

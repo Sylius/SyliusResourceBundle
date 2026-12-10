@@ -47,11 +47,13 @@ return static function (ContainerConfigurator $container) {
             service('sylius.resource.grid.legacy_expression_parser')->nullOnInvalid(),
         ]);
 
+    $services->alias('sylius_resource.grid.resource_view_factory', 'sylius.grid.resource_view_factory');
     $services->alias(ResourceGridViewFactoryInterface::class, 'sylius.grid.resource_view_factory');
 
     $services->set('sylius.grid.contextual_view_factory', ContextualGridViewFactory::class)
         ->args([service('sylius.grid.data_provider')]);
 
+    $services->alias('sylius_resource.grid.contextual_view_factory', 'sylius.grid.contextual_view_factory');
     $services->alias(ContextualGridViewFactoryInterface::class, 'sylius.grid.contextual_view_factory');
 
     $services->set('sylius.grid.contextual_view_factory.legacy', LegacyContextualGridViewFactory::class)
@@ -63,6 +65,9 @@ return static function (ContainerConfigurator $container) {
             service('sylius.resource.grid.legacy_expression_parser')->nullOnInvalid(),
         ]);
 
+    $services->alias('sylius_resource.grid.contextual_view_factory.legacy', 'sylius.grid.contextual_view_factory.legacy')
+        ->private();
+
     $services->set('sylius.resource_controller.resources_resolver.grid_aware', ResourcesResolver::class)
         ->decorate('sylius.resource_controller.resources_resolver', null, 256)
         ->args([
@@ -71,6 +76,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.resource_view_factory'),
         ]);
 
+    $services->alias('sylius_resource.controller.resources_resolver.grid_aware', 'sylius.resource_controller.resources_resolver.grid_aware');
     $services->alias(ResourcesResolverInterface::class, 'sylius.resource_controller.resources_resolver.grid_aware');
 
     $services->set('sylius.custom_grid_renderer.twig', TwigGridRenderer::class)
@@ -83,6 +89,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.resource.grid.legacy_expression_parser')->nullOnInvalid(),
         ]);
 
+    $services->alias('sylius_resource.custom_grid_renderer.twig', 'sylius.custom_grid_renderer.twig');
     $services->alias(TwigGridRendererInterface::class, 'sylius.custom_grid_renderer.twig');
 
     $services->set('sylius.custom_bulk_action_grid_renderer.twig', TwigBulkActionGridRenderer::class)
@@ -94,6 +101,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.resource.grid.legacy_expression_parser')->nullOnInvalid(),
         ]);
 
+    $services->alias('sylius_resource.custom_bulk_action_grid_renderer.twig', 'sylius.custom_bulk_action_grid_renderer.twig');
     $services->alias(TwigBulkActionGridRendererInterface::class, 'sylius.custom_bulk_action_grid_renderer.twig');
 
     $services->set('sylius.grid_options_parser', OptionsParser::class)
@@ -104,6 +112,8 @@ return static function (ContainerConfigurator $container) {
             service('property_accessor'),
         ]);
 
+    $services->alias('sylius_resource.grid_options_parser', 'sylius.grid_options_parser')
+        ->private();
     $services->alias(OptionsParserInterface::class, 'sylius.grid_options_parser')
         ->private();
 
@@ -115,9 +125,13 @@ return static function (ContainerConfigurator $container) {
             service('.inner'),
         ]);
 
+    $services->alias('sylius_resource.grid.view_factory.legacy', 'sylius.grid.view_factory.legacy')
+        ->private();
+
     $services->set('sylius.grid.view_factory.resource', GridViewFactory::class)
         ->args([service('sylius.grid.data_provider')]);
 
+    $services->alias('sylius_resource.grid.view_factory.resource', 'sylius.grid.view_factory.resource');
     $services->alias(GridViewFactoryInterface::class, 'sylius.grid.view_factory.resource');
 
     if (!interface_exists(ExpressionEvaluatorInterface::class)) {
@@ -129,8 +143,14 @@ return static function (ContainerConfigurator $container) {
         ->private()
         ->args([service('sylius.grid.expression_evaluator')]);
 
+    $services->alias('sylius_resource.grid.legacy_expression_parser', 'sylius.resource.grid.legacy_expression_parser')
+        ->private();
+
     $services->set('sylius.resource.grid.expression_variables', GridExpressionVariables::class)
         ->private()
         ->args([service('sylius.expression_language.variables_collection.grid')])
         ->tag(AsExpressionVariables::SERVICE_TAG);
+
+    $services->alias('sylius_resource.grid.expression_variables', 'sylius.resource.grid.expression_variables')
+        ->private();
 };

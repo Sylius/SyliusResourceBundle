@@ -24,6 +24,7 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.dispatcher.operation', OperationEventDispatcher::class)
         ->args([service('event_dispatcher')]);
 
+    $services->alias('sylius_resource.dispatcher.operation', 'sylius.dispatcher.operation');
     $services->alias(OperationEventDispatcherInterface::class, 'sylius.dispatcher.operation');
 
     $services->set('sylius.event_handler.operation', OperationEventHandler::class)
@@ -32,5 +33,6 @@ return static function (ContainerConfigurator $container) {
             service('sylius.helper.flash'),
         ]);
 
+    $services->alias('sylius_resource.event_handler.operation', 'sylius.event_handler.operation');
     $services->alias(OperationEventHandlerInterface::class, 'sylius.event_handler.operation');
 };

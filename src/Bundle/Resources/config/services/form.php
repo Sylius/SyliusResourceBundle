@@ -28,6 +28,7 @@ return static function (ContainerConfigurator $container) {
         ->args([service('sylius.registry.resource_repository')])
         ->tag('form.type');
 
+    $services->alias('sylius_resource.form.type.resource_autocomplete_choice', 'sylius.form.type.resource_autocomplete_choice');
     $services->alias(ResourceAutocompleteChoiceTypeInterface::class, 'sylius.form.type.resource_autocomplete_choice');
 
     $services->set('sylius.form.factory', FormFactory::class)
@@ -37,5 +38,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.expression_language.argument_parser.form'),
         ]);
 
+    $services->alias('sylius_resource.form.factory', 'sylius.form.factory')
+        ->private();
     $services->alias(FormFactoryInterface::class, 'sylius.form.factory');
 };

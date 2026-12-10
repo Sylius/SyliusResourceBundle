@@ -26,5 +26,6 @@ return static function (ContainerConfigurator $container) {
             service('sylius.expression_language.vars_resolver.metadata'),
         ]);
 
+    $services->alias('sylius_resource.metadata_operation.initiator.http_operation', 'sylius.resource_metadata_operation.initiator.http_operation');
     $services->alias(HttpOperationInitiatorInterface::class, 'sylius.resource_metadata_operation.initiator.http_operation');
 };

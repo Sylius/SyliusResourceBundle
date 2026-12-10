@@ -26,5 +26,6 @@ return static function (ContainerConfigurator $container) {
             service('sylius.resource_registry'),
         ]);
 
+    $services->alias('sylius_resource.routing.resource.route_collection_factory', 'sylius.routing.resource.route_collection_factory');
     $services->alias(ResourceRouteCollectionFactoryInterface::class, 'sylius.routing.resource.route_collection_factory');
 };

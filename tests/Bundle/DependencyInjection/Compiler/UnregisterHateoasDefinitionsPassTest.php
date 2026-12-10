@@ -29,6 +29,7 @@ final class UnregisterHateoasDefinitionsPassTest extends AbstractCompilerPassTes
         $this->compile();
 
         $this->assertContainerBuilderNotHasService('sylius.resource_controller.pagerfanta_representation_factory');
+        $this->assertFalse($this->container->hasAlias('sylius_resource.controller.pagerfanta_representation_factory'));
     }
 
     /** @test */
@@ -46,6 +47,7 @@ final class UnregisterHateoasDefinitionsPassTest extends AbstractCompilerPassTes
     protected function registerCompilerPass(ContainerBuilder $container): void
     {
         $this->registerService('sylius.resource_controller.pagerfanta_representation_factory', PagerfantaFactory::class);
+        $container->setAlias('sylius_resource.controller.pagerfanta_representation_factory', 'sylius.resource_controller.pagerfanta_representation_factory');
         $this->setParameter('kernel.bundles', []);
 
         $container->addCompilerPass(new UnregisterHateoasDefinitionsPass());

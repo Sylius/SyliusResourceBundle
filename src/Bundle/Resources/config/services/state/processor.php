@@ -22,9 +22,12 @@ return static function (ContainerConfigurator $container) {
     $services = $container->services();
 
     $services->alias('sylius.state_processor.main', 'sylius.state_processor.respond');
+    $services->alias('sylius_resource.state_processor.main', 'sylius.state_processor.main');
 
     $services->set('sylius.state_processor.respond', RespondProcessor::class)
         ->args([service('sylius.state_responder')]);
+
+    $services->alias('sylius_resource.state_processor.respond', 'sylius.state_processor.respond');
 
     $services->set('sylius.state_processor.write', WriteProcessor::class)
         ->decorate('sylius.state_processor.main', null, 100)
@@ -33,6 +36,8 @@ return static function (ContainerConfigurator $container) {
             service('sylius.state_processor.locator'),
         ]);
 
+    $services->alias('sylius_resource.state_processor.write', 'sylius.state_processor.write');
+
     $services->set('sylius.state_processor.serialize', SerializeProcessor::class)
         ->decorate('sylius.state_processor.main', null, 200)
         ->args([
@@ -40,10 +45,14 @@ return static function (ContainerConfigurator $container) {
             service('serializer')->nullOnInvalid(),
         ]);
 
+    $services->alias('sylius_resource.state_processor.serialize', 'sylius.state_processor.serialize');
+
     $services->set('sylius.state_processor.flash', FlashProcessor::class)
         ->decorate('sylius.state_processor.main', null, 300)
         ->args([
             service('.inner'),
             service('sylius.helper.flash'),
         ]);
+
+    $services->alias('sylius_resource.state_processor.flash', 'sylius.state_processor.flash');
 };
