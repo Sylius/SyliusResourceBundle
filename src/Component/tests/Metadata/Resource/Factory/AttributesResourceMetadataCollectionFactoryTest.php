@@ -14,9 +14,12 @@ declare(strict_types=1);
 namespace Sylius\Resource\Tests\Metadata\Resource\Factory;
 
 use PHPUnit\Framework\TestCase;
+use Sylius\Component\Resource\Tests\Dummy\DummyMultiResourcesWithMixedAttributes;
 use Sylius\Component\Resource\Tests\Dummy\DummyMultiResourcesWithOperations;
 use Sylius\Component\Resource\Tests\Dummy\DummyOperationsWithoutResource;
 use Sylius\Component\Resource\Tests\Dummy\DummyResource;
+use Sylius\Component\Resource\Tests\Dummy\DummyResourceAfterAnotherAttribute;
+use Sylius\Component\Resource\Tests\Dummy\DummyResourceAfterOperation;
 use Sylius\Component\Resource\Tests\Dummy\DummyResourceWithAlias;
 use Sylius\Component\Resource\Tests\Dummy\DummyResourceWithDenormalizationContext;
 use Sylius\Component\Resource\Tests\Dummy\DummyResourceWithFormOptions;
@@ -32,6 +35,7 @@ use Sylius\Component\Resource\Tests\Dummy\DummyResourceWithRouteRequirements;
 use Sylius\Component\Resource\Tests\Dummy\DummyResourceWithSections;
 use Sylius\Component\Resource\Tests\Dummy\DummyResourceWithSectionsAndNestedOperations;
 use Sylius\Component\Resource\Tests\Dummy\DummyResourceWithValidationContext;
+use Sylius\Component\Resource\Tests\Dummy\DummyWithoutSyliusAttributes;
 use Sylius\Resource\Metadata\Create;
 use Sylius\Resource\Metadata\Index;
 use Sylius\Resource\Metadata\Metadata;
@@ -177,6 +181,34 @@ final class AttributesResourceMetadataCollectionFactoryTest extends TestCase
         $this->assertSame('App\Form\CartType', $operation->getFormType());
     }
 
+    public function testItCreatesMultiResourcesMetadataWithOperationsAndOtherAttributesAroundResources(): void
+    {
+        $this->resourceRegistry->method('get')
+            ->willReturnMap([
+                ['app.order', Metadata::fromAliasAndConfiguration('app.order', ['driver' => 'order_driver', 'classes' => ['model' => 'App\Order']])],
+                ['app.cart', Metadata::fromAliasAndConfiguration('app.cart', ['driver' => 'cart_driver', 'classes' => ['model' => 'App\Cart']])],
+            ]);
+
+        $metadataCollection = $this->factory->create(DummyMultiResourcesWithMixedAttributes::class);
+        $this->assertCount(2, $metadataCollection);
+
+        $resources = iterator_to_array($metadataCollection);
+        $this->assertSame(['app.order', 'app.cart'], array_map(static fn (ResourceMetadata $resource): ?string => $resource->getAlias(), $resources));
+
+        $orderOperations = $resources[0]->getOperations();
+        $this->assertInstanceOf(Operations::class, $orderOperations);
+        $this->assertCount(2, $orderOperations);
+        $this->assertTrue($orderOperations->has('app_order_index'));
+        $this->assertTrue($orderOperations->has('app_order_create'));
+        $this->assertSame('admin', $metadataCollection->getOperation('app.order', 'app_order_index')->getResource()?->getRoutePrefix());
+
+        $cartOperations = $resources[1]->getOperations();
+        $this->assertInstanceOf(Operations::class, $cartOperations);
+        $this->assertCount(1, $cartOperations);
+        $this->assertTrue($cartOperations->has('app_cart_show'));
+        $this->assertSame('shop', $metadataCollection->getOperation('app.cart', 'app_cart_show')->getResource()?->getRoutePrefix());
+    }
+
     public function testItCreatesMultiResourcesMetadataWithSections(): void
     {
         $metadata = Metadata::fromAliasAndConfiguration('app.dummy', [
@@ -300,6 +332,62 @@ final class AttributesResourceMetadataCollectionFactoryTest extends TestCase
         $operation = $metadataCollection->getOperation('app.dummy', 'app_dummy_create');
         $this->assertInstanceOf(Create::class, $operation);
         $this->assertSame('app_dummy_create', $operation->getName());
+    }
+
+    public function testItIgnoresNonOperationAttributesDeclaredBeforeTheResourceAttribute(): void
+    {
+        $metadata = Metadata::fromAliasAndConfiguration('app.dummy', [
+            'driver' => 'dummy_driver',
+            'classes' => ['model' => 'App\Dummy'],
+        ]);
+        $this->resourceRegistry->method('get')->willReturn($metadata);
+        $this->resourceRegistry->method('getByClass')->willReturn($metadata);
+
+        $metadataCollection = $this->factory->create(DummyResourceAfterAnotherAttribute::class);
+        $this->assertCount(1, $metadataCollection);
+
+        $resource = $metadataCollection->getIterator()->current();
+        $this->assertSame('app.dummy', $resource->getAlias());
+        $this->assertSame('admin', $resource->getRoutePrefix());
+
+        $operations = $resource->getOperations();
+        $this->assertInstanceOf(Operations::class, $operations);
+        $this->assertCount(1, $operations);
+        $this->assertTrue($operations->has('app_dummy_index'));
+    }
+
+    public function testItCreatesNoResourceMetadataWhenThereIsNeitherResourceNorOperationAttribute(): void
+    {
+        $this->resourceRegistry->expects($this->never())->method('getByClass');
+
+        $metadataCollection = $this->factory->create(DummyWithoutSyliusAttributes::class);
+        $this->assertCount(0, $metadataCollection);
+    }
+
+    public function testItAttachesOperationsDeclaredBeforeTheResourceAttributeToTheFirstResource(): void
+    {
+        $metadata = Metadata::fromAliasAndConfiguration('app.dummy', [
+            'driver' => 'dummy_driver',
+            'classes' => ['model' => 'App\Dummy'],
+        ]);
+        $this->resourceRegistry->method('get')->willReturn($metadata);
+        $this->resourceRegistry->method('getByClass')->willReturn($metadata);
+
+        $metadataCollection = $this->factory->create(DummyResourceAfterOperation::class);
+        $this->assertCount(1, $metadataCollection);
+
+        $resource = $metadataCollection->getIterator()->current();
+        $this->assertSame('app.dummy', $resource->getAlias());
+        $this->assertSame('admin', $resource->getRoutePrefix());
+
+        $operations = $resource->getOperations();
+        $this->assertInstanceOf(Operations::class, $operations);
+        $this->assertCount(2, $operations);
+        $this->assertTrue($operations->has('app_dummy_index'));
+        $this->assertTrue($operations->has('app_dummy_create'));
+
+        $operation = $metadataCollection->getOperation('app.dummy', 'app_dummy_index');
+        $this->assertSame('admin', $operation->getResource()?->getRoutePrefix());
     }
 
     public function testItCreatesResourceMetadataWithFormType(): void

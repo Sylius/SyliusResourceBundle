@@ -56,7 +56,7 @@ final class AttributesResourceMetadataCollectionFactory implements ResourceMetad
         $resources = [];
         $index = -1;
 
-        foreach ($attributes as $attribute) {
+        foreach ($this->filterAndSortAttributes($attributes) as $attribute) {
             if (is_a($attribute->getName(), AsResource::class, true)) {
                 /** @var AsResource $resourceAttribute */
                 $resourceAttribute = $attribute->newInstance();
@@ -99,10 +99,6 @@ final class AttributesResourceMetadataCollectionFactory implements ResourceMetad
                 }
             }
 
-            if (!is_subclass_of($attribute->getName(), Operation::class)) {
-                continue;
-            }
-
             /** @var Operation $operationAttribute */
             $operationAttribute = $attribute->newInstance();
 
@@ -115,5 +111,34 @@ final class AttributesResourceMetadataCollectionFactory implements ResourceMetad
         }
 
         return $resources;
+    }
+
+    /**
+     * Keeps only resource and operation attributes, and moves the first resource attribute to the top,
+     * so that operations declared before it are attached to it instead of to a default resource.
+     *
+     * @param array<\ReflectionAttribute<object>> $attributes
+     *
+     * @return array<\ReflectionAttribute<object>>
+     */
+    private function filterAndSortAttributes(array $attributes): array
+    {
+        $attributes = array_values(array_filter(
+            $attributes,
+            static fn (\ReflectionAttribute $attribute): bool => is_a($attribute->getName(), AsResource::class, true) || is_subclass_of($attribute->getName(), Operation::class),
+        ));
+
+        foreach ($attributes as $position => $attribute) {
+            if (!is_a($attribute->getName(), AsResource::class, true)) {
+                continue;
+            }
+
+            unset($attributes[$position]);
+            array_unshift($attributes, $attribute);
+
+            break;
+        }
+
+        return $attributes;
     }
 }
