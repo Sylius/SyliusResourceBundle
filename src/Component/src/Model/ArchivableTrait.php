@@ -32,6 +32,6 @@ trait ArchivableTrait
     }
 }
 
-if (!class_exists(\Sylius\Component\Resource\Model\ArchivableTrait::class, false)) {
+if (!class_exists(\Sylius\Component\Resource\Model\ArchivableTrait::class, false) && !trait_exists(\Sylius\Component\Resource\Model\ArchivableTrait::class, false)) {
     class_alias(ArchivableTrait::class, \Sylius\Component\Resource\Model\ArchivableTrait::class);
 }

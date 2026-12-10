@@ -39,6 +39,6 @@ trait ToggleableTrait
     }
 }
 
-if (!class_exists(\Sylius\Component\Resource\Model\ToggleableTrait::class, false)) {
+if (!class_exists(\Sylius\Component\Resource\Model\ToggleableTrait::class, false) && !trait_exists(\Sylius\Component\Resource\Model\ToggleableTrait::class, false)) {
     class_alias(ToggleableTrait::class, \Sylius\Component\Resource\Model\ToggleableTrait::class);
 }
