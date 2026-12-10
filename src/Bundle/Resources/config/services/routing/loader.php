@@ -26,5 +26,6 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('routing.route_loader');
 
+    $services->alias('sylius_resource.symfony.routing.loader.resource', 'sylius.symfony.routing.loader.resource');
     $services->alias(ResourceLoaderInterface::class, 'sylius.symfony.routing.loader.resource');
 };

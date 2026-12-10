@@ -57,6 +57,7 @@ return static function (ContainerConfigurator $container) {
 
     $services->set('sylius.random_generator', RandomnessGenerator::class);
 
+    $services->alias('sylius_resource.random_generator', 'sylius.random_generator');
     $services->alias(RandomnessGeneratorInterface::class, 'sylius.random_generator');
 
     $services->alias(\Sylius\Component\Resource\Generator\RandomnessGeneratorInterface::class, 'sylius.random_generator')
@@ -66,9 +67,14 @@ return static function (ContainerConfigurator $container) {
         ->private()
         ->decorate('form.type_extension.form.request_handler', null, 256);
 
+    $services->alias('sylius_resource.form.type_extension.form.request_handler', 'sylius.form.type_extension.form.request_handler')
+        ->private();
+
     $services->set('sylius.resource_registry', Registry::class)
         ->private();
 
+    $services->alias('sylius_resource.registry', 'sylius.resource_registry')
+        ->private();
     $services->alias(RegistryInterface::class, 'sylius.resource_registry')
         ->private();
 
@@ -79,12 +85,15 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.expression_language', BundleExpressionLanguage::class)
         ->private();
 
+    $services->alias('sylius_resource.expression_language', 'sylius.expression_language')
+        ->private();
     $services->alias(BundleExpressionLanguageInterface::class, 'sylius.expression_language')
         ->private();
 
     $services->set('sylius.form.extension.type.collection', CollectionTypeExtension::class)
         ->tag('form.type_extension', ['extended_type' => 'Symfony\Component\Form\Extension\Core\Type\CollectionType']);
 
+    $services->alias('sylius_resource.form.extension.type.collection', 'sylius.form.extension.type.collection');
     $services->alias(CollectionTypeExtensionInterface::class, 'sylius.form.extension.type.collection');
 
     $services->set('sylius.form.type.default', DefaultResourceType::class)
@@ -94,6 +103,7 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('form.type');
 
+    $services->alias('sylius_resource.form.type.default', 'sylius.form.type.default');
     $services->alias(DefaultResourceTypeInterface::class, 'sylius.form.type.default');
 
     $services->set('sylius_resource.field_guesser', ChainFieldGuesser::class)
@@ -123,10 +133,16 @@ return static function (ContainerConfigurator $container) {
             'resource repository',
         ]);
 
+    $services->alias('sylius_resource.registry.resource_repository', 'sylius.registry.resource_repository')
+        ->private();
+
     $services->set('sylius.registry.form_builder', ServiceRegistry::class)
         ->private()
         ->args([
             'Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface',
             'form builder',
         ]);
+
+    $services->alias('sylius_resource.registry.form_builder', 'sylius.registry.form_builder')
+        ->private();
 };

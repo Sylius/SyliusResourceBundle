@@ -35,12 +35,14 @@ return static function (ContainerConfigurator $container) {
         ->args([service('sylius.resource_registry')])
         ->tag('doctrine.event_listener', ['event' => 'loadClassMetadata', 'priority' => 8192]);
 
+    $services->alias('sylius_resource.event_subscriber.orm_mapped_super_class', 'sylius.event_subscriber.orm_mapped_super_class');
     $services->alias(ORMMappedSuperClassSubscriber::class, 'sylius.event_subscriber.orm_mapped_super_class');
 
     $services->set('sylius.event_subscriber.orm_repository_class', ORMRepositoryClassSubscriber::class)
         ->args([service('sylius.resource_registry')])
         ->tag('doctrine.event_listener', ['event' => 'loadClassMetadata', 'priority' => 8192]);
 
+    $services->alias('sylius_resource.event_subscriber.orm_repository_class', 'sylius.event_subscriber.orm_repository_class');
     $services->alias(ORMRepositoryClassSubscriber::class, 'sylius.event_subscriber.orm_repository_class');
 
     $services->set('sylius.form_builder.default', DefaultFormBuilder::class)
@@ -48,6 +50,8 @@ return static function (ContainerConfigurator $container) {
         ->args([service('doctrine.orm.default_entity_manager')])
         ->tag('sylius.default_resource_form.builder', ['type' => 'doctrine/orm']);
 
+    $services->alias('sylius_resource.form_builder.default', 'sylius.form_builder.default')
+        ->private();
     $services->alias(DefaultFormBuilderInterface::class, 'sylius.form_builder.default')
         ->private();
 
@@ -64,6 +68,8 @@ return static function (ContainerConfigurator $container) {
             '%sylius.doctrine.orm.container_repository_factory.entities%',
         ]);
 
+    $services->alias('sylius_resource.doctrine.orm.container_repository_factory', 'sylius.doctrine.orm.container_repository_factory')
+        ->private();
     $services->alias(ContainerRepositoryFactory::class, 'sylius.doctrine.orm.container_repository_factory')
         ->private();
 };

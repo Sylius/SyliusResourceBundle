@@ -71,6 +71,7 @@ final class SyliusResourceExtension extends Extension implements PrependExtensio
             $loader->load('services/integrations/translation.php');
 
             $container->setAlias('sylius.translation_locale_provider', $config['translation']['locale_provider'])->setPublic(true);
+            $container->setAlias('sylius_resource.translation_locale_provider', 'sylius.translation_locale_provider')->setPublic(true);
         }
 
         $container->setParameter('sylius.resource.mapping', $config['mapping']);
@@ -90,6 +91,8 @@ final class SyliusResourceExtension extends Extension implements PrependExtensio
 
         $container->setAlias('sylius.resource_controller.authorization_checker', $config['authorization_checker']);
         $container->setAlias('sylius.path_segment_name_generator', $config['path_segment_name_generator']);
+        $container->setAlias('sylius_resource.controller.authorization_checker', 'sylius.resource_controller.authorization_checker');
+        $container->setAlias('sylius_resource.path_segment_name_generator', 'sylius.path_segment_name_generator');
 
         $this->registerMetadataConfiguration($container, $config);
         $this->autoRegisterResources($config, $container);

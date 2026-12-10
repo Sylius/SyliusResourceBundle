@@ -22,6 +22,10 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.metadata.mutator_collection.resource', ResourceMutatorCollection::class)
         ->private();
 
+    $services->alias('sylius_resource.metadata.mutator_collection.resource', 'sylius.metadata.mutator_collection.resource');
+
     $services->set('sylius.metadata.mutator_collection.operation', OperationMutatorCollection::class)
         ->private();
+
+    $services->alias('sylius_resource.metadata.mutator_collection.operation', 'sylius.metadata.mutator_collection.operation');
 };

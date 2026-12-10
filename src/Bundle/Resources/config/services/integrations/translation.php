@@ -34,6 +34,7 @@ return static function (ContainerConfigurator $container) {
             '%locale%',
         ]);
 
+    $services->alias('sylius_resource.translation_locale_provider.immutable', 'sylius.translation_locale_provider.immutable');
     $services->alias(ComponentImmutableTranslationLocaleProvider::class, 'sylius.translation_locale_provider.immutable')
         ->deprecate('sylius/resource-bundle', '1.11', 'The "%alias_id%" service alias is deprecated since sylius/resource-bundle 1.11 and will be removed in sylius/resource-bundle 2.0. Use Sylius\Resource\Translation\Provider\ImmutableTranslationLocaleProvider instead.');
 
@@ -49,16 +50,19 @@ return static function (ContainerConfigurator $container) {
         ->tag('doctrine.event_listener', ['connection' => 'default', 'event' => 'loadClassMetadata', 'priority' => 99])
         ->tag('doctrine.event_listener', ['connection' => 'default', 'event' => 'postLoad', 'priority' => 99]);
 
+    $services->alias('sylius_resource.translation.translatable_listener.doctrine.orm', 'sylius.translation.translatable_listener.doctrine.orm');
     $services->alias(ORMTranslatableListener::class, 'sylius.translation.translatable_listener.doctrine.orm');
 
     $services->set('sylius.form.type.resource_translations', ResourceTranslationsType::class)
         ->args([service('sylius.translation_locale_provider')])
         ->tag('form.type');
 
+    $services->alias('sylius_resource.form.type.resource_translations', 'sylius.form.type.resource_translations');
     $services->alias(ResourceTranslationsTypeInterface::class, 'sylius.form.type.resource_translations');
 
     $services->set('sylius.translatable_entity_locale_assigner', TranslatableEntityLocaleAssigner::class)
         ->args([service('sylius.translation_locale_provider')]);
 
+    $services->alias('sylius_resource.translatable_entity_locale_assigner', 'sylius.translatable_entity_locale_assigner');
     $services->alias(TranslatableEntityLocaleAssignerInterface::class, 'sylius.translatable_entity_locale_assigner');
 };

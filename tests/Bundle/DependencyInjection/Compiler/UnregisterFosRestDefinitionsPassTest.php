@@ -29,6 +29,7 @@ final class UnregisterFosRestDefinitionsPassTest extends AbstractCompilerPassTes
         $this->compile();
 
         $this->assertContainerBuilderNotHasService('sylius.resource_controller.view_handler');
+        $this->assertFalse($this->container->hasAlias('sylius_resource.controller.view_handler'));
     }
 
     /** @test */
@@ -46,6 +47,7 @@ final class UnregisterFosRestDefinitionsPassTest extends AbstractCompilerPassTes
     protected function registerCompilerPass(ContainerBuilder $container): void
     {
         $this->registerService('sylius.resource_controller.view_handler', ViewHandler::class);
+        $container->setAlias('sylius_resource.controller.view_handler', 'sylius.resource_controller.view_handler');
         $this->setParameter('kernel.bundles', []);
 
         $container->addCompilerPass(new UnregisterFosRestDefinitionsPass());

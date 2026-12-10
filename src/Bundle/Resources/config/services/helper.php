@@ -22,5 +22,6 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.helper.flash', FlashHelper::class)
         ->args([service('translator')]);
 
+    $services->alias('sylius_resource.helper.flash', 'sylius.helper.flash');
     $services->alias(FlashHelperInterface::class, 'sylius.helper.flash');
 };

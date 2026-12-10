@@ -19,4 +19,6 @@ return static function (ContainerConfigurator $container) {
     $services = $container->services();
 
     $services->set('sylius.metadata.inflector', Inflector::class);
+
+    $services->alias('sylius_resource.metadata.inflector', 'sylius.metadata.inflector');
 };

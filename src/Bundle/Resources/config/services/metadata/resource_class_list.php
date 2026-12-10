@@ -28,13 +28,16 @@ return static function (ContainerConfigurator $container) {
         ->parent('cache.system')
         ->tag('cache.pool');
 
-    $services->alias('sylius.metadata.resource_class_list.factory', 'sylius.metadata.resource_class_list.factory.attributes');
+    $services->alias('sylius_resource.cache.metadata.resource_class_list', 'sylius.cache.metadata.resource_class_list');
 
+    $services->alias('sylius.metadata.resource_class_list.factory', 'sylius.metadata.resource_class_list.factory.attributes');
+    $services->alias('sylius_resource.metadata.resource_class_list.factory', 'sylius.metadata.resource_class_list.factory');
     $services->alias(ResourceClassListFactoryInterface::class, 'sylius.metadata.resource_class_list.factory');
 
     $services->set('sylius.metadata.resource_class_list.factory.attributes', AttributesResourceClassListFactory::class)
         ->args(['%sylius.resource.mapping%']);
 
+    $services->alias('sylius_resource.metadata.resource_class_list.factory.attributes', 'sylius.metadata.resource_class_list.factory.attributes');
     $services->alias(AttributesResourceClassListFactoryInterface::class, 'sylius.metadata.resource_class_list.factory.attributes');
 
     $services->set('sylius.metadata.resource_class_list.cached', CachedResourceClassListFactory::class)
@@ -44,6 +47,8 @@ return static function (ContainerConfigurator $container) {
             service('.inner'),
         ]);
 
+    $services->alias('sylius_resource.metadata.resource_class_list.cached', 'sylius.metadata.resource_class_list.cached');
+
     $services->set('sylius.metadata.resource_class_list.factory.php_file', PhpFileResourceClassListFactory::class)
         ->decorate('sylius.metadata.resource_class_list.factory', null, 100)
         ->args([
@@ -51,5 +56,6 @@ return static function (ContainerConfigurator $container) {
             service('.inner'),
         ]);
 
+    $services->alias('sylius_resource.metadata.resource_class_list.factory.php_file', 'sylius.metadata.resource_class_list.factory.php_file');
     $services->alias(PhpFileResourceClassListFactoryInterface::class, 'sylius.metadata.resource_class_list.factory.php_file');
 };

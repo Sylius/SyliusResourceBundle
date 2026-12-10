@@ -34,6 +34,8 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.state_provider.locator', Provider::class)
         ->args([tagged_locator('sylius.state_provider')]);
 
+    $services->alias('sylius_resource.state_provider.locator', 'sylius.state_provider.locator');
+
     $services->alias(ProviderInterface::class, 'sylius.state_provider');
 
     $services->set('sylius.state_factory', Factory::class)
@@ -42,11 +44,13 @@ return static function (ContainerConfigurator $container) {
             service('sylius.expression_language.argument_parser.factory'),
         ]);
 
+    $services->alias('sylius_resource.state_factory', 'sylius.state_factory');
     $services->alias(FactoryInterface::class, 'sylius.state_factory');
 
     $services->set('sylius.state_responder', Responder::class)
         ->args([tagged_locator('sylius.state_responder')]);
 
+    $services->alias('sylius_resource.state_responder', 'sylius.state_responder');
     $services->alias(ResponderInterface::class, 'sylius.state_responder');
 
     $services->set('Sylius\Resource\Symfony\Request\State\Provider')
@@ -76,11 +80,17 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('sylius.state_responder');
 
+    $services->alias('sylius_resource.state_responder.html', 'sylius.state_responder.html');
+
     $services->set('sylius.headers_initiator.api', ApiHeadersInitiator::class);
+
+    $services->alias('sylius_resource.headers_initiator.api', 'sylius.headers_initiator.api');
 
     $services->set('sylius.state_responder.api', ApiResponder::class)
         ->args([service('sylius.headers_initiator.api')])
         ->tag('sylius.state_responder');
+
+    $services->alias('sylius_resource.state_responder.api', 'sylius.state_responder.api');
 
     $services->set('Sylius\Resource\Grid\State\RequestGridProvider')
         ->args([

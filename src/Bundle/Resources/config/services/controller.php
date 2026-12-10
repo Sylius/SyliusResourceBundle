@@ -56,12 +56,15 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('controller.service_arguments');
 
+    $services->alias('sylius_resource.main_controller', 'sylius.main_controller');
+
     $services->set('sylius.resource_controller.parameters_parser', ParametersParser::class)
         ->args([
             service('service_container'),
             service('sylius.expression_language'),
         ]);
 
+    $services->alias('sylius_resource.controller.parameters_parser', 'sylius.resource_controller.parameters_parser');
     $services->alias(ParametersParserInterface::class, 'sylius.resource_controller.parameters_parser');
 
     $services->set('sylius.resource_controller.request_configuration_factory', RequestConfigurationFactory::class)
@@ -71,22 +74,27 @@ return static function (ContainerConfigurator $container) {
             '%sylius.resource.settings%',
         ]);
 
+    $services->alias('sylius_resource.controller.request_configuration_factory', 'sylius.resource_controller.request_configuration_factory');
     $services->alias(RequestConfigurationFactoryInterface::class, 'sylius.resource_controller.request_configuration_factory');
 
     $services->set('sylius.resource_controller.new_resource_factory', NewResourceFactory::class);
 
+    $services->alias('sylius_resource.controller.new_resource_factory', 'sylius.resource_controller.new_resource_factory');
     $services->alias(NewResourceFactoryInterface::class, 'sylius.resource_controller.new_resource_factory');
 
     $services->set('sylius.resource_controller.single_resource_provider', SingleResourceProvider::class);
 
+    $services->alias('sylius_resource.controller.single_resource_provider', 'sylius.resource_controller.single_resource_provider');
     $services->alias(SingleResourceProviderInterface::class, 'sylius.resource_controller.single_resource_provider');
 
     $services->set('sylius.resource_controller.pagerfanta_representation_factory', PagerfantaFactory::class);
 
+    $services->alias('sylius_resource.controller.pagerfanta_representation_factory', 'sylius.resource_controller.pagerfanta_representation_factory');
     $services->alias(PagerfantaFactory::class, 'sylius.resource_controller.pagerfanta_representation_factory');
 
     $services->set('sylius.resource_controller.resources_resolver', ResourcesResolver::class);
 
+    $services->alias('sylius_resource.controller.resources_resolver', 'sylius.resource_controller.resources_resolver');
     $services->alias(ResourcesResolverInterface::class, 'sylius.resource_controller.resources_resolver');
 
     $services->set('sylius.resource_controller.resources_collection_provider', ResourcesCollectionProvider::class)
@@ -95,20 +103,24 @@ return static function (ContainerConfigurator $container) {
             service('sylius.resource_controller.pagerfanta_representation_factory')->nullOnInvalid(),
         ]);
 
+    $services->alias('sylius_resource.controller.resources_collection_provider', 'sylius.resource_controller.resources_collection_provider');
     $services->alias(ResourcesCollectionProviderInterface::class, 'sylius.resource_controller.resources_collection_provider');
 
     $services->set('sylius.resource_controller.form_factory', ResourceFormFactory::class)
         ->args([service('form.factory')]);
 
+    $services->alias('sylius_resource.controller.form_factory', 'sylius.resource_controller.form_factory');
     $services->alias(ResourceFormFactoryInterface::class, 'sylius.resource_controller.form_factory');
 
     $services->set('sylius.resource_controller.redirect_handler', RedirectHandler::class)
         ->args([service('router')]);
 
+    $services->alias('sylius_resource.controller.redirect_handler', 'sylius.resource_controller.redirect_handler');
     $services->alias(RedirectHandlerInterface::class, 'sylius.resource_controller.redirect_handler');
 
     $services->set('sylius.resource_controller.authorization_checker.disabled', DisabledAuthorizationChecker::class);
 
+    $services->alias('sylius_resource.controller.authorization_checker.disabled', 'sylius.resource_controller.authorization_checker.disabled');
     $services->alias(DisabledAuthorizationChecker::class, 'sylius.resource_controller.authorization_checker.disabled');
 
     $services->set('sylius.resource_controller.flash_helper', FlashHelper::class)
@@ -118,24 +130,29 @@ return static function (ContainerConfigurator $container) {
             '%locale%',
         ]);
 
+    $services->alias('sylius_resource.controller.flash_helper', 'sylius.resource_controller.flash_helper');
     $services->alias(FlashHelperInterface::class, 'sylius.resource_controller.flash_helper');
 
     $services->set('sylius.resource_controller.event_dispatcher', EventDispatcher::class)
         ->args([service('event_dispatcher')]);
 
+    $services->alias('sylius_resource.controller.event_dispatcher', 'sylius.resource_controller.event_dispatcher');
     $services->alias(EventDispatcherInterface::class, 'sylius.resource_controller.event_dispatcher');
 
     $services->set('sylius.resource_controller.view_handler', ViewHandler::class)
         ->args([service('fos_rest.view_handler')->nullOnInvalid()]);
 
+    $services->alias('sylius_resource.controller.view_handler', 'sylius.resource_controller.view_handler');
     $services->alias(ViewHandlerInterface::class, 'sylius.resource_controller.view_handler');
 
     $services->set('sylius.resource_controller.resource_update_handler', ResourceUpdateHandler::class)
         ->args([service('sylius.resource_controller.state_machine')->nullOnInvalid()]);
 
+    $services->alias('sylius_resource.controller.resource_update_handler', 'sylius.resource_controller.resource_update_handler');
     $services->alias(ResourceUpdateHandlerInterface::class, 'sylius.resource_controller.resource_update_handler');
 
     $services->set('sylius.resource_controller.resource_delete_handler', ResourceDeleteHandler::class);
 
+    $services->alias('sylius_resource.controller.resource_delete_handler', 'sylius.resource_controller.resource_delete_handler');
     $services->alias(ResourceDeleteHandlerInterface::class, 'sylius.resource_controller.resource_delete_handler');
 };

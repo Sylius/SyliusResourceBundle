@@ -28,5 +28,6 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('console.command');
 
+    $services->alias('sylius_resource.console.command.resource_debug', 'sylius.console.command.resource_debug');
     $services->alias(DebugResourceCommand::class, 'sylius.console.command.resource_debug');
 };

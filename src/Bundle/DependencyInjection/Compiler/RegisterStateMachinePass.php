@@ -88,6 +88,7 @@ final class RegisterStateMachinePass implements CompilerPassInterface
         $stateMachineDefinition = $container->register('sylius.resource_controller.state_machine', StateMachine::class);
         $stateMachineDefinition->setPublic(false);
         $stateMachineDefinition->addArgument(new Reference('sm.factory'));
+        $container->setAlias('sylius_resource.controller.state_machine', 'sylius.resource_controller.state_machine');
 
         $container->setAlias('sylius.state_machine.operation.default', 'sylius.state_machine.operation.winzou');
     }
@@ -101,6 +102,7 @@ final class RegisterStateMachinePass implements CompilerPassInterface
         $stateMachineDefinition = $container->register('sylius.resource_controller.state_machine.winzou', StateMachine::class);
         $stateMachineDefinition->setPublic(false);
         $stateMachineDefinition->addArgument(new Reference('sm.factory'));
+        $container->setAlias('sylius_resource.controller.state_machine.winzou', 'sylius.resource_controller.state_machine.winzou');
     }
 
     private function registerSymfonyWorkflowStateMachine(ContainerBuilder $container): void
@@ -112,6 +114,7 @@ final class RegisterStateMachinePass implements CompilerPassInterface
         $stateMachineDefinition = $container->register('sylius.resource_controller.state_machine.symfony', Workflow::class);
         $stateMachineDefinition->setPublic(false);
         $stateMachineDefinition->addArgument(new Reference('workflow.registry'));
+        $container->setAlias('sylius_resource.controller.state_machine.symfony', 'sylius.resource_controller.state_machine.symfony');
     }
 
     private function setSymfonyWorkflowAsStateMachine(ContainerBuilder $container): void
@@ -128,6 +131,7 @@ final class RegisterStateMachinePass implements CompilerPassInterface
         $stateMachineDefinition = $container->register('sylius.resource_controller.state_machine', Workflow::class);
         $stateMachineDefinition->setPublic(false);
         $stateMachineDefinition->addArgument(new Reference('workflow.registry'));
+        $container->setAlias('sylius_resource.controller.state_machine', 'sylius.resource_controller.state_machine');
 
         $container->setAlias('sylius.state_machine.operation.default', 'sylius.state_machine.operation.symfony');
     }

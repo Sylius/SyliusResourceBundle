@@ -2,6 +2,177 @@
 
 ### FROM `1.14.x` to `1.15.x`
 
+#### Service ids
+
+The bundle's service ids now have aliases prefixed with `sylius_resource.`, the bundle's alias, instead of `sylius.`.
+The current ids still are the services' ids, so no changes are required.
+The new aliases will become the services' ids in the next major version, and the current ids will be removed.
+
+We recommend referencing the new aliases. To decorate or override one of these services, keep targeting the current id until then:
+decorating a new alias only replaces the alias, so the services that inject the current id would not use your decorator.
+
+Services generated for each resource (e.g. `app.repository.book`) are not concerned.
+
+| Current ID                                                           | New alias                                                                     |
+|----------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| `sylius.cache.metadata.resource_class_list`                          | `sylius_resource.cache.metadata.resource_class_list`                          |
+| `sylius.cache.metadata.resource_collection`                          | `sylius_resource.cache.metadata.resource_collection`                          |
+| `sylius.console.command.resource_debug`                              | `sylius_resource.console.command.resource_debug`                              |
+| `sylius.context.initiator.legacy_request_context`                    | `sylius_resource.context.initiator.legacy_request_context`                    |
+| `sylius.context.initiator.request_context`                           | `sylius_resource.context.initiator.request_context`                           |
+| `sylius.custom_bulk_action_grid_renderer.twig`                       | `sylius_resource.custom_bulk_action_grid_renderer.twig`                       |
+| `sylius.custom_grid_renderer.twig`                                   | `sylius_resource.custom_grid_renderer.twig`                                   |
+| `sylius.dispatcher.operation`                                        | `sylius_resource.dispatcher.operation`                                        |
+| `sylius.doctrine.orm.container_repository_factory`                   | `sylius_resource.doctrine.orm.container_repository_factory`                   |
+| `sylius.event_handler.operation`                                     | `sylius_resource.event_handler.operation`                                     |
+| `sylius.event_subscriber.orm_mapped_super_class`                     | `sylius_resource.event_subscriber.orm_mapped_super_class`                     |
+| `sylius.event_subscriber.orm_repository_class`                       | `sylius_resource.event_subscriber.orm_repository_class`                       |
+| `sylius.expression_language`                                         | `sylius_resource.expression_language`                                         |
+| `sylius.expression_language.argument_parser.factory`                 | `sylius_resource.expression_language.argument_parser.factory`                 |
+| `sylius.expression_language.argument_parser.form`                    | `sylius_resource.expression_language.argument_parser.form`                    |
+| `sylius.expression_language.argument_parser.metadata`                | `sylius_resource.expression_language.argument_parser.metadata`                |
+| `sylius.expression_language.argument_parser.repository`              | `sylius_resource.expression_language.argument_parser.repository`              |
+| `sylius.expression_language.argument_parser.routing`                 | `sylius_resource.expression_language.argument_parser.routing`                 |
+| `sylius.expression_language.providers.throw_not_found_on_null`       | `sylius_resource.expression_language.providers.throw_not_found_on_null`       |
+| `sylius.expression_language.variables.request`                       | `sylius_resource.expression_language.variables.request`                       |
+| `sylius.expression_language.variables.sylius_repositories`           | `sylius_resource.expression_language.variables.sylius_repositories`           |
+| `sylius.expression_language.variables.token`                         | `sylius_resource.expression_language.variables.token`                         |
+| `sylius.expression_language.variables_collection.factory`            | `sylius_resource.expression_language.variables_collection.factory`            |
+| `sylius.expression_language.variables_collection.form`               | `sylius_resource.expression_language.variables_collection.form`               |
+| `sylius.expression_language.variables_collection.grid`               | `sylius_resource.expression_language.variables_collection.grid`               |
+| `sylius.expression_language.variables_collection.metadata`           | `sylius_resource.expression_language.variables_collection.metadata`           |
+| `sylius.expression_language.variables_collection.repository`         | `sylius_resource.expression_language.variables_collection.repository`         |
+| `sylius.expression_language.variables_collection.routing`            | `sylius_resource.expression_language.variables_collection.routing`            |
+| `sylius.expression_language.vars_resolver.metadata`                  | `sylius_resource.expression_language.vars_resolver.metadata`                  |
+| `sylius.form.extension.type.collection`                              | `sylius_resource.form.extension.type.collection`                              |
+| `sylius.form.factory`                                                | `sylius_resource.form.factory`                                                |
+| `sylius.form.type.default`                                           | `sylius_resource.form.type.default`                                           |
+| `sylius.form.type.resource_autocomplete_choice`                      | `sylius_resource.form.type.resource_autocomplete_choice`                      |
+| `sylius.form.type.resource_translations`                             | `sylius_resource.form.type.resource_translations`                             |
+| `sylius.form.type_extension.form.request_handler`                    | `sylius_resource.form.type_extension.form.request_handler`                    |
+| `sylius.form_builder.default`                                        | `sylius_resource.form_builder.default`                                        |
+| `sylius.grid.contextual_view_factory`                                | `sylius_resource.grid.contextual_view_factory`                                |
+| `sylius.grid.contextual_view_factory.legacy`                         | `sylius_resource.grid.contextual_view_factory.legacy`                         |
+| `sylius.grid.resource_view_factory`                                  | `sylius_resource.grid.resource_view_factory`                                  |
+| `sylius.grid.view_factory.legacy`                                    | `sylius_resource.grid.view_factory.legacy`                                    |
+| `sylius.grid.view_factory.resource`                                  | `sylius_resource.grid.view_factory.resource`                                  |
+| `sylius.grid_options_parser`                                         | `sylius_resource.grid_options_parser`                                         |
+| `sylius.headers_initiator.api`                                       | `sylius_resource.headers_initiator.api`                                       |
+| `sylius.helper.flash`                                                | `sylius_resource.helper.flash`                                                |
+| `sylius.listener.add_format`                                         | `sylius_resource.listener.add_format`                                         |
+| `sylius.listener.exception.validation`                               | `sylius_resource.listener.exception.validation`                               |
+| `sylius.main_controller`                                             | `sylius_resource.main_controller`                                             |
+| `sylius.metadata.expression_language`                                | `sylius_resource.metadata.expression_language`                                |
+| `sylius.metadata.inflector`                                          | `sylius_resource.metadata.inflector`                                          |
+| `sylius.metadata.mutator_collection.operation`                       | `sylius_resource.metadata.mutator_collection.operation`                       |
+| `sylius.metadata.mutator_collection.resource`                        | `sylius_resource.metadata.mutator_collection.resource`                        |
+| `sylius.metadata.path_segment_name_generator.dash`                   | `sylius_resource.metadata.path_segment_name_generator.dash`                   |
+| `sylius.metadata.path_segment_name_generator.underscore`             | `sylius_resource.metadata.path_segment_name_generator.underscore`             |
+| `sylius.metadata.resource.metadata_collection_factory.mutator`       | `sylius_resource.metadata.resource.metadata_collection_factory.mutator`       |
+| `sylius.metadata.resource_class_list.cached`                         | `sylius_resource.metadata.resource_class_list.cached`                         |
+| `sylius.metadata.resource_class_list.factory`                        | `sylius_resource.metadata.resource_class_list.factory`                        |
+| `sylius.metadata.resource_class_list.factory.attributes`             | `sylius_resource.metadata.resource_class_list.factory.attributes`             |
+| `sylius.metadata.resource_class_list.factory.php_file`               | `sylius_resource.metadata.resource_class_list.factory.php_file`               |
+| `sylius.metadata.resource_extractor.php_file`                        | `sylius_resource.metadata.resource_extractor.php_file`                        |
+| `sylius.negotiator`                                                  | `sylius_resource.negotiator`                                                  |
+| `sylius.path_segment_name_generator`                                 | `sylius_resource.path_segment_name_generator`                                 |
+| `sylius.random_generator`                                            | `sylius_resource.random_generator`                                            |
+| `sylius.registry.form_builder`                                       | `sylius_resource.registry.form_builder`                                       |
+| `sylius.registry.resource_repository`                                | `sylius_resource.registry.resource_repository`                                |
+| `sylius.repository.expression_language`                              | `sylius_resource.repository.expression_language`                              |
+| `sylius.repository_argument_resolver.request`                        | `sylius_resource.repository_argument_resolver.request`                        |
+| `sylius.resource.grid.expression_variables`                          | `sylius_resource.grid.expression_variables`                                   |
+| `sylius.resource.grid.legacy_expression_parser`                      | `sylius_resource.grid.legacy_expression_parser`                               |
+| `sylius.resource_controller.authorization_checker`                   | `sylius_resource.controller.authorization_checker`                            |
+| `sylius.resource_controller.authorization_checker.disabled`          | `sylius_resource.controller.authorization_checker.disabled`                   |
+| `sylius.resource_controller.event_dispatcher`                        | `sylius_resource.controller.event_dispatcher`                                 |
+| `sylius.resource_controller.flash_helper`                            | `sylius_resource.controller.flash_helper`                                     |
+| `sylius.resource_controller.form_factory`                            | `sylius_resource.controller.form_factory`                                     |
+| `sylius.resource_controller.new_resource_factory`                    | `sylius_resource.controller.new_resource_factory`                             |
+| `sylius.resource_controller.pagerfanta_representation_factory`       | `sylius_resource.controller.pagerfanta_representation_factory`                |
+| `sylius.resource_controller.parameters_parser`                       | `sylius_resource.controller.parameters_parser`                                |
+| `sylius.resource_controller.redirect_handler`                        | `sylius_resource.controller.redirect_handler`                                 |
+| `sylius.resource_controller.request_configuration_factory`           | `sylius_resource.controller.request_configuration_factory`                    |
+| `sylius.resource_controller.resource_delete_handler`                 | `sylius_resource.controller.resource_delete_handler`                          |
+| `sylius.resource_controller.resource_update_handler`                 | `sylius_resource.controller.resource_update_handler`                          |
+| `sylius.resource_controller.resources_collection_provider`           | `sylius_resource.controller.resources_collection_provider`                    |
+| `sylius.resource_controller.resources_resolver`                      | `sylius_resource.controller.resources_resolver`                               |
+| `sylius.resource_controller.resources_resolver.grid_aware`           | `sylius_resource.controller.resources_resolver.grid_aware`                    |
+| `sylius.resource_controller.single_resource_provider`                | `sylius_resource.controller.single_resource_provider`                         |
+| `sylius.resource_controller.state_machine`                           | `sylius_resource.controller.state_machine`                                    |
+| `sylius.resource_controller.state_machine.symfony`                   | `sylius_resource.controller.state_machine.symfony`                            |
+| `sylius.resource_controller.state_machine.winzou`                    | `sylius_resource.controller.state_machine.winzou`                             |
+| `sylius.resource_controller.view_handler`                            | `sylius_resource.controller.view_handler`                                     |
+| `sylius.resource_factory.expression_language`                        | `sylius_resource.factory.expression_language`                                 |
+| `sylius.resource_metadata_collection.factory`                        | `sylius_resource.metadata_collection.factory`                                 |
+| `sylius.resource_metadata_collection.factory.attributes`             | `sylius_resource.metadata_collection.factory.attributes`                      |
+| `sylius.resource_metadata_collection.factory.cached`                 | `sylius_resource.metadata_collection.factory.cached`                          |
+| `sylius.resource_metadata_collection.factory.doctrine`               | `sylius_resource.metadata_collection.factory.doctrine`                        |
+| `sylius.resource_metadata_collection.factory.event_short_name`       | `sylius_resource.metadata_collection.factory.event_short_name`                |
+| `sylius.resource_metadata_collection.factory.php_file`               | `sylius_resource.metadata_collection.factory.php_file`                        |
+| `sylius.resource_metadata_collection.factory.plural_name`            | `sylius_resource.metadata_collection.factory.plural_name`                     |
+| `sylius.resource_metadata_collection.factory.provider`               | `sylius_resource.metadata_collection.factory.provider`                        |
+| `sylius.resource_metadata_collection.factory.redirect`               | `sylius_resource.metadata_collection.factory.redirect`                        |
+| `sylius.resource_metadata_collection.factory.resource_factory`       | `sylius_resource.metadata_collection.factory.resource_factory`                |
+| `sylius.resource_metadata_collection.factory.state_machine`          | `sylius_resource.metadata_collection.factory.state_machine`                   |
+| `sylius.resource_metadata_collection.factory.templates_dir`          | `sylius_resource.metadata_collection.factory.templates_dir`                   |
+| `sylius.resource_metadata_collection.factory.vars`                   | `sylius_resource.metadata_collection.factory.vars`                            |
+| `sylius.resource_metadata_operation.initiator.http_operation`        | `sylius_resource.metadata_operation.initiator.http_operation`                 |
+| `sylius.resource_registry`                                           | `sylius_resource.registry`                                                    |
+| `sylius.routing.expression_language`                                 | `sylius_resource.routing.expression_language`                                 |
+| `sylius.routing.factory.operation_route`                             | `sylius_resource.routing.factory.operation_route`                             |
+| `sylius.routing.factory.operation_route_name_factory`                | `sylius_resource.routing.factory.operation_route_name_factory`                |
+| `sylius.routing.factory.operation_route_path_factory`                | `sylius_resource.routing.factory.operation_route_path_factory`                |
+| `sylius.routing.factory.operation_route_path_factory.bulk_operation` | `sylius_resource.routing.factory.operation_route_path_factory.bulk_operation` |
+| `sylius.routing.factory.operation_route_path_factory.collection`     | `sylius_resource.routing.factory.operation_route_path_factory.collection`     |
+| `sylius.routing.factory.operation_route_path_factory.create`         | `sylius_resource.routing.factory.operation_route_path_factory.create`         |
+| `sylius.routing.factory.operation_route_path_factory.default`        | `sylius_resource.routing.factory.operation_route_path_factory.default`        |
+| `sylius.routing.factory.operation_route_path_factory.delete`         | `sylius_resource.routing.factory.operation_route_path_factory.delete`         |
+| `sylius.routing.factory.operation_route_path_factory.show`           | `sylius_resource.routing.factory.operation_route_path_factory.show`           |
+| `sylius.routing.factory.operation_route_path_factory.update`         | `sylius_resource.routing.factory.operation_route_path_factory.update`         |
+| `sylius.routing.factory.route_attributes`                            | `sylius_resource.routing.factory.route_attributes`                            |
+| `sylius.routing.loader.crud_routes_attributes`                       | `sylius_resource.routing.loader.crud_routes_attributes`                       |
+| `sylius.routing.redirect_handler`                                    | `sylius_resource.routing.redirect_handler`                                    |
+| `sylius.routing.resource.route_collection_factory`                   | `sylius_resource.routing.resource.route_collection_factory`                   |
+| `sylius.security.operation_access_checker`                           | `sylius_resource.security.operation_access_checker`                           |
+| `sylius.state_factory`                                               | `sylius_resource.state_factory`                                               |
+| `sylius.state_machine.operation`                                     | `sylius_resource.state_machine.operation`                                     |
+| `sylius.state_machine.operation.default`                             | `sylius_resource.state_machine.operation.default`                             |
+| `sylius.state_machine.operation.symfony`                             | `sylius_resource.state_machine.operation.symfony`                             |
+| `sylius.state_machine.operation.winzou`                              | `sylius_resource.state_machine.operation.winzou`                              |
+| `sylius.state_processor.bulk_aware`                                  | `sylius_resource.state_processor.bulk_aware`                                  |
+| `sylius.state_processor.dispatch_post_write_event`                   | `sylius_resource.state_processor.dispatch_post_write_event`                   |
+| `sylius.state_processor.dispatch_pre_write_event`                    | `sylius_resource.state_processor.dispatch_pre_write_event`                    |
+| `sylius.state_processor.flash`                                       | `sylius_resource.state_processor.flash`                                       |
+| `sylius.state_processor.locator`                                     | `sylius_resource.state_processor.locator`                                     |
+| `sylius.state_processor.main`                                        | `sylius_resource.state_processor.main`                                        |
+| `sylius.state_processor.respond`                                     | `sylius_resource.state_processor.respond`                                     |
+| `sylius.state_processor.serialize`                                   | `sylius_resource.state_processor.serialize`                                   |
+| `sylius.state_processor.write`                                       | `sylius_resource.state_processor.write`                                       |
+| `sylius.state_provider.deserialize`                                  | `sylius_resource.state_provider.deserialize`                                  |
+| `sylius.state_provider.dispatch_post_read_event`                     | `sylius_resource.state_provider.dispatch_post_read_event`                     |
+| `sylius.state_provider.factory`                                      | `sylius_resource.state_provider.factory`                                      |
+| `sylius.state_provider.form`                                         | `sylius_resource.state_provider.form`                                         |
+| `sylius.state_provider.locator`                                      | `sylius_resource.state_provider.locator`                                      |
+| `sylius.state_provider.main`                                         | `sylius_resource.state_provider.main`                                         |
+| `sylius.state_provider.read`                                         | `sylius_resource.state_provider.read`                                         |
+| `sylius.state_provider.security`                                     | `sylius_resource.state_provider.security`                                     |
+| `sylius.state_provider.validate`                                     | `sylius_resource.state_provider.validate`                                     |
+| `sylius.state_responder`                                             | `sylius_resource.state_responder`                                             |
+| `sylius.state_responder.api`                                         | `sylius_resource.state_responder.api`                                         |
+| `sylius.state_responder.html`                                        | `sylius_resource.state_responder.html`                                        |
+| `sylius.storage.cookie`                                              | `sylius_resource.storage.cookie`                                              |
+| `sylius.storage.session`                                             | `sylius_resource.storage.session`                                             |
+| `sylius.symfony.routing.loader.resource`                             | `sylius_resource.symfony.routing.loader.resource`                             |
+| `sylius.translatable_entity_locale_assigner`                         | `sylius_resource.translatable_entity_locale_assigner`                         |
+| `sylius.translation.translatable_listener.doctrine.orm`              | `sylius_resource.translation.translatable_listener.doctrine.orm`              |
+| `sylius.translation_locale_provider`                                 | `sylius_resource.translation_locale_provider`                                 |
+| `sylius.translation_locale_provider.immutable`                       | `sylius_resource.translation_locale_provider.immutable`                       |
+| `sylius.twig.context.factory`                                        | `sylius_resource.twig.context.factory`                                        |
+| `sylius.twig.context.factory.default`                                | `sylius_resource.twig.context.factory.default`                                |
+| `sylius.twig.context.factory.legacy`                                 | `sylius_resource.twig.context.factory.legacy`                                 |
+| `sylius.twig.context.factory.request`                                | `sylius_resource.twig.context.factory.request`                                |
+
 #### Routing Path
 
 Routing paths may have been changed depending on your configuration.
