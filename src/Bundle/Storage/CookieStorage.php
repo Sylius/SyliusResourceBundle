@@ -35,11 +35,6 @@ final class CookieStorage implements StorageInterface, EventSubscriberInterface,
         $this->responseCookies = new ParameterBag();
     }
 
-    /**
-     * Both bags survive the response, and $requestCookies is only refreshed in
-     * onKernelRequest. On a long-running runtime the next request therefore starts
-     * with the previous visitor's cookies still in place.
-     */
     public function reset(): void
     {
         $this->requestCookies = new ParameterBag();
