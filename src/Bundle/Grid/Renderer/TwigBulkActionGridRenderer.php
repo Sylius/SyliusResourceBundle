@@ -19,6 +19,7 @@ use Sylius\Bundle\ResourceBundle\Grid\Parser\VariablesAwareOptionsParserInterfac
 use Sylius\Bundle\ResourceBundle\Grid\View\ResourceGridView;
 use Sylius\Component\Grid\Definition\Action;
 use Sylius\Component\Grid\Renderer\BulkActionGridRendererInterface;
+use Sylius\Component\Grid\Theme\GridThemeEngine;
 use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Resource\Grid\View\GridContextAwareInterface;
 use Twig\Environment;
@@ -34,28 +35,33 @@ final class TwigBulkActionGridRenderer implements BulkActionGridRendererInterfac
 
     private ?LegacyGridExpressionParser $expressionParser;
 
+    private ?GridThemeEngine $themeEngine;
+
     public function __construct(
         Environment $twig,
         OptionsParserInterface $optionsParser,
         array $bulkActionTemplates = [],
         ?LegacyGridExpressionParser $expressionParser = null,
+        ?GridThemeEngine $themeEngine = null,
     ) {
         $this->twig = $twig;
         $this->optionsParser = $optionsParser;
         $this->bulkActionTemplates = $bulkActionTemplates;
         $this->expressionParser = $expressionParser;
+        $this->themeEngine = $themeEngine;
     }
 
     public function renderBulkAction(GridViewInterface $gridView, Action $bulkAction, $data = null): string
     {
         $type = $bulkAction->getType();
-        if (!isset($this->bulkActionTemplates[$type])) {
+        $template = $this->bulkActionTemplates[$type] ?? $this->themeEngine?->findTypeTemplate($gridView, 'bulk_action', $type);
+        if (null === $template) {
             throw new \InvalidArgumentException(sprintf('Missing template for bulk action type "%s".', $type));
         }
 
         $options = $this->parseOptions($gridView, $bulkAction->getOptions(), $data);
 
-        return $this->twig->render($this->bulkActionTemplates[$type], [
+        return $this->twig->render($template, [
             'grid' => $gridView,
             'action' => $bulkAction,
             'data' => $data,
