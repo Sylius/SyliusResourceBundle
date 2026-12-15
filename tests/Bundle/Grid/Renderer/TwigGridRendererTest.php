@@ -17,22 +17,30 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ResourceBundle\Controller\RequestConfiguration;
 use Sylius\Bundle\ResourceBundle\Grid\Parser\LegacyGridExpressionParser;
+use Sylius\Bundle\ResourceBundle\Grid\Parser\OptionsParser;
 use Sylius\Bundle\ResourceBundle\Grid\Parser\OptionsParserInterface;
 use Sylius\Bundle\ResourceBundle\Grid\Parser\VariablesAwareOptionsParserInterface;
 use Sylius\Bundle\ResourceBundle\Grid\Renderer\TwigGridRenderer;
 use Sylius\Bundle\ResourceBundle\Grid\View\ResourceGridView;
 use Sylius\Component\Grid\Definition\Action;
+use Sylius\Component\Grid\Definition\Field;
+use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\ExpressionLanguage\ExpressionEvaluator;
 use Sylius\Component\Grid\ExpressionLanguage\VariablesCollectionAggregate;
 use Sylius\Component\Grid\Parameters;
 use Sylius\Component\Grid\Renderer\GridRendererInterface;
+use Sylius\Component\Grid\Theme\GridThemeEngine;
 use Sylius\Component\Grid\View\GridView;
+use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Resource\Grid\View\ContextualGridView;
 use Sylius\Resource\Grid\View\GridContext;
+use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\PropertyAccess\PropertyAccess;
 use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 
 final class TwigGridRendererTest extends TestCase
 {
@@ -231,5 +239,82 @@ final class TwigGridRendererTest extends TestCase
             ->willReturn('<a href="#">Action!</a>');
 
         $this->assertSame('<a href="#">Action!</a>', $renderer->renderAction($gridView, $action, $data));
+    }
+
+    public function testItFallsBackOnTheThemesForTheTemplateOfAnAction(): void
+    {
+        $renderer = $this->createThemedRenderer([]);
+
+        $this->assertSame('theme link: show', $renderer->renderAction($this->createContextualGridView(), Action::fromNameAndType('show', 'link')));
+    }
+
+    public function testItFallsBackOnTheDefaultTemplateOfTheActionsOfTheThemes(): void
+    {
+        $renderer = $this->createThemedRenderer([]);
+
+        $this->assertSame('theme default: archive', $renderer->renderAction($this->createContextualGridView(), Action::fromNameAndType('archive', 'not_in_theme')));
+    }
+
+    public function testItPrefersTheConfiguredTemplateOfAnActionTypeToTheThemes(): void
+    {
+        $renderer = $this->createThemedRenderer(['link' => 'configured/link.html.twig']);
+
+        $this->assertSame('configured link: show', $renderer->renderAction($this->createContextualGridView(), Action::fromNameAndType('show', 'link')));
+    }
+
+    public function testItPrefersTheTemplateOfTheActionToTheThemes(): void
+    {
+        $renderer = $this->createThemedRenderer(['link' => 'configured/link.html.twig']);
+        $action = Action::fromNameAndType('show', 'link');
+        $action->setTemplate('action/link.html.twig');
+
+        $this->assertSame('action link: show', $renderer->renderAction($this->createContextualGridView(), $action));
+    }
+
+    /**
+     * @param array<string, string> $actionTemplates
+     */
+    private function createThemedRenderer(array $actionTemplates): TwigGridRenderer
+    {
+        $twig = new Environment(new ArrayLoader([
+            'action/link.html.twig' => 'action link: {{ action.name }}',
+            'configured/link.html.twig' => 'configured link: {{ action.name }}',
+            'app/theme/action/link.html.twig' => 'theme link: {{ action.name }}',
+            'app/theme/action/default.html.twig' => 'theme default: {{ action.name }}',
+        ]));
+
+        return new TwigGridRenderer(
+            new class() implements GridRendererInterface {
+                public function render(GridViewInterface $gridView, ?string $template = null): string
+                {
+                    throw new \LogicException('The inner renderer must not be called.');
+                }
+
+                public function renderField(GridViewInterface $gridView, Field $field, $data): string
+                {
+                    throw new \LogicException('The inner renderer must not be called.');
+                }
+
+                public function renderAction(GridViewInterface $gridView, Action $action, $data = null): string
+                {
+                    throw new \LogicException('The inner renderer must not be called.');
+                }
+
+                public function renderFilter(GridViewInterface $gridView, Filter $filter): string
+                {
+                    throw new \LogicException('The inner renderer must not be called.');
+                }
+            },
+            $twig,
+            new OptionsParser(new Container(), new ExpressionLanguage(), PropertyAccess::createPropertyAccessor()),
+            $actionTemplates,
+            null,
+            new GridThemeEngine($twig, ['app/theme.html.twig']),
+        );
+    }
+
+    private function createContextualGridView(): ContextualGridView
+    {
+        return new ContextualGridView([], Grid::fromCodeAndDriverConfiguration('app_book', 'doctrine/orm', []), new Parameters(), new GridContext());
     }
 }

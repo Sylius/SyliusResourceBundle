@@ -21,6 +21,7 @@ use Sylius\Component\Grid\Definition\Action;
 use Sylius\Component\Grid\Definition\Field;
 use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Renderer\GridRendererInterface;
+use Sylius\Component\Grid\Theme\GridThemeEngine;
 use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Resource\Grid\View\GridContextAwareInterface;
 use Twig\Environment;
@@ -38,18 +39,22 @@ final class TwigGridRenderer implements GridRendererInterface
 
     private ?LegacyGridExpressionParser $expressionParser;
 
+    private ?GridThemeEngine $themeEngine;
+
     public function __construct(
         GridRendererInterface $gridRenderer,
         Environment $twig,
         OptionsParserInterface $optionsParser,
         array $actionTemplates = [],
         ?LegacyGridExpressionParser $expressionParser = null,
+        ?GridThemeEngine $themeEngine = null,
     ) {
         $this->gridRenderer = $gridRenderer;
         $this->twig = $twig;
         $this->optionsParser = $optionsParser;
         $this->actionTemplates = $actionTemplates;
         $this->expressionParser = $expressionParser;
+        $this->themeEngine = $themeEngine;
     }
 
     public function render(GridViewInterface $gridView, ?string $template = null): string
@@ -76,7 +81,7 @@ final class TwigGridRenderer implements GridRendererInterface
 
         $type = $action->getType();
         $template = method_exists($action, 'getTemplate') ? $action->getTemplate() : null;
-        $template ??= $this->actionTemplates[$type] ?? null;
+        $template ??= $this->actionTemplates[$type] ?? $this->themeEngine?->findTypeTemplate($gridView, 'action', $type);
 
         if (null === $template) {
             throw new \InvalidArgumentException(sprintf('Missing template for action type "%s".', $type));

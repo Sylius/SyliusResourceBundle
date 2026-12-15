@@ -87,6 +87,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid_options_parser'),
             '%sylius.grid.templates.action%',
             service('sylius.resource.grid.legacy_expression_parser')->nullOnInvalid(),
+            service('sylius_grid.theme_engine')->nullOnInvalid(),
         ]);
 
     $services->alias('sylius_resource.custom_grid_renderer.twig', 'sylius.custom_grid_renderer.twig');
@@ -99,6 +100,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid_options_parser'),
             '%sylius.grid.templates.bulk_action%',
             service('sylius.resource.grid.legacy_expression_parser')->nullOnInvalid(),
+            service('sylius_grid.theme_engine')->nullOnInvalid(),
         ]);
 
     $services->alias('sylius_resource.custom_bulk_action_grid_renderer.twig', 'sylius.custom_bulk_action_grid_renderer.twig');
