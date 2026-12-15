@@ -16,6 +16,7 @@ namespace Sylius\Bundle\ResourceBundle\Tests\Grid\Renderer;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ResourceBundle\Controller\RequestConfiguration;
+use Sylius\Bundle\ResourceBundle\Grid\Parser\OptionsParser;
 use Sylius\Bundle\ResourceBundle\Grid\Parser\OptionsParserInterface;
 use Sylius\Bundle\ResourceBundle\Grid\Parser\VariablesAwareOptionsParserInterface;
 use Sylius\Bundle\ResourceBundle\Grid\Renderer\TwigBulkActionGridRenderer;
@@ -24,11 +25,16 @@ use Sylius\Component\Grid\Definition\Action;
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\Parameters;
 use Sylius\Component\Grid\Renderer\BulkActionGridRendererInterface;
+use Sylius\Component\Grid\Theme\GridThemeEngine;
 use Sylius\Component\Grid\View\GridView;
 use Sylius\Resource\Grid\View\ContextualGridView;
 use Sylius\Resource\Grid\View\GridContext;
+use Symfony\Component\DependencyInjection\Container;
+use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\PropertyAccess\PropertyAccess;
 use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 
 final class TwigBulkActionGridRendererTest extends TestCase
 {
@@ -162,5 +168,68 @@ final class TwigBulkActionGridRendererTest extends TestCase
                 'options' => [],
             ])
             ->willReturn($renderedContent);
+    }
+
+    public function testItFallsBackOnTheThemesForTheTemplateOfABulkAction(): void
+    {
+        $renderer = $this->createThemedRenderer([]);
+
+        $this->assertSame('theme delete: delete', $renderer->renderBulkAction($this->createContextualGridView(), Action::fromNameAndType('delete', 'delete')));
+    }
+
+    public function testItFallsBackOnTheDefaultTemplateOfTheBulkActionsOfTheThemes(): void
+    {
+        $renderer = $this->createThemedRenderer([]);
+
+        $this->assertSame('theme default: archive', $renderer->renderBulkAction($this->createContextualGridView(), Action::fromNameAndType('archive', 'not_in_theme')));
+    }
+
+    public function testItPrefersTheConfiguredTemplateOfABulkActionTypeToTheThemes(): void
+    {
+        $renderer = $this->createThemedRenderer(['delete' => 'configured/delete.html.twig']);
+
+        $this->assertSame('configured delete: delete', $renderer->renderBulkAction($this->createContextualGridView(), Action::fromNameAndType('delete', 'delete')));
+    }
+
+    public function testItThrowsAnExceptionIfNoThemeHasATemplateForTheBulkActionType(): void
+    {
+        $twig = new Environment(new ArrayLoader([]));
+        $renderer = new TwigBulkActionGridRenderer(
+            $twig,
+            new OptionsParser(new Container(), new ExpressionLanguage(), PropertyAccess::createPropertyAccessor()),
+            [],
+            null,
+            new GridThemeEngine($twig, ['app/theme.html.twig']),
+        );
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Missing template for bulk action type "not_in_theme".');
+
+        $renderer->renderBulkAction($this->createContextualGridView(), Action::fromNameAndType('archive', 'not_in_theme'));
+    }
+
+    /**
+     * @param array<string, string> $bulkActionTemplates
+     */
+    private function createThemedRenderer(array $bulkActionTemplates): TwigBulkActionGridRenderer
+    {
+        $twig = new Environment(new ArrayLoader([
+            'configured/delete.html.twig' => 'configured delete: {{ action.name }}',
+            'app/theme/bulk_action/delete.html.twig' => 'theme delete: {{ action.name }}',
+            'app/theme/bulk_action/default.html.twig' => 'theme default: {{ action.name }}',
+        ]));
+
+        return new TwigBulkActionGridRenderer(
+            $twig,
+            new OptionsParser(new Container(), new ExpressionLanguage(), PropertyAccess::createPropertyAccessor()),
+            $bulkActionTemplates,
+            null,
+            new GridThemeEngine($twig, ['app/theme.html.twig']),
+        );
+    }
+
+    private function createContextualGridView(): ContextualGridView
+    {
+        return new ContextualGridView([], Grid::fromCodeAndDriverConfiguration('app_book', 'doctrine/orm', []), new Parameters(), new GridContext());
     }
 }

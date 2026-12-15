@@ -70,7 +70,7 @@
         "phpunit/phpunit": "^10.0",
         "rector/rector": "^2.0",
         "sylius-labs/coding-standard": "^4.4",
-        "sylius/grid-bundle": "^1.17@alpha",
+        "sylius/grid-bundle": "dev-feat/grid-themes as 1.17.99",
         "symfony/browser-kit": "^6.4 || ^7.4 || ^8.0",
         "symfony/console": "^6.4 || ^7.4 || ^8.0",
         "symfony/css-selector": "^6.4 || ^7.4 || ^8.0",
@@ -85,6 +85,12 @@
         "twig/twig": "^3.14",
         "zenstruck/foundry": "^2.3"
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/loic425/SyliusGridBundle"
+        }
+    ],
     "conflict": {
         "behat/transliterator": "<1.2",
         "doctrine/orm": "<2.18",
