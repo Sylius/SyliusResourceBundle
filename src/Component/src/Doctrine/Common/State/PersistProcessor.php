@@ -59,10 +59,7 @@ final class PersistProcessor implements ProcessorInterface
     private function isDeferredExplicit(DoctrineObjectManager $manager, object $data): bool
     {
         $classMetadata = $manager->getClassMetadata($this->getObjectClass($data));
-        if ($classMetadata instanceof ClassMetadata && method_exists($classMetadata, 'isChangeTrackingDeferredExplicit')) {
-            return $classMetadata->isChangeTrackingDeferredExplicit();
-        }
 
-        return false;
+        return $classMetadata instanceof ClassMetadata && $classMetadata->isChangeTrackingDeferredExplicit();
     }
 }
