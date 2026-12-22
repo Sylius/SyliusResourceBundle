@@ -1,5 +1,6 @@
 includes:
     - phpstan-baseline.neon
+    - phpstan-tui.php
     - vendor/phpstan/phpstan-webmozart-assert/extension.neon
     - vendor/phpstan/phpstan-phpunit/extension.neon
 

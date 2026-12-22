@@ -24,6 +24,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\GridBundle\SyliusGridBundle;
+use Sylius\Bundle\ResourceBundle\Command\ResourceTuiCommand;
 use Sylius\Bundle\ResourceBundle\Controller\ResourceController;
 use Sylius\Bundle\ResourceBundle\DependencyInjection\SyliusResourceExtension;
 use Sylius\Bundle\ResourceBundle\Doctrine\ResourceMappingDriverChain;
@@ -32,9 +33,12 @@ use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\BookWithAliasRe
 use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\BookWithApplicationNameResource;
 use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\DummyResource;
 use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\NoDriverResource;
+use Sylius\Component\Grid\Tui\GridBrowserInterface;
 use Sylius\Resource\Doctrine\Common\State\PersistProcessor;
 use Sylius\Resource\Doctrine\Common\State\RemoveProcessor;
 use Sylius\Resource\Factory\Factory;
+use Sylius\Resource\Tui\ResourceBrowserInterface;
+use Symfony\Component\Tui\Tui;
 
 #[CoversClass(SyliusResourceExtension::class)]
 final class SyliusResourceExtensionTest extends AbstractExtensionTestCase
@@ -472,6 +476,29 @@ final class SyliusResourceExtensionTest extends AbstractExtensionTestCase
         yield ['sylius_resource.twig.context.factory.default', 'sylius.twig.context.factory.default'];
         yield ['sylius_resource.twig.context.factory.legacy', 'sylius.twig.context.factory.legacy'];
         yield ['sylius_resource.twig.context.factory.request', 'sylius.twig.context.factory.request'];
+    }
+
+    #[Test]
+    public function it_registers_the_terminal_interface_when_the_grid_provides_its_own(): void
+    {
+        $this->setParameter('kernel.bundles', ['SyliusGridBundle' => SyliusGridBundle::class]);
+
+        $this->load();
+
+        if (class_exists(Tui::class) && interface_exists(GridBrowserInterface::class)) {
+            $this->assertContainerBuilderHasService('sylius_resource.console.command.resource_tui', ResourceTuiCommand::class);
+            $this->assertContainerBuilderHasAlias(ResourceBrowserInterface::class, 'sylius_resource.tui.browser');
+        } else {
+            $this->assertContainerBuilderNotHasService('sylius_resource.console.command.resource_tui');
+        }
+    }
+
+    #[Test]
+    public function it_does_not_register_the_terminal_interface_without_the_grid_bundle(): void
+    {
+        $this->load();
+
+        $this->assertContainerBuilderNotHasService('sylius_resource.console.command.resource_tui');
     }
 
     protected function getContainerExtensions(): array

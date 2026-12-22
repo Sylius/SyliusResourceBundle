@@ -96,12 +96,14 @@
         "pagerfanta/pagerfanta" : "<4.4",
         "willdurand/hateoas-bundle": "<2.5 || ^3.0",
         "winzou/state-machine-bundle": "<0.6.2",
+        "symfony/tui": "<8.1",
         "symfony/workflow": "<6.4 || >=7.0,<7.4",
         "twig/twig": "<3.0"
     },
     "suggest": {
         "doctrine/orm": "^2.20",
-        "sylius/locale": "^1.0"
+        "sylius/locale": "^1.0",
+        "symfony/tui": "To manage the resources in the terminal with the sylius:resource:tui command, with sylius/grid-bundle (^8.1)"
     },
     "config": {
         "allow-plugins": {

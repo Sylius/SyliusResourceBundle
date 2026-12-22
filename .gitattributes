@@ -9,6 +9,7 @@
 /Makefile export-ignore
 /phpstan.neon export-ignore
 /phpstan-baseline.neon export-ignore
+/phpstan-tui.php export-ignore
 /phpunit.xml.dist export-ignore
 /psalm.xml export-ignore
 /rector.php
