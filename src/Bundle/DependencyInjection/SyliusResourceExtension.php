@@ -21,6 +21,7 @@ use Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\Doctrine\DoctrinePHP
 use Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\DriverProvider;
 use Sylius\Bundle\ResourceBundle\Form\Type\DefaultResourceType;
 use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+use Sylius\Component\Grid\Tui\GridBrowserInterface;
 use Sylius\Component\Resource\Factory\FactoryInterface as LegacyFactoryInterface;
 use Sylius\Resource\Factory\Factory;
 use Sylius\Resource\Factory\FactoryInterface;
@@ -50,6 +51,7 @@ use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Symfony\Component\Finder\Finder;
 use function Symfony\Component\String\u;
+use Symfony\Component\Tui\Tui;
 
 final class SyliusResourceExtension extends Extension implements PrependExtensionInterface
 {
@@ -65,6 +67,11 @@ final class SyliusResourceExtension extends Extension implements PrependExtensio
         $bundles = $container->getParameter('kernel.bundles');
         if (array_key_exists('SyliusGridBundle', $bundles)) {
             $loader->load('services/integrations/grid.php');
+        }
+
+        // The terminal interface builds on the widgets of the grid component, which need the optional symfony/tui
+        if (array_key_exists('SyliusGridBundle', $bundles) && class_exists(Tui::class) && interface_exists(GridBrowserInterface::class)) {
+            $loader->load('services/integrations/tui.php');
         }
 
         if ($config['translation']['enabled']) {

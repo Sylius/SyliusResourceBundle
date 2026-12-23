@@ -59,6 +59,7 @@ jobs:
                     -   php: "8.4"
                         orm: "3.*"
                         symfony: "8.1.*"
+                        symfony-workflow: "8.1.*"
                     # with Behat transliterator and Gedmo Doctrine extensions optional packages
                     -   behat-transliterator: '^1.2'
                         gedmo-doctrine-extensions: '^3.17.1'
@@ -151,6 +152,12 @@ jobs:
                 if: matrix.symfony-workflow != ''
                 run: |
                     composer require --dev symfony/workflow "${{ matrix.symfony-workflow }}" --no-update --no-scripts
+
+            -
+                name: Install Symfony TUI on Symfony 8
+                if: startsWith(matrix.symfony, '8.')
+                run: |
+                    composer require --dev "symfony/tui:^8.1" --no-update --no-scripts
 
             -
                 name: Install MongoDB ODM package

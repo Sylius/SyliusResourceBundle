@@ -60,8 +60,12 @@
     },
     "conflict": {
         "doctrine/orm": "<2.18",
+        "symfony/tui": "<8.1",
         "twig/twig": "<3.0",
         "winzou/state-machine": "<0.4"
+    },
+    "suggest": {
+        "symfony/tui": "To manage the resources in the terminal, with sylius/grid (^8.1)"
     },
     "extra": {
         "branch-alias": {
