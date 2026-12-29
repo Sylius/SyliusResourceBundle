@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Validator;
 
-use Sylius\Bundle\ResourceBundle\Validator\Constraints\Enabled;
-use Sylius\Resource\Model\ToggleableInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Resource\Symfony\Validator\EnabledValidator::class);
 
-final class EnabledValidator extends ConstraintValidator
-{
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\Validator\EnabledValidator" instead. */
+    final class EnabledValidator extends \Sylius\Resource\Symfony\Validator\EnabledValidator
     {
-        Assert::isInstanceOf($constraint, Enabled::class);
-
-        if (null === $value) {
-            return;
-        }
-
-        if (!$value instanceof ToggleableInterface) {
-            throw new \InvalidArgumentException(sprintf(
-                '"%s" validates "%s" instances only',
-                __CLASS__,
-                ToggleableInterface::class,
-            ));
-        }
-
-        if (!$value->isEnabled()) {
-            $this->context->addViolation($constraint->message);
-        }
     }
 }

@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Tests\Validator;
 
-use Sylius\Bundle\ResourceBundle\Validator\Constraints\Enabled;
-use Sylius\Bundle\ResourceBundle\Validator\EnabledValidator;
 use Sylius\Resource\Model\ToggleableInterface;
+use Sylius\Resource\Symfony\Validator\Constraints\Enabled;
+use Sylius\Resource\Symfony\Validator\EnabledValidator;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 /**

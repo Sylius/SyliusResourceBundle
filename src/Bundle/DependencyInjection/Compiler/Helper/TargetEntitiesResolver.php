@@ -13,67 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\Helper;
 
-use Sylius\Resource\Model\ResourceInterface;
+class_exists(\Sylius\Resource\Symfony\DependencyInjection\Compiler\Helper\TargetEntitiesResolver::class);
 
-final class TargetEntitiesResolver implements TargetEntitiesResolverInterface
-{
-    public function resolve(array $resourcesConfiguration): array
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\DependencyInjection\Compiler\Helper\TargetEntitiesResolver" instead. */
+    final class TargetEntitiesResolver extends \Sylius\Resource\Symfony\DependencyInjection\Compiler\Helper\TargetEntitiesResolver
     {
-        $interfaces = [];
-
-        foreach ($resourcesConfiguration as $alias => $configuration) {
-            $model = $this->getModel($alias, $configuration);
-
-            $modelInterfaces = class_implements($model) ?: [];
-
-            foreach ($modelInterfaces as $interface) {
-                if ($interface === ResourceInterface::class) {
-                    continue;
-                }
-
-                if (isset($interfaces[$interface]) && in_array($model, $interfaces[$interface], true)) {
-                    continue;
-                }
-
-                $interfaces[$interface][] = $model;
-            }
-        }
-
-        $interfaces = array_filter($interfaces, static function (array $classes): bool {
-            return count($classes) === 1;
-        });
-
-        $interfaces = array_map(static function (array $classes): string {
-            return current($classes);
-        }, $interfaces);
-
-        foreach ($resourcesConfiguration as $alias => $configuration) {
-            if (isset($configuration['classes']['interface'])) {
-                $model = $this->getModel($alias, $configuration);
-                $interface = $configuration['classes']['interface'];
-
-                trigger_deprecation(
-                    'sylius/resource-bundle',
-                    '1.6',
-                    'Specifying the interface for resources is deprecated and will be removed in 2.0. Please rely on auto-discovering interfaces instead. Triggered by resource "%s" with model "%s" and interface "%s".',
-                    $alias,
-                    $model,
-                    $interface,
-                );
-
-                $interfaces[$interface] = $model;
-            }
-        }
-
-        return $interfaces;
-    }
-
-    private function getModel(string $alias, array $configuration): string
-    {
-        if (!isset($configuration['classes']['model'])) {
-            throw new \InvalidArgumentException(sprintf('Could not get model class from resource "%s".', $alias));
-        }
-
-        return $configuration['classes']['model'];
     }
 }

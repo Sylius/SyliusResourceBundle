@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\Form\EventSubscriber;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 use Sylius\Resource\Model\CodeAwareInterface;
+use Sylius\Resource\Symfony\Form\EventSubscriber\AddCodeFormSubscriber;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;

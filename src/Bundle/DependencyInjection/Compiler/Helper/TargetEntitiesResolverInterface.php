@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\Helper;
 
-interface TargetEntitiesResolverInterface
-{
-    /**
-     * @return array Interface to class map.
-     */
-    public function resolve(array $resourcesConfiguration): array;
+interface_exists(\Sylius\Resource\Symfony\DependencyInjection\Compiler\Helper\TargetEntitiesResolverInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\DependencyInjection\Compiler\Helper\TargetEntitiesResolverInterface" instead. */
+    interface TargetEntitiesResolverInterface extends \Sylius\Resource\Symfony\DependencyInjection\Compiler\Helper\TargetEntitiesResolverInterface
+    {
+    }
 }

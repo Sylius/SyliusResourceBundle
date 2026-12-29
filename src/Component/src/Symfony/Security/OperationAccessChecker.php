@@ -37,17 +37,17 @@ final class OperationAccessChecker implements OperationAccessCheckerInterface
 
     public function isGranted(Operation $operation, Context $context, array $extraVariables = []): bool
     {
+        $expression = $operation->getSecurity();
+        if (null === $expression) {
+            return true;
+        }
+
         if (null === $this->tokenStorage || null === $this->authenticationTrustResolver) {
             throw new \LogicException('The "symfony/security" library must be installed to use the "security" attribute.');
         }
 
         if (null === $this->expressionLanguage) {
             throw new \LogicException('The "symfony/expression-language" library must be installed to use the "security" attribute.');
-        }
-
-        $expression = $operation->getSecurity();
-        if (null === $expression) {
-            return true;
         }
 
         $token = $this->tokenStorage->getToken();

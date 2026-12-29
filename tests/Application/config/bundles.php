@@ -17,7 +17,7 @@ use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use FOS\RestBundle\FOSRestBundle;
 use JMS\SerializerBundle\JMSSerializerBundle;
 use Sylius\Bundle\GridBundle\SyliusGridBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+use Sylius\Resource\Symfony\SyliusResourceBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\SecurityBundle\SecurityBundle;
 use Symfony\Bundle\TwigBundle\TwigBundle;

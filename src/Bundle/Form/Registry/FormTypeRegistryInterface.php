@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Form\Registry;
 
-interface FormTypeRegistryInterface
-{
-    public function add(string $identifier, string $typeIdentifier, string $formType): void;
+interface_exists(\Sylius\Resource\Symfony\Form\Registry\FormTypeRegistryInterface::class);
 
-    public function get(string $identifier, string $typeIdentifier): ?string;
-
-    public function has(string $identifier, string $typeIdentifier): bool;
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\Form\Registry\FormTypeRegistryInterface" instead. */
+    interface FormTypeRegistryInterface extends \Sylius\Resource\Symfony\Form\Registry\FormTypeRegistryInterface
+    {
+    }
 }

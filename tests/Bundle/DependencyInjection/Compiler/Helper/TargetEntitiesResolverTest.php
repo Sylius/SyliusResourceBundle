@@ -14,8 +14,6 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Compiler\Helper;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\Helper\TargetEntitiesResolver;
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\Helper\TargetEntitiesResolverInterface;
 use Sylius\Bundle\ResourceBundle\Tests\Fixtures\AnimalInterface;
 use Sylius\Bundle\ResourceBundle\Tests\Fixtures\Bear;
 use Sylius\Bundle\ResourceBundle\Tests\Fixtures\BearInterface;
@@ -23,6 +21,8 @@ use Sylius\Bundle\ResourceBundle\Tests\Fixtures\Fly;
 use Sylius\Bundle\ResourceBundle\Tests\Fixtures\FlyInterface;
 use Sylius\Bundle\ResourceBundle\Tests\Fixtures\MammalInterface;
 use Sylius\Bundle\ResourceBundle\Tests\Fixtures\Resource;
+use Sylius\Resource\Symfony\DependencyInjection\Compiler\Helper\TargetEntitiesResolver;
+use Sylius\Resource\Symfony\DependencyInjection\Compiler\Helper\TargetEntitiesResolverInterface;
 
 final class TargetEntitiesResolverTest extends TestCase
 {

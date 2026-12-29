@@ -2,6 +2,78 @@
 
 ### FROM `1.14.x` to `1.15.x`
 
+#### Bundle namespace
+
+The classes of the bundle have moved into the component, in the `Sylius\Resource` namespace:
+
+| Before                                                             | After                                                 |
+|--------------------------------------------------------------------|-------------------------------------------------------|
+| `Sylius\Bundle\ResourceBundle\AbstractResourceBundle`              | `Sylius\Resource\Symfony\AbstractResourceBundle`      |
+| `Sylius\Bundle\ResourceBundle\ResourceBundleInterface`             | `Sylius\Resource\Symfony\ResourceBundleInterface`     |
+| `Sylius\Bundle\ResourceBundle\SyliusResourceBundle`                | `Sylius\Resource\Symfony\SyliusResourceBundle`        |
+| `Sylius\Bundle\ResourceBundle\Command\*`                           | `Sylius\Resource\Symfony\Command\*`                   |
+| `Sylius\Bundle\ResourceBundle\DependencyInjection\*`               | `Sylius\Resource\Symfony\DependencyInjection\*`       |
+| `Sylius\Bundle\ResourceBundle\Form\*`                              | `Sylius\Resource\Symfony\Form\*`                      |
+| `Sylius\Bundle\ResourceBundle\Validator\*`                         | `Sylius\Resource\Symfony\Validator\*`                 |
+| `Sylius\Bundle\ResourceBundle\Doctrine\ORM\*`                      | `Sylius\Resource\Doctrine\ORM\*`                      |
+| `Sylius\Bundle\ResourceBundle\Doctrine\ResourceMappingDriverChain` | `Sylius\Resource\Doctrine\ResourceMappingDriverChain` |
+| `Sylius\Bundle\ResourceBundle\EventListener\AbstractDoctrineListener` | `Sylius\Resource\Doctrine\EventListener\AbstractDoctrineListener` |
+| `Sylius\Bundle\ResourceBundle\EventListener\ORM*`                  | `Sylius\Resource\Doctrine\ORM\EventListener\ORM*`     |
+| `Sylius\Bundle\ResourceBundle\ExpressionLanguage\*`                | `Sylius\Resource\Symfony\ExpressionLanguage\*`        |
+| `Sylius\Bundle\ResourceBundle\Grid\ExpressionLanguage\*`           | `Sylius\Resource\Grid\ExpressionLanguage\*`           |
+| `Sylius\Bundle\ResourceBundle\Storage\*`                           | `Sylius\Resource\Storage\*`                           |
+
+The previous names of the classes are kept as aliases until 2.0, so most applications do not need any change:
+
+- the bundle can still be registered as `Sylius\Bundle\ResourceBundle\SyliusResourceBundle` in `config/bundles.php`;
+- the service ids named after one of these classes are kept as deprecated aliases: overriding or decorating them still works;
+- the repositories are still autowired by argument name with the previous types, such as `Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository $bookRepository`;
+- `Sylius\Bundle\ResourceBundle\Doctrine\ResourceMappingDriverChain` still is the id of its service: keep using it to override the service until 2.0, decorating works with both names;
+- the constraint validators registered with the previous names still apply;
+- the form type extensions still apply when `getExtendedTypes()` returns the previous names,
+  after the ones that return the new names, whatever their priorities.
+
+The former system stays in the `Sylius\Bundle\ResourceBundle` namespace: the `ResourceController` and its services, `Routing\*`, `Grid\*` (except `Grid\ExpressionLanguage\*`),
+the Doctrine ODM and PHPCR support, and the compiler passes dedicated to them. Its services are configured in `src/Bundle/config`.
+
+Some code compares class names, which aliases do not resolve. Check yours if it looks for `Sylius\Bundle\ResourceBundle\SyliusResourceBundle`
+in the values of the `kernel.bundles` parameter: use the `SyliusResourceBundle` key instead.
+
+The form component also matches the types by name in the unit tests that extend `TypeTestCase`, where the container does not register the previous names.
+If such a test preloads `ResourceAutocompleteChoiceType`, or another type that has constructor arguments, use the new class name in the test and in the types it covers,
+or wrap the preloaded extension.
+
+The resources of the bundle have moved from `src/Bundle/Resources` to `src/Component`, in the `config`, `templates` and `translations` directories.
+The `@SyliusResource` Twig namespace has not changed, but update your application if it imports a file of the bundle,
+such as `@SyliusResourceBundle/Resources/config/services.php`: use `@SyliusResourceBundle/config/services.php`.
+The services of the former system have moved to `src/Bundle/config`, which this notation does not reach:
+import them with their path, such as `%kernel.project_dir%/vendor/sylius/resource-bundle/src/Bundle/config/routing.php`.
+
+#### Using sylius/resource without the bundle package
+
+The new system, based on the operations, now works with the `sylius/resource` package only:
+
+```bash
+composer require sylius/resource
+```
+
+```php
+// config/bundles.php
+return [
+    // ...
+    Sylius\Resource\Symfony\SyliusResourceBundle::class => ['all' => true],
+];
+```
+
+The former system is only registered when `sylius/resource-bundle` is installed. Without it:
+
+- the `Sylius\Bundle\ResourceBundle` namespace is not available: use the new names of the classes, such as `Sylius\Resource\Symfony\SyliusResourceBundle`;
+- there are no `app.controller.book` services, and configuring the `controller` class of a resource is an error;
+- the `sylius.resource`, `sylius.resource_api`, `#[SyliusRoute]` and `#[SyliusCrudRoutes]` routes are not available: use the operations;
+- the grids use the renderers of `sylius/grid-bundle`, which do not parse the former expressions of the action options, such as `resource.id`;
+- the Doctrine MongoDB and PHPCR drivers are not available;
+- the `authorization_checker` option has no effect.
+
 #### Service ids
 
 The bundle's service ids now have aliases prefixed with `sylius_resource.`, the bundle's alias, instead of `sylius.`.

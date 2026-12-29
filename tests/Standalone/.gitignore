@@ -1,0 +1,4 @@
+/composer.lock
+/var/
+/vendor/
+/.phpunit.result.cache

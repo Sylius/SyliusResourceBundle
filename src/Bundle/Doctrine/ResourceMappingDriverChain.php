@@ -13,57 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Doctrine;
 
-use Doctrine\Persistence\Mapping\ClassMetadata;
-use Doctrine\Persistence\Mapping\Driver\MappingDriver;
-use Doctrine\Persistence\Mapping\Driver\MappingDriverChain;
-use Sylius\Resource\Metadata\RegistryInterface;
+class_exists(\Sylius\Resource\Doctrine\ResourceMappingDriverChain::class);
 
-/**
- * It needs to extend MappingDriverChain in order to be compatible with Gedmo/DoctrineExtensions.
- *
- * @see \Gedmo\Mapping\ExtensionMetadataFactory::getDriver()
- */
-final class ResourceMappingDriverChain extends MappingDriverChain
-{
-    private RegistryInterface $resourceRegistry;
-
-    public function __construct(MappingDriver $mappingDriver, RegistryInterface $resourceRegistry)
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Doctrine\ResourceMappingDriverChain" instead. */
+    final class ResourceMappingDriverChain extends \Sylius\Resource\Doctrine\ResourceMappingDriverChain
     {
-        $this->resourceRegistry = $resourceRegistry;
-
-        $this->setDefaultDriver($mappingDriver);
-    }
-
-    public function loadMetadataForClass($className, ClassMetadata $metadata): void
-    {
-        parent::loadMetadataForClass($className, $metadata);
-
-        $this->convertResourceMappedSuperclass($metadata);
-    }
-
-    /**
-     * @psalm-suppress NoInterfaceProperties https://github.com/vimeo/psalm/issues/2206
-     */
-    private function convertResourceMappedSuperclass(ClassMetadata $metadata): void
-    {
-        if (!isset($metadata->isMappedSuperclass)) {
-            return;
-        }
-
-        if (false === $metadata->isMappedSuperclass) {
-            return;
-        }
-
-        try {
-            $resourceMetadata = $this->resourceRegistry->getByClass($metadata->getName());
-        } catch (\InvalidArgumentException $exception) {
-            return;
-        }
-
-        if ($metadata->getName() !== $resourceMetadata->getClass('model')) {
-            return;
-        }
-
-        $metadata->isMappedSuperclass = false;
     }
 }

@@ -13,48 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Form\EventSubscriber;
 
-use Sylius\Resource\Exception\UnexpectedTypeException;
-use Sylius\Resource\Model\CodeAwareInterface;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
+class_exists(\Sylius\Resource\Symfony\Form\EventSubscriber\AddCodeFormSubscriber::class);
 
-final class AddCodeFormSubscriber implements EventSubscriberInterface
-{
-    private string $type;
-
-    private array $options;
-
-    public function __construct(?string $type = null, array $options = [])
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\Form\EventSubscriber\AddCodeFormSubscriber" instead. */
+    final class AddCodeFormSubscriber extends \Sylius\Resource\Symfony\Form\EventSubscriber\AddCodeFormSubscriber
     {
-        $this->type = $type ?? TextType::class;
-        $this->options = $options;
-    }
-
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            FormEvents::PRE_SET_DATA => 'preSetData',
-        ];
-    }
-
-    public function preSetData(FormEvent $event): void
-    {
-        $resource = $event->getData();
-        $disabled = false;
-
-        if ($resource instanceof CodeAwareInterface) {
-            $disabled = null !== $resource->getCode();
-        } elseif (null !== $resource) {
-            throw new UnexpectedTypeException($resource, CodeAwareInterface::class);
-        }
-
-        $form = $event->getForm();
-        $form->add('code', $this->type, array_merge(
-            ['label' => 'sylius.ui.code'],
-            $this->options,
-            ['disabled' => $disabled],
-        ));
     }
 }

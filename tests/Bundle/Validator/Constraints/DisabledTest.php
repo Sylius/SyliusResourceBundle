@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\Validator\Constraints;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Validator\Constraints\Disabled;
+use Sylius\Resource\Symfony\Validator\Constraints\Disabled;
 
 final class DisabledTest extends TestCase
 {

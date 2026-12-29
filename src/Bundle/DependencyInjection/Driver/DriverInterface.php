@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\DependencyInjection\Driver;
 
-use Sylius\Resource\Metadata\MetadataInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+interface_exists(\Sylius\Resource\Symfony\DependencyInjection\Driver\DriverInterface::class);
 
-interface DriverInterface
-{
-    public function load(ContainerBuilder $container, MetadataInterface $metadata): void;
-
-    /**
-     * Returns unique name of the driver.
-     */
-    public function getType(): string;
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\DependencyInjection\Driver\DriverInterface" instead. */
+    interface DriverInterface extends \Sylius\Resource\Symfony\DependencyInjection\Driver\DriverInterface
+    {
+    }
 }

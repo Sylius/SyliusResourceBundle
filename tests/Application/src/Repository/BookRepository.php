@@ -16,7 +16,7 @@ namespace App\Repository;
 use App\Entity\Book;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\ResourceRepositoryTrait;
+use Sylius\Resource\Doctrine\ORM\ResourceRepositoryTrait;
 
 final class BookRepository extends ServiceEntityRepository implements BookRepositoryInterface
 {

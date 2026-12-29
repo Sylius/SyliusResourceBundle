@@ -13,66 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\Doctrine;
 
-use Doctrine\Common\Persistence\ObjectManager as DeprecatedObjectManager;
-use Doctrine\Persistence\ObjectManager;
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\AbstractDriver;
-use Sylius\Resource\Metadata\MetadataInterface;
-use Symfony\Component\DependencyInjection\Alias;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Definition;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Resource\Symfony\DependencyInjection\Driver\Doctrine\AbstractDoctrineDriver::class);
 
-abstract class AbstractDoctrineDriver extends AbstractDriver
-{
-    protected function getClassMetadataDefinition(MetadataInterface $metadata): Definition
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\DependencyInjection\Driver\Doctrine\AbstractDoctrineDriver" instead. */
+    abstract class AbstractDoctrineDriver extends \Sylius\Resource\Symfony\DependencyInjection\Driver\Doctrine\AbstractDoctrineDriver
     {
-        $definition = new Definition($this->getClassMetadataClassname());
-        $definition
-            ->setFactory([new Reference($this->getManagerServiceId($metadata)), 'getClassMetadata'])
-            ->setArguments([$metadata->getClass('model')])
-            ->setPublic(false)
-        ;
-
-        return $definition;
     }
-
-    protected function addManager(ContainerBuilder $container, MetadataInterface $metadata): void
-    {
-        $container->setAlias(
-            $metadata->getServiceId('manager'),
-            new Alias($this->getManagerServiceId($metadata), true),
-        );
-
-        foreach ([DeprecatedObjectManager::class, ObjectManager::class] as $objectManagerClass) {
-            if (!class_exists($objectManagerClass)) {
-                continue;
-            }
-
-            $container->registerAliasForArgument(
-                $metadata->getServiceId('manager'),
-                $objectManagerClass,
-                $metadata->getHumanizedName() . ' manager',
-            );
-        }
-    }
-
-    /**
-     * Return the configured object managre name, or NULL if the default
-     * manager should be used.
-     */
-    protected function getObjectManagerName(MetadataInterface $metadata): ?string
-    {
-        if (!$metadata->hasParameter('options')) {
-            return null;
-        }
-
-        /** @var string[] $options */
-        $options = $metadata->getParameter('options');
-
-        return $options['object_manager'] ?? null;
-    }
-
-    abstract protected function getManagerServiceId(MetadataInterface $metadata): string;
-
-    abstract protected function getClassMetadataClassname(): string;
 }

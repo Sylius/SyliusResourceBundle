@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\Form\Registry;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Form\Registry\FormTypeRegistry;
-use Sylius\Bundle\ResourceBundle\Form\Registry\FormTypeRegistryInterface;
+use Sylius\Resource\Symfony\Form\Registry\FormTypeRegistry;
+use Sylius\Resource\Symfony\Form\Registry\FormTypeRegistryInterface;
 
 final class FormTypeRegistryTest extends TestCase
 {

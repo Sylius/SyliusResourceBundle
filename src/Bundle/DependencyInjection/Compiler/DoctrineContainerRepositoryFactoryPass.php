@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\Doctrine\DoctrineORMDriver;
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Resource\Symfony\DependencyInjection\Compiler\DoctrineContainerRepositoryFactoryPass::class);
 
-/**
- * Resolves given target entities with container parameters.
- * Usable only with *doctrine/orm* driver.
- */
-final class DoctrineContainerRepositoryFactoryPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\DependencyInjection\Compiler\DoctrineContainerRepositoryFactoryPass" instead. */
+    final class DoctrineContainerRepositoryFactoryPass extends \Sylius\Resource\Symfony\DependencyInjection\Compiler\DoctrineContainerRepositoryFactoryPass
     {
-        if (!$container->hasParameter(DoctrineORMDriver::GENERIC_ENTITIES_PARAMETER)) {
-            $container->setParameter(DoctrineORMDriver::GENERIC_ENTITIES_PARAMETER, []);
-        }
     }
 }

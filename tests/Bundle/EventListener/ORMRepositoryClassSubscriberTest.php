@@ -18,7 +18,8 @@ use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Doctrine\ORM\Events;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\EventListener\ORMRepositoryClassSubscriber;
+use Sylius\Resource\Doctrine\ORM\EventListener\ORMRepositoryClassSubscriber;
+use Sylius\Resource\Doctrine\ORM\ResourceLogEntryRepository;
 use Sylius\Resource\Metadata\MetadataInterface;
 use Sylius\Resource\Metadata\RegistryInterface;
 
@@ -80,6 +81,26 @@ final class ORMRepositoryClassSubscriberTest extends TestCase
             ->expects($this->once())
             ->method('getClassMetadata')
             ->willReturn($classMetadata);
+
+        $this->subscriber->loadClassMetadata($event);
+    }
+
+    public function testItSetsTheActualClassWhenTheRepositoryIsConfiguredWithAFormerName(): void
+    {
+        $metadata = $this->createMock(MetadataInterface::class);
+        $metadata->method('hasClass')->with('repository')->willReturn(true);
+        $metadata->method('getClass')->with('repository')->willReturn('Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\ResourceLogEntryRepository');
+        $this->registry->method('getByClass')->with('Foo')->willReturn($metadata);
+
+        $classMetadata = $this->createMock(ClassMetadata::class);
+        $classMetadata->method('getName')->willReturn('Foo');
+        $classMetadata
+            ->expects($this->once())
+            ->method('setCustomRepositoryClass')
+            ->with(ResourceLogEntryRepository::class);
+
+        $event = $this->createMock(LoadClassMetadataEventArgs::class);
+        $event->method('getClassMetadata')->willReturn($classMetadata);
 
         $this->subscriber->loadClassMetadata($event);
     }

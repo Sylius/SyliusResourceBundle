@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\Form\Extension;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Form\Extension\CollectionTypeExtension;
+use Sylius\Resource\Symfony\Form\Extension\CollectionTypeExtension;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormInterface;

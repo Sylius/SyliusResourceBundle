@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of the Sylius package.
+ *
+ * (c) Sylius Sp. z o.o.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 use PhpCsFixer\Fixer\ClassNotation\VisibilityRequiredFixer;
 use PhpCsFixer\Fixer\Comment\HeaderCommentFixer;
 use PhpCsFixer\Fixer\FunctionNotation\MethodArgumentSpaceFixer;
@@ -22,8 +33,7 @@ return static function (ECSConfig $ecsConfig): void {
 
     $ecsConfig->ruleWithConfiguration(HeaderCommentFixer::class, [
             'location' => 'after_open',
-            'header' =>
-'This file is part of the Sylius package.
+            'header' => 'This file is part of the Sylius package.
 
 (c) Sylius Sp. z o.o.
 
@@ -43,5 +53,6 @@ file that was distributed with this source code.',
         'src/Component/vendor/*',
         'src/Component/Reflection/ClassReflection.php',
         '**/var/*',
+        'tests/Standalone/vendor/*',
     ]);
 };

@@ -196,6 +196,44 @@ jobs:
                     (cd tests/Application && bin/console lint:container --env=test_without_twig)
                     composer require "sylius/grid-bundle: ^1.17@dev" --no-scripts --dev
 
+    tests_without_bundle_package:
+        runs-on: ubuntu-latest
+        name: "sylius/resource without sylius/resource-bundle, PHP ${{ matrix.php }}, Symfony ${{ matrix.symfony }}"
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    -   php: "8.2"
+                        symfony: "6.4.*"
+                    -   php: "8.3"
+                        symfony: "7.4.*"
+                    -   php: "8.4"
+                        symfony: "8.1.*"
+
+        steps:
+            -
+                uses: actions/checkout@v4
+
+            -
+                name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: "${{ matrix.php }}"
+                    coverage: none
+                    tools: 'composer:v2, flex'
+
+            -
+                name: Restrict Symfony version
+                run: (cd tests/Standalone && composer config extra.symfony.require "${{ matrix.symfony }}")
+
+            -
+                name: Install dependencies
+                run: (cd tests/Standalone && composer update --no-scripts --prefer-stable --prefer-dist)
+
+            -
+                name: Run PHPUnit tests
+                run: (cd tests/Standalone && vendor/bin/phpunit)
+
     tests_with_skeleton:
         runs-on: ubuntu-latest
         name: "Tests with the Symfony Skeleton PHP ${{ matrix.php }}${{ matrix.skeleton != '' && format(', Skeleton {0}', matrix.skeleton) || '' }}"

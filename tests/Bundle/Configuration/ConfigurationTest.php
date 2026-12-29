@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ResourceBundle\Tests\Configuration;
 
 use Matthias\SymfonyConfigTest\PhpUnit\ConfigurationTestCaseTrait;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Configuration;
+use Sylius\Resource\Symfony\DependencyInjection\Configuration;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
 class ConfigurationTest extends TestCase

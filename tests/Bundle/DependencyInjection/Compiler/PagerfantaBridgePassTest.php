@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Compiler;
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractCompilerPassTestCase;
 use Pagerfanta\Twig\Extension\PagerfantaExtension;
 use Pagerfanta\View\ViewFactory;
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\PagerfantaBridgePass;
+use Sylius\Resource\Symfony\DependencyInjection\Compiler\PagerfantaBridgePass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 final class PagerfantaBridgePassTest extends AbstractCompilerPassTestCase

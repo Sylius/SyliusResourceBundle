@@ -18,7 +18,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\Form\Builder\DefaultFormBuilder;
+use Sylius\Resource\Doctrine\ORM\Form\Builder\DefaultFormBuilder;
 use Sylius\Resource\Metadata\Metadata;
 use Sylius\Resource\Metadata\MetadataInterface;
 use Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface;

@@ -33,6 +33,49 @@ parameters:
         # Contains deprecated interfaces and implementations that will be removed in 2.0
         - 'src/Component/legacy/'
 
+        # Stubs of the classes that moved to the "Sylius\Resource" namespace, that will be removed in 2.0
+        - 'src/Bundle/AbstractResourceBundle.php'
+        - 'src/Bundle/Command/'
+        - 'src/Bundle/DependencyInjection/Compiler/CsrfTokenManagerPass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/DoctrineContainerRepositoryFactoryPass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/DoctrineTargetEntitiesResolverPass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/Helper/'
+        - 'src/Bundle/DependencyInjection/Compiler/PagerfantaBridgePass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/PrioritizedCompositeServicePass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/RegisterFormBuilderPass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/RegisterResourceRepositoryPass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/RegisterResourcesPass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/TwigPass.php'
+        - 'src/Bundle/DependencyInjection/Compiler/WinzouStateMachinePass.php'
+        - 'src/Bundle/DependencyInjection/Configuration.php'
+        - 'src/Bundle/DependencyInjection/Driver/AbstractDriver.php'
+        - 'src/Bundle/DependencyInjection/Driver/Doctrine/AbstractDoctrineDriver.php'
+        - 'src/Bundle/DependencyInjection/Driver/Doctrine/DoctrineORMDriver.php'
+        - 'src/Bundle/DependencyInjection/Driver/DriverInterface.php'
+        - 'src/Bundle/DependencyInjection/Driver/DriverProvider.php'
+        - 'src/Bundle/DependencyInjection/Driver/Exception/'
+        - 'src/Bundle/DependencyInjection/Extension/'
+        - 'src/Bundle/DependencyInjection/PagerfantaConfiguration.php'
+        - 'src/Bundle/DependencyInjection/PagerfantaExtension.php'
+        - 'src/Bundle/DependencyInjection/SyliusResourceExtension.php'
+        - 'src/Bundle/Doctrine/ORM/'
+        - 'src/Bundle/EventListener/AbstractDoctrineListener.php'
+        - 'src/Bundle/EventListener/ORMMappedSuperClassSubscriber.php'
+        - 'src/Bundle/EventListener/ORMRepositoryClassSubscriber.php'
+        - 'src/Bundle/EventListener/ORMTranslatableListener.php'
+        - 'src/Bundle/ExpressionLanguage/'
+        - 'src/Bundle/Doctrine/ResourceMappingDriverChain.php'
+        - 'src/Bundle/Form/DataTransformer/'
+        - 'src/Bundle/Form/EventSubscriber/'
+        - 'src/Bundle/Form/Extension/'
+        - 'src/Bundle/Form/Registry/'
+        - 'src/Bundle/Form/Type/'
+        - 'src/Bundle/Grid/ExpressionLanguage/'
+        - 'src/Bundle/ResourceBundleInterface.php'
+        - 'src/Bundle/Storage/'
+        - 'src/Bundle/SyliusResourceBundle.php'
+        - 'src/Bundle/Validator/'
+
         # Parameters.php extends Symfony's ParameterBag but changes return type covariance
         # This is a known limitation that cannot be fixed without breaking BC
         # PHPStan reports: "Return type mixed of method Parameters::get() is not covariant with
@@ -45,14 +88,14 @@ parameters:
     ignoreErrors:
         # Optional MongoDB ODM support - requires doctrine/mongodb-odm-bundle package
         # These classes are only loaded when MongoDB driver is configured and the bundle is installed
-        # See: src/Bundle/AbstractResourceBundle.php:112
+        # See: src/Component/src/Symfony/AbstractResourceBundle.php:112
         - '/Class Doctrine\\Bundle\\MongoDBBundle\\DependencyInjection\\Compiler\\DoctrineMongoDBMappingsPass not found/'
         - '/Class Doctrine\\ODM\\MongoDB\\DocumentManager not found/'
         - '/has invalid type Doctrine\\MongoDB\\Query\\Builder/'
 
         # Optional PHPCR ODM support - requires doctrine/phpcr-bundle package
         # PHPCR is deprecated since 1.3 and will be removed in 2.0
-        # See: src/Bundle/AbstractResourceBundle.php:120-127
+        # See: src/Component/src/Symfony/AbstractResourceBundle.php:120-127
         - '/Class Doctrine\\Bundle\\PHPCRBundle\\DependencyInjection\\Compiler\\DoctrinePhpcrMappingsPass not found/'
         - '/Class Doctrine\\ODM\\PHPCR\\Document\\Resource not found/'
         - '/has invalid type Doctrine\\ODM\\PHPCR\\Query\\Builder\\QueryBuilder/'
@@ -100,20 +143,20 @@ parameters:
         # Backward compatibility with Doctrine Common 2.x
         # Namespace moved from Doctrine\Common\Persistence to Doctrine\Persistence in 3.x
         # Code uses both namespaces with aliases to support both versions
-        # See: src/Bundle/DependencyInjection/Driver/Doctrine/AbstractDoctrineDriver.php:46
+        # See: src/Component/src/Symfony/DependencyInjection/Driver/Doctrine/AbstractDoctrineDriver.php:46
         - '/Class Doctrine\\Common\\Persistence\\ObjectManager not found/'
 
         # Doctrine Persistence 4.x marks MappingDriverChain as @final
         # ResourceMappingDriverChain has always extended it to add resource mapping support
         # The parent is only soft-final (@final phpdoc), so extending it stays runtime-safe
         # Pulled in transitively by Doctrine ORM 3.x; ORM 2.x ships an older, non-final version
-        # See: src/Bundle/Doctrine/ResourceMappingDriverChain.php
-        - '/Class Sylius\\Bundle\\ResourceBundle\\Doctrine\\ResourceMappingDriverChain extends @final class Doctrine\\Persistence\\Mapping\\Driver\\MappingDriverChain/'
+        # See: src/Component/src/Doctrine/ResourceMappingDriverChain.php
+        - '/Class Sylius\\Resource\\Doctrine\\ResourceMappingDriverChain extends @final class Doctrine\\Persistence\\Mapping\\Driver\\MappingDriverChain/'
 
         # Doctrine ORM 3.x introduces new mapping classes
         # AssociationMapping class exists only in ORM 3.x, not in ORM 2.x
         # Code supports both versions, so we need to ignore these errors when running with ORM 2.x
-        # See: src/Bundle/EventListener/ORMMappedSuperClassSubscriber.php
+        # See: src/Component/src/Doctrine/ORM/EventListener/ORMMappedSuperClassSubscriber.php
         - '/Class Doctrine\\ORM\\Mapping\\AssociationMapping not found/'
         - '/Call to method .* on an unknown class Doctrine\\ORM\\Mapping\\AssociationMapping/'
         - '/PHPDoc tag @var for variable .* contains unknown class Doctrine\\ORM\\Mapping\\AssociationMapping/'
@@ -128,14 +171,14 @@ parameters:
         # Backward compatibility with deprecated Symfony ExpressionLanguage cache interfaces
         # ParserCacheInterface was removed in Symfony 4.0, replaced by PSR-6 CacheItemPoolInterface
         # Code provides BC layer with trigger_deprecation
-        # See: src/Bundle/ExpressionLanguage/ExpressionLanguage.php:29-40
+        # See: src/Component/src/Symfony/ExpressionLanguage/ExpressionLanguage.php:29-40
         - '/Class Symfony\\Component\\ExpressionLanguage\\ParserCache\\ParserCacheInterface not found/'
         - '/Instantiated class Symfony\\Component\\ExpressionLanguage\\ParserCache\\ParserCacheAdapter not found/'
 
         # Symfony Config Component uses fluent interface with dynamic return types
         # getRootNode() returns NodeDefinition which gets transformed to ArrayNodeDefinition
         # when children() is called. PHPStan cannot track these runtime type transformations
-        # See: src/Bundle/DependencyInjection/Configuration.php:30-37
+        # See: src/Component/src/Symfony/DependencyInjection/Configuration.php:30-37
         - '/Call to an undefined method Symfony\\Component\\Config\\Definition\\Builder\\NodeParentInterface::(end|variableNode|scalarNode)\(\)/'
 
         # Symfony Dependency Injection Component can use ReflectionClass type as second argument instead of Reflector one.
@@ -146,7 +189,7 @@ parameters:
         # - Symfony < 5.1: setDeprecated($status, $message)
         # - Symfony >= 5.1: setDeprecated($package, $version, $message)
         # Code dynamically detects parameter count and calls appropriately
-        # See: src/Bundle/DependencyInjection/Compiler/PagerfantaBridgePass.php:62-73
+        # See: src/Component/src/Symfony/DependencyInjection/Compiler/PagerfantaBridgePass.php:62-73
         - '/Method Symfony\\Component\\DependencyInjection\\Alias::setDeprecated\(\) invoked with 2 parameters, 3 required/'
         - '/Parameter #1 \$package of method Symfony\\Component\\DependencyInjection\\Alias::setDeprecated\(\) expects string, true given/'
 
@@ -164,16 +207,18 @@ parameters:
         -
             identifier: function.impossibleType
             path: src/Component/src/Symfony/Form/Builder/DefaultFormBuilderInterface.php
+        # Same for the interfaces and traits that moved from the bundle
+        - '#^Call to function class_exists\(\) with ''Sylius\\\\Bundle\\\\ResourceBundle\\\\[^'']+'' and false will always evaluate to false\.$#'
         # Symfony <7.4 - TreeBuilder and ArrayNodeDefinition are not generic in Symfony < 7.4
         # but are generic in Symfony 7.4+. We use generics for better type safety in newer versions.
         - message: '#^PHPDoc tag .+ is not generic\.$#'
           identifier: generics.notGeneric
           count: 11
-          path: src/Bundle/DependencyInjection/Configuration.php
+          path: src/Component/src/Symfony/DependencyInjection/Configuration.php
         - message: '#^PHPDoc tag .+ is not generic\.$#'
           identifier: generics.notGeneric
           count: 5
-          path: src/Bundle/DependencyInjection/PagerfantaConfiguration.php
+          path: src/Component/src/Symfony/DependencyInjection/PagerfantaConfiguration.php
         - message: '#^PHPDoc tag .+ is not generic\.$#'
           identifier: generics.notGeneric
           count: 3

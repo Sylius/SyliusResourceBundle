@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\EventListener;
 
-use Doctrine\Persistence\Mapping\ClassMetadata;
-use Doctrine\Persistence\Mapping\ReflectionService;
-use Doctrine\Persistence\Mapping\RuntimeReflectionService;
-use Sylius\Resource\Metadata\RegistryInterface;
-use Sylius\Resource\Model\ResourceInterface;
+class_exists(\Sylius\Resource\Doctrine\EventListener\AbstractDoctrineListener::class);
 
-abstract class AbstractDoctrineListener
-{
-    protected RegistryInterface $resourceRegistry;
-
-    private ?RuntimeReflectionService $reflectionService = null;
-
-    public function __construct(RegistryInterface $resourceRegistry)
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Doctrine\EventListener\AbstractDoctrineListener" instead. */
+    abstract class AbstractDoctrineListener extends \Sylius\Resource\Doctrine\EventListener\AbstractDoctrineListener
     {
-        $this->resourceRegistry = $resourceRegistry;
-    }
-
-    protected function isResource(ClassMetadata $metadata): bool
-    {
-        return $metadata->getReflectionClass()->implementsInterface(ResourceInterface::class);
-    }
-
-    /**
-     * @psalm-suppress InvalidReturnType
-     */
-    protected function getReflectionService(): ReflectionService
-    {
-        if ($this->reflectionService === null) {
-            $this->reflectionService = new RuntimeReflectionService();
-        }
-
-        /** @psalm-suppress InvalidReturnStatement */
-        return $this->reflectionService;
     }
 }

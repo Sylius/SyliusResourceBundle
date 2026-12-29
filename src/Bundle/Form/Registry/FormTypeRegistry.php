@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Form\Registry;
 
-final class FormTypeRegistry implements FormTypeRegistryInterface
-{
-    private array $formTypes = [];
+class_exists(\Sylius\Resource\Symfony\Form\Registry\FormTypeRegistry::class);
 
-    public function add(string $identifier, string $typeIdentifier, string $formType): void
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\Form\Registry\FormTypeRegistry" instead. */
+    final class FormTypeRegistry extends \Sylius\Resource\Symfony\Form\Registry\FormTypeRegistry
     {
-        $this->formTypes[$identifier][$typeIdentifier] = $formType;
-    }
-
-    public function get(string $identifier, string $typeIdentifier): ?string
-    {
-        if (!$this->has($identifier, $typeIdentifier)) {
-            return null;
-        }
-
-        return $this->formTypes[$identifier][$typeIdentifier];
-    }
-
-    public function has(string $identifier, string $typeIdentifier): bool
-    {
-        return isset($this->formTypes[$identifier][$typeIdentifier]);
     }
 }

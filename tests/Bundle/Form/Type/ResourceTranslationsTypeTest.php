@@ -15,10 +15,10 @@ namespace Sylius\Bundle\ResourceBundle\Tests\Form\Type;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Form\Type\FixedCollectionType;
-use Sylius\Bundle\ResourceBundle\Form\Type\ResourceTranslationsType;
 use Sylius\Resource\Model\TranslatableInterface;
 use Sylius\Resource\Model\TranslationInterface;
+use Sylius\Resource\Symfony\Form\Type\FixedCollectionType;
+use Sylius\Resource\Symfony\Form\Type\ResourceTranslationsType;
 use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
