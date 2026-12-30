@@ -25,8 +25,8 @@ final class ContainerRepositoryFactory implements RepositoryFactory
     /** @var string[] */
     private array $genericEntities;
 
-    /** @var DoctrineEntityRepository[] */
-    private array $managedRepositories = [];
+    /** @var \WeakMap<EntityManagerInterface, array<string, DoctrineEntityRepository>> */
+    private \WeakMap $managedRepositories;
 
     /**
      * @param string[] $genericEntities
@@ -35,6 +35,7 @@ final class ContainerRepositoryFactory implements RepositoryFactory
     {
         $this->doctrineFactory = $doctrineFactory;
         $this->genericEntities = $genericEntities;
+        $this->managedRepositories = new \WeakMap();
     }
 
     /**
@@ -60,12 +61,14 @@ final class ContainerRepositoryFactory implements RepositoryFactory
         EntityManagerInterface $entityManager,
         ClassMetadata $metadata,
     ): DoctrineEntityRepository {
-        $repositoryHash = $metadata->getName() . spl_object_hash($entityManager);
+        $repositories = $this->managedRepositories[$entityManager] ?? [];
+        $name = $metadata->getName();
 
-        if (!isset($this->managedRepositories[$repositoryHash])) {
-            $this->managedRepositories[$repositoryHash] = new EntityRepository($entityManager, $metadata);
+        if (!isset($repositories[$name])) {
+            $repositories[$name] = new EntityRepository($entityManager, $metadata);
+            $this->managedRepositories[$entityManager] = $repositories;
         }
 
-        return $this->managedRepositories[$repositoryHash];
+        return $repositories[$name];
     }
 }
