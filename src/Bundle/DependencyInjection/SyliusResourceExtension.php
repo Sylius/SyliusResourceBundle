@@ -183,6 +183,11 @@ final class SyliusResourceExtension extends Extension implements PrependExtensio
         $mapping = $container->getParameter('sylius.resource.mapping');
         $paths = $mapping['paths'] ?? [];
 
+        // Rebuild the container when a resource is added, updated or removed
+        foreach ($paths as $path) {
+            $container->addResource(new DirectoryResource($path, '/\.php$/'));
+        }
+
         foreach (ReflectionClassRecursiveIterator::getReflectionClassesFromDirectories($paths) as $reflectionClass) {
             $className = $reflectionClass->getName();
             $resourceAttributes = ClassReflection::getClassAttributes($className, AsResource::class);

@@ -32,6 +32,7 @@ use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\NoDriverResourc
 use Sylius\Resource\Doctrine\Common\State\PersistProcessor;
 use Sylius\Resource\Doctrine\Common\State\RemoveProcessor;
 use Sylius\Resource\Factory\Factory;
+use Symfony\Component\Config\Resource\DirectoryResource;
 
 #[CoversClass(SyliusResourceExtension::class)]
 final class SyliusResourceExtensionTest extends AbstractExtensionTestCase
@@ -183,6 +184,20 @@ final class SyliusResourceExtensionTest extends AbstractExtensionTestCase
                 'driver' => false,
             ],
         ]);
+    }
+
+    /** @test */
+    public function it_watches_the_mapping_paths(): void
+    {
+        $this->load([
+            'mapping' => [
+                'paths' => [
+                    __DIR__ . '/Dummy',
+                ],
+            ],
+        ]);
+
+        $this->assertContainsEquals(new DirectoryResource(__DIR__ . '/Dummy', '/\.php$/'), $this->container->getResources());
     }
 
     /** @test */
