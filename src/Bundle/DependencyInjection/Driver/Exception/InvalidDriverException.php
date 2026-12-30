@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\Exception;
 
-class InvalidDriverException extends \Exception
-{
-    public function __construct(string $driver, string $className)
+class_exists(\Sylius\Resource\Symfony\DependencyInjection\Driver\Exception\InvalidDriverException::class);
+
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\DependencyInjection\Driver\Exception\InvalidDriverException" instead. */
+    class InvalidDriverException extends \Sylius\Resource\Symfony\DependencyInjection\Driver\Exception\InvalidDriverException
     {
-        parent::__construct(sprintf(
-            'Driver "%s" is not supported by %s.',
-            $driver,
-            $className,
-        ));
     }
 }

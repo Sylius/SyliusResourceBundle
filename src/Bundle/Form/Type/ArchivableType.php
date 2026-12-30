@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Form\Type;
 
-use Sylius\Resource\Model\ArchivableInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
+class_exists(\Sylius\Resource\Symfony\Form\Type\ArchivableType::class);
 
-final class ArchivableType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\Form\Type\ArchivableType" instead. */
+    final class ArchivableType extends \Sylius\Resource\Symfony\Form\Type\ArchivableType
     {
-        $builder
-            ->add('archivedAt', DateTimeType::class)
-            ->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) {
-                /** @var ArchivableInterface $archivable */
-                $archivable = $event->getData();
-
-                $archivedAt = null;
-                if (null === $archivable->getArchivedAt()) {
-                    $archivedAt = new \DateTime();
-                }
-
-                $archivable->setArchivedAt($archivedAt);
-
-                $event->setData($archivable);
-            })
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_archivable';
     }
 }

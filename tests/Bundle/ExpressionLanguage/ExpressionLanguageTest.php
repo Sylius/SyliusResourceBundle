@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ResourceBundle\Tests\ExpressionLanguage;
 
 use PHPUnit\Framework\TestCase;
 use Psr\Cache\CacheItemPoolInterface;
-use Sylius\Bundle\ResourceBundle\ExpressionLanguage\ExpressionLanguage;
+use Sylius\Resource\Symfony\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface;
 
 final class ExpressionLanguageTest extends TestCase

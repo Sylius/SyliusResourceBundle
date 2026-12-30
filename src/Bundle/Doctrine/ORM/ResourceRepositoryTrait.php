@@ -13,27 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Doctrine\ORM;
 
-use Doctrine\ORM\EntityRepository as DoctrineEntityRepository;
-use Sylius\Resource\Model\ResourceInterface;
+trait_exists(\Sylius\Resource\Doctrine\ORM\ResourceRepositoryTrait::class);
 
-/**
- * @mixin DoctrineEntityRepository
- */
-trait ResourceRepositoryTrait
-{
-    use CreatePaginatorTrait;
-
-    public function add(ResourceInterface $resource): void
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Doctrine\ORM\ResourceRepositoryTrait" instead. */
+    trait ResourceRepositoryTrait
     {
-        $this->getEntityManager()->persist($resource);
-        $this->getEntityManager()->flush();
-    }
-
-    public function remove(ResourceInterface $resource): void
-    {
-        if (null !== $this->find($resource->getId())) {
-            $this->getEntityManager()->remove($resource);
-            $this->getEntityManager()->flush();
-        }
+        use \Sylius\Resource\Doctrine\ORM\ResourceRepositoryTrait;
     }
 }

@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle;
 
-interface ResourceBundleInterface
-{
-    public const MAPPING_XML = 'xml';
+interface_exists(\Sylius\Resource\Symfony\ResourceBundleInterface::class);
 
-    public const MAPPING_YAML = 'yaml';
-
-    public const MAPPING_ANNOTATION = 'annotation';
-
-    public const STATE_MACHINE_SYMFONY = 'symfony';
-
-    public const STATE_MACHINE_WINZOU = 'winzou';
-
-    /**
-     * Returns a vector of supported drivers.
-     *
-     * @see SyliusResourceBundle::DRIVER_DOCTRINE_ORM
-     * @see SyliusResourceBundle::DRIVER_DOCTRINE_MONGODB_ODM
-     * @see SyliusResourceBundle::DRIVER_DOCTRINE_PHPCR_ODM
-     */
-    public function getSupportedDrivers(): array;
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\ResourceBundleInterface" instead. */
+    interface ResourceBundleInterface extends \Sylius\Resource\Symfony\ResourceBundleInterface
+    {
+    }
 }

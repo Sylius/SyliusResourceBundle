@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Doctrine\ORM;
 
-use Doctrine\ORM\EntityRepository as BaseEntityRepository;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+class_exists(\Sylius\Resource\Doctrine\ORM\EntityRepository::class);
 
-/** @psalm-suppress DeprecatedInterface */
-class EntityRepository extends BaseEntityRepository implements RepositoryInterface
-{
-    use ResourceRepositoryTrait;
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Doctrine\ORM\EntityRepository" instead. */
+    class EntityRepository extends \Sylius\Resource\Doctrine\ORM\EntityRepository
+    {
+    }
 }

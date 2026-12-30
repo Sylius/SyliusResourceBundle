@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Tests\Validator;
 
-use Sylius\Bundle\ResourceBundle\Validator\Constraints\UniqueWithinCollectionConstraint;
-use Sylius\Bundle\ResourceBundle\Validator\UniqueWithinCollectionConstraintValidator;
+use Sylius\Resource\Symfony\Validator\Constraints\UniqueWithinCollectionConstraint;
+use Sylius\Resource\Symfony\Validator\UniqueWithinCollectionConstraintValidator;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 /**

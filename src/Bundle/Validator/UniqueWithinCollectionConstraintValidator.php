@@ -13,51 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Validator;
 
-use Sylius\Bundle\ResourceBundle\Validator\Constraints\UniqueWithinCollectionConstraint;
-use Symfony\Component\PropertyAccess\PropertyAccess;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Resource\Symfony\Validator\UniqueWithinCollectionConstraintValidator::class);
 
-final class UniqueWithinCollectionConstraintValidator extends ConstraintValidator
-{
-    /** @param iterable $value */
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\Validator\UniqueWithinCollectionConstraintValidator" instead. */
+    final class UniqueWithinCollectionConstraintValidator extends \Sylius\Resource\Symfony\Validator\UniqueWithinCollectionConstraintValidator
     {
-        Assert::isInstanceOf($constraint, UniqueWithinCollectionConstraint::class);
-
-        $propertyAccessor = PropertyAccess::createPropertyAccessor();
-        $collectionOfEntitiesCodes = [];
-
-        foreach ($value as $key => $entity) {
-            /** @var int|string|null $checkingAttribute */
-            $checkingAttribute = $propertyAccessor->getValue($entity, $constraint->attributePath);
-
-            if (null === $checkingAttribute) {
-                continue;
-            }
-
-            if (!array_key_exists($checkingAttribute, $collectionOfEntitiesCodes)) {
-                $collectionOfEntitiesCodes[$checkingAttribute] = $key;
-
-                continue;
-            }
-
-            $this->context
-                ->buildViolation($constraint->message)
-                ->atPath(sprintf('[%d].%s', $key, $constraint->attributePath))
-                ->addViolation()
-            ;
-
-            if (false !== $collectionOfEntitiesCodes[$checkingAttribute]) {
-                $this->context
-                    ->buildViolation($constraint->message)
-                    ->atPath(sprintf('[%d].%s', $collectionOfEntitiesCodes[$checkingAttribute], $constraint->attributePath))
-                    ->addViolation()
-                ;
-
-                $collectionOfEntitiesCodes[$checkingAttribute] = false;
-            }
-        }
     }
 }

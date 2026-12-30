@@ -13,59 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Doctrine\ORM;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\EntityRepository as DoctrineEntityRepository;
-use Doctrine\ORM\Mapping\ClassMetadata;
-use Doctrine\ORM\Repository\RepositoryFactory;
+class_exists(\Sylius\Resource\Doctrine\ORM\ContainerRepositoryFactory::class);
 
-final class ContainerRepositoryFactory implements RepositoryFactory
-{
-    private RepositoryFactory $doctrineFactory;
-
-    /** @var string[] */
-    private array $genericEntities;
-
-    /** @var DoctrineEntityRepository[] */
-    private array $managedRepositories = [];
-
-    /**
-     * @param string[] $genericEntities
-     */
-    public function __construct(RepositoryFactory $doctrineFactory, array $genericEntities)
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Doctrine\ORM\ContainerRepositoryFactory" instead. */
+    final class ContainerRepositoryFactory extends \Sylius\Resource\Doctrine\ORM\ContainerRepositoryFactory
     {
-        $this->doctrineFactory = $doctrineFactory;
-        $this->genericEntities = $genericEntities;
-    }
-
-    /**
-     * @psalm-suppress InvalidReturnStatement
-     * @psalm-suppress InvalidReturnType
-     */
-    public function getRepository(EntityManagerInterface $entityManager, $entityName): DoctrineEntityRepository
-    {
-        $metadata = $entityManager->getClassMetadata($entityName);
-
-        if ($metadata->customRepositoryClassName === null && in_array($entityName, $this->genericEntities, true)) {
-            /** @psalm-suppress InvalidReturnStatement */
-            return $this->getOrCreateRepository($entityManager, $metadata);
-        }
-
-        /** @var DoctrineEntityRepository $repository */
-        $repository = $this->doctrineFactory->getRepository($entityManager, $entityName);
-
-        return $repository;
-    }
-
-    private function getOrCreateRepository(
-        EntityManagerInterface $entityManager,
-        ClassMetadata $metadata,
-    ): DoctrineEntityRepository {
-        $repositoryHash = $metadata->getName() . spl_object_hash($entityManager);
-
-        if (!isset($this->managedRepositories[$repositoryHash])) {
-            $this->managedRepositories[$repositoryHash] = new EntityRepository($entityManager, $metadata);
-        }
-
-        return $this->managedRepositories[$repositoryHash];
     }
 }

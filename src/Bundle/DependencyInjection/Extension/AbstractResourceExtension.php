@@ -13,47 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\DependencyInjection\Extension;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\DriverProvider;
-use Sylius\Resource\Metadata\Metadata;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Extension\Extension;
+class_exists(\Sylius\Resource\Symfony\DependencyInjection\Extension\AbstractResourceExtension::class);
 
-abstract class AbstractResourceExtension extends Extension
-{
-    protected function registerResources(
-        string $applicationName,
-        string $driver,
-        array $registeredResources,
-        ContainerBuilder $container,
-    ): void {
-        $container->setParameter(sprintf('%s.driver.%s', $this->getAlias(), $driver), true);
-        $container->setParameter(sprintf('%s.driver', $this->getAlias()), $driver);
-
-        /** @var array<string, array> $resources */
-        $resources = $container->hasParameter('sylius.resources') ? $container->getParameter('sylius.resources') : [];
-
-        foreach ($registeredResources as $resourceName => $resourceConfig) {
-            $alias = $applicationName . '.' . $resourceName;
-            $resourceConfig = array_merge(['driver' => $driver], $resourceConfig);
-
-            $resources[$alias] = $resourceConfig;
-            $container->setParameter('sylius.resources', $resources);
-
-            $metadata = Metadata::fromAliasAndConfiguration($alias, $resourceConfig);
-
-            DriverProvider::get($metadata)->load($container, $metadata);
-
-            if ($metadata->hasParameter('translation')) {
-                $alias .= '_translation';
-                $resourceConfig = array_merge(['driver' => $driver], $resourceConfig['translation']);
-
-                $resources[$alias] = $resourceConfig;
-                $container->setParameter('sylius.resources', $resources);
-
-                $metadata = Metadata::fromAliasAndConfiguration($alias, $resourceConfig);
-
-                DriverProvider::get($metadata)->load($container, $metadata);
-            }
-        }
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\DependencyInjection\Extension\AbstractResourceExtension" instead. */
+    abstract class AbstractResourceExtension extends \Sylius\Resource\Symfony\DependencyInjection\Extension\AbstractResourceExtension
+    {
     }
 }

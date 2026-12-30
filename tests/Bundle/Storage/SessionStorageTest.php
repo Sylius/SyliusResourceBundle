@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\Bundle\Storage;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Storage\SessionStorage;
 use Sylius\Resource\Exception\StorageUnavailableException;
+use Sylius\Resource\Storage\SessionStorage;
 use Sylius\Resource\Storage\StorageInterface;
 use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
 use Symfony\Component\HttpFoundation\RequestStack;

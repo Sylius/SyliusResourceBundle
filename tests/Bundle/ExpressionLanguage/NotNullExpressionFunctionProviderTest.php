@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\ExpressionLanguage;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\ExpressionLanguage\NotNullExpressionFunctionProvider;
+use Sylius\Resource\Symfony\ExpressionLanguage\NotNullExpressionFunctionProvider;
 use Symfony\Component\ExpressionLanguage\ExpressionFunction;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

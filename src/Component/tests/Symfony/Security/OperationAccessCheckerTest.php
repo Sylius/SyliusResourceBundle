@@ -16,7 +16,6 @@ namespace Sylius\Resource\Tests\Symfony\Security;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Sylius\Resource\Context\Context;
-use Sylius\Resource\Metadata\HttpOperation;
 use Sylius\Resource\Metadata\Operation;
 use Sylius\Resource\Symfony\Security\OperationAccessChecker;
 use Symfony\Component\Security\Core\Authentication\AuthenticationTrustResolverInterface;
@@ -91,7 +90,12 @@ class OperationAccessCheckerTest extends TestCase
         $checker = new OperationAccessChecker(
             $this->createMock(ExpressionLanguage::class),
         );
-        $checker->isGranted(new HttpOperation(), new Context());
+        $checker->isGranted($this->createOperationMock(), new Context());
+    }
+
+    public function testItGrantsAccessWithoutTheSecurityComponentWhenOperationHasNoSecurityExpression(): void
+    {
+        self::assertTrue((new OperationAccessChecker())->isGranted($this->createOperationMock(null), new Context()));
     }
 
     public function testExpressionLanguageNotInstalled(): void
@@ -109,7 +113,7 @@ class OperationAccessCheckerTest extends TestCase
             null,
             $tokenStorage,
         );
-        $checker->isGranted(new HttpOperation(), new Context());
+        $checker->isGranted($this->createOperationMock(), new Context());
     }
 
     public function testWithoutAuthenticationToken(): void

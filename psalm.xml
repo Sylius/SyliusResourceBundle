@@ -26,7 +26,7 @@
             <file name="src/Bundle/DependencyInjection/Driver/Doctrine/DoctrineODMDriver.php" />
             <file name="src/Bundle/DependencyInjection/Driver/Doctrine/DoctrinePHPCRDriver.php" />
             <file name="src/Bundle/EventListener/ODM*.php" />
-            <file name="src/Bundle/Form/Extension/HttpFoundation/HttpFoundationRequestHandler.php" />
+            <file name="src/Component/src/Symfony/Form/Extension/HttpFoundation/HttpFoundationRequestHandler.php" />
             <file name="src/Bundle/Routing/RoutesAttributesLoader.php" />
             <file name="src/Bundle/Routing/CrudRoutesAttributesLoader.php" />
         </ignoreFiles>
@@ -38,8 +38,8 @@
                 <referencedFunction name="Doctrine\Persistence\ManagerRegistry::getManagerForClass" />
                 <referencedFunction name="Doctrine\Persistence\ObjectManager::getClassMetadata" />
                 <referencedFunction name="ReflectionClass::getAttributes" />
-                <file name="src/Bundle/Form/DataTransformer/CollectionToStringTransformer.php" />
-                <file name="src/Bundle/DependencyInjection/SyliusResourceExtension.php" />
+                <file name="src/Component/src/Symfony/Form/DataTransformer/CollectionToStringTransformer.php" />
+                <file name="src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php" />
                 <file name="src/Component/src/Doctrine/Persistence/InMemoryRepository.php" />
                 <file name="src/Component/src/Symfony/Request/State/Provider.php" />
             </errorLevel>
@@ -84,7 +84,7 @@
 
         <InternalClass>
             <errorLevel type="suppress">
-                <file name="src/Bundle/DependencyInjection/PagerfantaExtension.php" />
+                <file name="src/Component/src/Symfony/DependencyInjection/PagerfantaExtension.php" />
             </errorLevel>
         </InternalClass>
 
@@ -109,7 +109,7 @@
 
         <InvalidPropertyAssignmentValue>
             <errorLevel type="suppress">
-                <file name="src/Bundle/EventListener/ORMMappedSuperClassSubscriber.php" />
+                <file name="src/Component/src/Doctrine/ORM/EventListener/ORMMappedSuperClassSubscriber.php" />
             </errorLevel>
         </InvalidPropertyAssignmentValue>
 
@@ -141,8 +141,8 @@
 
         <MethodSignatureMismatch>
             <errorLevel type="suppress">
-                <file name="src/Bundle/Doctrine/ResourceMappingDriverChain.php" />
-                <file name="src/Bundle/Storage/CookieStorage.php" />
+                <file name="src/Component/src/Doctrine/ResourceMappingDriverChain.php" />
+                <file name="src/Component/src/Storage/CookieStorage.php" />
                 <file name="src/Bundle/Controller/Parameters.php" />
             </errorLevel>
         </MethodSignatureMismatch>
@@ -175,11 +175,11 @@
 
         <MoreSpecificImplementedParamType>
             <errorLevel type="suppress">
-                <file name="src/Bundle/Doctrine/ResourceMappingDriverChain.php" />
-                <file name="src/Bundle/Form/DataTransformer/RecursiveTransformer.php" />
-                <file name="src/Bundle/Form/DataTransformer/ResourceToIdentifierTransformer.php" />
+                <file name="src/Component/src/Doctrine/ResourceMappingDriverChain.php" />
+                <file name="src/Component/src/Symfony/Form/DataTransformer/RecursiveTransformer.php" />
+                <file name="src/Component/src/Symfony/Form/DataTransformer/ResourceToIdentifierTransformer.php" />
                 <file name="src/Bundle/Grid/Parser/OptionsParser.php" />
-                <file name="src/Bundle/Validator/UniqueWithinCollectionConstraintValidator.php" />
+                <file name="src/Component/src/Symfony/Validator/UniqueWithinCollectionConstraintValidator.php" />
             </errorLevel>
         </MoreSpecificImplementedParamType>
 
@@ -216,8 +216,8 @@
 
         <PossiblyNullReference>
             <errorLevel type="suppress">
-                <file name="src/Bundle/DependencyInjection/Configuration.php" />
-                <file name="src/Bundle/DependencyInjection/PagerfantaConfiguration.php" />
+                <file name="src/Component/src/Symfony/DependencyInjection/Configuration.php" />
+                <file name="src/Component/src/Symfony/DependencyInjection/PagerfantaConfiguration.php" />
                 <file name="src/Bundle/Routing/Configuration.php" />
             </errorLevel>
         </PossiblyNullReference>
@@ -225,9 +225,9 @@
         <PossiblyUndefinedArrayOffset>
             <errorLevel type="suppress">
                 <file name="src/Bundle/Controller/ParametersParser.php" />
-                <file name="src/Bundle/DependencyInjection/Compiler/RegisterResourceRepositoryPass.php" />
+                <file name="src/Component/src/Symfony/DependencyInjection/Compiler/RegisterResourceRepositoryPass.php" />
                 <file name="src/Bundle/DependencyInjection/Compiler/RegisterResourceStateMachinePass.php" />
-                <file name="src/Bundle/Form/Type/FixedCollectionType.php" />
+                <file name="src/Component/src/Symfony/Form/Type/FixedCollectionType.php" />
             </errorLevel>
         </PossiblyUndefinedArrayOffset>
 
@@ -245,15 +245,15 @@
         <PropertyNotSetInConstructor>
             <errorLevel type="suppress">
                 <file name="src/Bundle/Routing/ResourceLoader.php" />
-                <file name="src/Bundle/Validator/Constraints/UniqueWithinCollectionConstraint.php" />
-                <file name="src/Bundle/Validator/Constraints/Enabled.php" />
-                <file name="src/Bundle/Validator/Constraints/Disabled.php" />
+                <file name="src/Component/src/Symfony/Validator/Constraints/UniqueWithinCollectionConstraint.php" />
+                <file name="src/Component/src/Symfony/Validator/Constraints/Enabled.php" />
+                <file name="src/Component/src/Symfony/Validator/Constraints/Disabled.php" />
             </errorLevel>
         </PropertyNotSetInConstructor>
 
         <RedundantConditionGivenDocblockType>
             <errorLevel type="suppress">
-                <file name="src/Bundle/Form/DataTransformer/CollectionToStringTransformer.php" />
+                <file name="src/Component/src/Symfony/Form/DataTransformer/CollectionToStringTransformer.php" />
             </errorLevel>
         </RedundantConditionGivenDocblockType>
 
@@ -320,8 +320,8 @@
 
         <UndefinedInterfaceMethod>
             <errorLevel type="suppress">
-                <file name="src/Bundle/DependencyInjection/Configuration.php" />
-                <file name="src/Bundle/DependencyInjection/PagerfantaConfiguration.php" />
+                <file name="src/Component/src/Symfony/DependencyInjection/Configuration.php" />
+                <file name="src/Component/src/Symfony/DependencyInjection/PagerfantaConfiguration.php" />
                 <file name="src/Bundle/Routing/Configuration.php" />
             </errorLevel>
         </UndefinedInterfaceMethod>

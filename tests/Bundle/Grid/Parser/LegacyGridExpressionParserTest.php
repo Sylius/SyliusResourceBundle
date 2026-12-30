@@ -14,11 +14,11 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\Grid\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Grid\ExpressionLanguage\GridExpressionVariables;
 use Sylius\Bundle\ResourceBundle\Grid\Parser\LegacyGridExpressionParser;
 use Sylius\Component\Grid\ExpressionLanguage\ExpressionEvaluator;
 use Sylius\Component\Grid\ExpressionLanguage\ExpressionLanguageFactory;
 use Sylius\Component\Grid\ExpressionLanguage\VariablesCollectionAggregate;
+use Sylius\Resource\Grid\ExpressionLanguage\GridExpressionVariables;
 use Sylius\Resource\Symfony\ExpressionLanguage\Provider\ThrowNotFoundOnNullExpressionFunctionProvider;
 use Sylius\Resource\Symfony\ExpressionLanguage\VariablesCollection;
 use Sylius\Resource\Symfony\ExpressionLanguage\VariablesInterface;

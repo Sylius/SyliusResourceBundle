@@ -22,9 +22,9 @@ use Doctrine\Persistence\Mapping\ClassMetadata as ClassMetadataInterface;
 use Doctrine\Persistence\Mapping\Driver\MappingDriver;
 use Doctrine\Persistence\Mapping\RuntimeReflectionService;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\EventListener\ORMMappedSuperClassSubscriber;
 use Sylius\Bundle\ResourceBundle\Tests\Fixtures\ChildEntity;
 use Sylius\Bundle\ResourceBundle\Tests\Fixtures\ParentEntity;
+use Sylius\Resource\Doctrine\ORM\EventListener\ORMMappedSuperClassSubscriber;
 use Sylius\Resource\Metadata\Registry;
 
 final class ORMMappedSuperClassSubscriberTest extends TestCase

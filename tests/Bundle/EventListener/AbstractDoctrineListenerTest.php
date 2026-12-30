@@ -19,7 +19,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\Persistence\Mapping\ReflectionService;
 use Doctrine\Persistence\Mapping\RuntimeReflectionService;
-use Sylius\Bundle\ResourceBundle\EventListener\AbstractDoctrineListener;
+use Sylius\Resource\Doctrine\EventListener\AbstractDoctrineListener;
 use Sylius\Resource\Metadata\RegistryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 

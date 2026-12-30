@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Form\Type;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Resource\Symfony\Form\Type\AbstractResourceType::class);
 
-abstract class AbstractResourceType extends AbstractType
-{
-    protected string $dataClass;
-
-    /** @var string[] */
-    protected array $validationGroups = [];
-
-    /**
-     * @param string $dataClass FQCN
-     * @param string[] $validationGroups
-     */
-    public function __construct(string $dataClass, array $validationGroups = [])
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Symfony\Form\Type\AbstractResourceType" instead. */
+    abstract class AbstractResourceType extends \Sylius\Resource\Symfony\Form\Type\AbstractResourceType
     {
-        $this->dataClass = $dataClass;
-        $this->validationGroups = $validationGroups;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => $this->dataClass,
-            'validation_groups' => $this->validationGroups,
-        ]);
     }
 }

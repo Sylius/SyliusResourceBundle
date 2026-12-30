@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Doctrine\ORM;
 
-use Doctrine\ORM\QueryBuilder;
+interface_exists(\Sylius\Resource\Doctrine\ORM\ResourceLogEntryRepositoryInterface::class);
 
-interface ResourceLogEntryRepositoryInterface
-{
-    public function createByObjectIdQueryBuilder(string $objectId): QueryBuilder;
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Doctrine\ORM\ResourceLogEntryRepositoryInterface" instead. */
+    interface ResourceLogEntryRepositoryInterface extends \Sylius\Resource\Doctrine\ORM\ResourceLogEntryRepositoryInterface
+    {
+    }
 }

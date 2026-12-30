@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\Bundle\Storage;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Storage\CookieStorage;
+use Sylius\Resource\Storage\CookieStorage;
 use Sylius\Resource\Storage\StorageInterface;
 
 final class CookieStorageTest extends TestCase

@@ -1,0 +1,36 @@
+{
+    "name": "sylius/resource-standalone-application",
+    "type": "project",
+    "description": "Checks that sylius/resource works without sylius/resource-bundle.",
+    "license": "MIT",
+    "require": {
+        "doctrine/doctrine-bundle": "^2.13 || ^3.0 || ^4.0",
+        "doctrine/orm": "^2.18 || ^3.3",
+        "pagerfanta/doctrine-orm-adapter": "^4.0",
+        "sylius/grid-bundle": "^1.17@alpha",
+        "sylius/resource": "*@dev",
+        "symfony/twig-bundle": "^6.4 || ^7.4 || ^8.0",
+        "symfony/yaml": "^6.4 || ^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "symfony/browser-kit": "^6.4 || ^7.4 || ^8.0",
+        "symfony/css-selector": "^6.4 || ^7.4 || ^8.0"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../src/Component"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Standalone\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Standalone\\Tests\\": "tests/"
+        }
+    }
+}

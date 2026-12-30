@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ResourceBundle\Tests\DependencyInjection;
 use BabDev\PagerfantaBundle\BabDevPagerfantaBundle;
 use BabDev\PagerfantaBundle\DependencyInjection\BabDevPagerfantaExtension;
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
-use Sylius\Bundle\ResourceBundle\DependencyInjection\PagerfantaExtension;
+use Sylius\Resource\Symfony\DependencyInjection\PagerfantaExtension;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 
 final class PagerfantaExtensionTest extends AbstractExtensionTestCase

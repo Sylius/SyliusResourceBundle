@@ -16,7 +16,7 @@ namespace App\Tests\Controller;
 use App\Foundry\Factory\BlogPostFactory;
 use FOS\RestBundle\FOSRestBundle;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\ResourceBundle\ResourceBundleInterface;
+use Sylius\Resource\Symfony\ResourceBundleInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\ApiTestCase;
 use Zenstruck\Foundry\Attribute\ResetDatabase;

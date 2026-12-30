@@ -1,0 +1,5 @@
+<ul>
+    {% for book in resources.data %}
+        <li>{{ sylius_grid_render_field(resources, resources.definition.field('title'), book) }}</li>
+    {% endfor %}
+</ul>

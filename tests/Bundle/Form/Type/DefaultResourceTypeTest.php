@@ -15,11 +15,11 @@ namespace Sylius\Bundle\ResourceBundle\Tests\Form\Type;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Form\Type\DefaultResourceType;
 use Sylius\Component\Registry\ServiceRegistryInterface;
 use Sylius\Resource\Metadata\MetadataInterface;
 use Sylius\Resource\Metadata\RegistryInterface;
 use Sylius\Resource\Symfony\Form\Builder\DefaultFormBuilderInterface;
+use Sylius\Resource\Symfony\Form\Type\DefaultResourceType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Webmozart\Assert\InvalidArgumentException;
@@ -141,7 +141,7 @@ final class DefaultResourceTypeTest extends TestCase
         $builder = $this->createMock(FormBuilderInterface::class);
 
         self::expectException(InvalidArgumentException::class);
-        self::expectExceptionMessage('Form "Sylius\Bundle\ResourceBundle\Form\Type\DefaultResourceType" cannot be used with no driver configured on the resource "app.product". Please define a form.');
+        self::expectExceptionMessage('Form "Sylius\Resource\Symfony\Form\Type\DefaultResourceType" cannot be used with no driver configured on the resource "app.product". Please define a form.');
 
         $this->formType->buildForm($builder, ['data_class' => 'App\Entity\Product']);
     }

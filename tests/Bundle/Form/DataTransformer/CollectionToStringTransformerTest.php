@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ResourceBundle\Tests\Form\DataTransformer;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\Form\DataTransformer\CollectionToStringTransformer;
+use Sylius\Resource\Symfony\Form\DataTransformer\CollectionToStringTransformer;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 

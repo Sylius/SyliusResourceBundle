@@ -15,9 +15,9 @@ namespace Sylius\Resource\Symfony\Request\State;
 
 use Pagerfanta\PagerfantaInterface;
 use Psr\Container\ContainerInterface;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\CreatePaginatorTrait;
 use Sylius\Resource\Context\Context;
 use Sylius\Resource\Context\Option\RequestOption;
+use Sylius\Resource\Doctrine\ORM\CreatePaginatorTrait;
 use Sylius\Resource\Exception\InvalidArgumentException;
 use Sylius\Resource\Exception\RuntimeException;
 use Sylius\Resource\Metadata\BulkOperationInterface;

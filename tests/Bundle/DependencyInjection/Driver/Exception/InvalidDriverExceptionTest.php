@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Driver\Exception;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\Exception\InvalidDriverException;
+use Sylius\Resource\Symfony\DependencyInjection\Driver\Exception\InvalidDriverException;
 
 final class InvalidDriverExceptionTest extends TestCase
 {

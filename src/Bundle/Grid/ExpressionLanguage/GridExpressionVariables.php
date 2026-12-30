@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ResourceBundle\Grid\ExpressionLanguage;
 
-use Sylius\Component\Grid\ExpressionLanguage\VariablesCollectionInterface as GridVariablesCollectionInterface;
-use Sylius\Resource\Symfony\ExpressionLanguage\VariablesCollectionInterface;
+class_exists(\Sylius\Resource\Grid\ExpressionLanguage\GridExpressionVariables::class);
 
-/**
- * Makes the expression variables of the resource bundle tagged with "sylius.grid_variables" ("request", "token",
- * "user", "sylius_repositories" and the application ones) available in the grid expressions of sylius/grid-bundle.
- *
- * @internal
- */
-final class GridExpressionVariables implements GridVariablesCollectionInterface
-{
-    public function __construct(private VariablesCollectionInterface $variablesCollection)
+if (false) {
+    /** @deprecated since Sylius Resource 1.15, use "\Sylius\Resource\Grid\ExpressionLanguage\GridExpressionVariables" instead. */
+    final class GridExpressionVariables extends \Sylius\Resource\Grid\ExpressionLanguage\GridExpressionVariables
     {
-    }
-
-    public function getCollection(): array
-    {
-        return $this->variablesCollection->getVariables();
     }
 }

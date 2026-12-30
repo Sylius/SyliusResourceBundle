@@ -15,7 +15,7 @@ namespace App\Service;
 
 use App\Factory\BookFactory;
 use App\Repository\BookRepository;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
+use Sylius\Resource\Doctrine\ORM\EntityRepository;
 use Sylius\Resource\Factory\Factory;
 
 final class NoInterfaceAutowiredService

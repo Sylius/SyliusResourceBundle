@@ -15,7 +15,7 @@ namespace App\Subscription\Entity;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\CreatePaginatorTrait;
+use Sylius\Resource\Doctrine\ORM\CreatePaginatorTrait;
 
 final class SubscriptionRepository extends ServiceEntityRepository
 {

@@ -1,46 +1,46 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\AbstractResourceBundle\:\:getMappingCompilerPassInfo\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\AbstractResourceBundle\:\:getMappingCompilerPassInfo\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/AbstractResourceBundle.php
+			path: src/Component/src/Symfony/AbstractResourceBundle.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Command\\DebugResourceCommand\:\:addResourceOperationsRows\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Command\\DebugResourceCommand\:\:addResourceOperationsRows\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Command/DebugResourceCommand.php
+			path: src/Component/src/Symfony/Command/DebugResourceCommand.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Command\\DebugResourceCommand\:\:addResourceOperationsRows\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Command\\DebugResourceCommand\:\:addResourceOperationsRows\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Command/DebugResourceCommand.php
+			path: src/Component/src/Symfony/Command/DebugResourceCommand.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Command\\DebugResourceCommand\:\:configurationToArray\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Command\\DebugResourceCommand\:\:configurationToArray\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Command/DebugResourceCommand.php
+			path: src/Component/src/Symfony/Command/DebugResourceCommand.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Command\\DebugResourceCommand\:\:objectToArray\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Command\\DebugResourceCommand\:\:objectToArray\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Command/DebugResourceCommand.php
+			path: src/Component/src/Symfony/Command/DebugResourceCommand.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Command\\DebugResourceCommand\:\:operationToArray\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Command\\DebugResourceCommand\:\:operationToArray\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Command/DebugResourceCommand.php
+			path: src/Component/src/Symfony/Command/DebugResourceCommand.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Command\\DebugResourceCommand\:\:resourceToArray\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Command\\DebugResourceCommand\:\:resourceToArray\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Command/DebugResourceCommand.php
+			path: src/Component/src/Symfony/Command/DebugResourceCommand.php
 
 		-
 			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Context\\Initiator\\LegacyRequestContextInitiator\:\:resolveVars\(\) has parameter \$vars with no value type specified in iterable type array\.$#'
@@ -892,49 +892,49 @@ parameters:
 			message: '#^PHPDoc tag @var for variable \$resources has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/DoctrineTargetEntitiesResolverPass.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/DoctrineTargetEntitiesResolverPass.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolver\:\:getModel\(\) has parameter \$configuration with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolver\:\:getModel\(\) has parameter \$configuration with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/Helper/TargetEntitiesResolver.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/Helper/TargetEntitiesResolver.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolver\:\:resolve\(\) has parameter \$resourcesConfiguration with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolver\:\:resolve\(\) has parameter \$resourcesConfiguration with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/Helper/TargetEntitiesResolver.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/Helper/TargetEntitiesResolver.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolver\:\:resolve\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolver\:\:resolve\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/Helper/TargetEntitiesResolver.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/Helper/TargetEntitiesResolver.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolverInterface\:\:resolve\(\) has parameter \$resourcesConfiguration with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolverInterface\:\:resolve\(\) has parameter \$resourcesConfiguration with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/Helper/TargetEntitiesResolverInterface.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/Helper/TargetEntitiesResolverInterface.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolverInterface\:\:resolve\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\Compiler\\Helper\\TargetEntitiesResolverInterface\:\:resolve\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/Helper/TargetEntitiesResolverInterface.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/Helper/TargetEntitiesResolverInterface.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Compiler\\PrioritizedCompositeServicePass\:\:addMethodCall\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\Compiler\\PrioritizedCompositeServicePass\:\:addMethodCall\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/PrioritizedCompositeServicePass.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/PrioritizedCompositeServicePass.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Compiler\\PrioritizedCompositeServicePass\:\:addMethodCalls\(\) has parameter \$tags with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\Compiler\\PrioritizedCompositeServicePass\:\:addMethodCalls\(\) has parameter \$tags with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/PrioritizedCompositeServicePass.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/PrioritizedCompositeServicePass.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$resources has no value type specified in iterable type array\.$#'
@@ -946,7 +946,7 @@ parameters:
 			message: '#^PHPDoc tag @var for variable \$resources has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/RegisterResourceRepositoryPass.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/RegisterResourceRepositoryPass.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$resources has no value type specified in iterable type array\.$#'
@@ -958,19 +958,19 @@ parameters:
 			message: '#^PHPDoc tag @var for variable \$interfaces has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/RegisterResourcesPass.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/RegisterResourcesPass.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$resources has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/RegisterResourcesPass.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/RegisterResourcesPass.php
 
 		-
 			message: '#^PHPDoc tag @var with type array is not subtype of native type array\<string, class\-string\>\|false\.$#'
 			identifier: varTag.nativeType
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/RegisterResourcesPass.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/RegisterResourcesPass.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$bundles has no value type specified in iterable type array\.$#'
@@ -1000,55 +1000,55 @@ parameters:
 			message: '#^PHPDoc tag @var for variable \$bundles has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Compiler/WinzouStateMachinePass.php
+			path: src/Component/src/Symfony/DependencyInjection/Compiler/WinzouStateMachinePass.php
 
 		-
 			message: '#^Cannot call method end\(\) on Symfony\\Component\\Config\\Definition\\Builder\\NodeParentInterface\|null\.$#'
 			identifier: method.nonObject
 			count: 3
-			path: src/Bundle/DependencyInjection/Configuration.php
+			path: src/Component/src/Symfony/DependencyInjection/Configuration.php
 
 		-
 			message: '#^Cannot call method variableNode\(\) on Symfony\\Component\\Config\\Definition\\Builder\\NodeParentInterface\|null\.$#'
 			identifier: method.nonObject
 			count: 2
-			path: src/Bundle/DependencyInjection/Configuration.php
+			path: src/Component/src/Symfony/DependencyInjection/Configuration.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$factoryInterfaces has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Driver/AbstractDriver.php
+			path: src/Component/src/Symfony/DependencyInjection/Driver/AbstractDriver.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$factoryParents has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Driver/AbstractDriver.php
+			path: src/Component/src/Symfony/DependencyInjection/Driver/AbstractDriver.php
 
 		-
 			message: '#^PHPDoc tag @var with type array is not subtype of native type array\<string, class\-string\>\|false\.$#'
 			identifier: varTag.nativeType
 			count: 2
-			path: src/Bundle/DependencyInjection/Driver/AbstractDriver.php
+			path: src/Component/src/Symfony/DependencyInjection/Driver/AbstractDriver.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$repositoryInterfaces has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Driver/Doctrine/DoctrineORMDriver.php
+			path: src/Component/src/Symfony/DependencyInjection/Driver/Doctrine/DoctrineORMDriver.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$repositoryParents has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Driver/Doctrine/DoctrineORMDriver.php
+			path: src/Component/src/Symfony/DependencyInjection/Driver/Doctrine/DoctrineORMDriver.php
 
 		-
 			message: '#^PHPDoc tag @var with type array is not subtype of native type array\<string, class\-string\>\|false\.$#'
 			identifier: varTag.nativeType
 			count: 2
-			path: src/Bundle/DependencyInjection/Driver/Doctrine/DoctrineORMDriver.php
+			path: src/Component/src/Symfony/DependencyInjection/Driver/Doctrine/DoctrineORMDriver.php
 
 		-
 			message: '#^Parameter \#1 \$array of function array_keys expects array, array\|string given\.$#'
@@ -1069,394 +1069,394 @@ parameters:
 			path: src/Bundle/DependencyInjection/Driver/Doctrine/DoctrinePHPCRDriver.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Extension\\AbstractResourceExtension\:\:registerResources\(\) has parameter \$registeredResources with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\Extension\\AbstractResourceExtension\:\:registerResources\(\) has parameter \$registeredResources with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Extension/AbstractResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/Extension/AbstractResourceExtension.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$resources has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/Extension/AbstractResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/Extension/AbstractResourceExtension.php
 
 		-
 			message: '#^Cannot call method end\(\) on Symfony\\Component\\Config\\Definition\\Builder\\NodeParentInterface\|null\.$#'
 			identifier: method.nonObject
 			count: 1
-			path: src/Bundle/DependencyInjection/PagerfantaConfiguration.php
+			path: src/Component/src/Symfony/DependencyInjection/PagerfantaConfiguration.php
 
 		-
 			message: '#^Cannot call method scalarNode\(\) on Symfony\\Component\\Config\\Definition\\Builder\\NodeParentInterface\|null\.$#'
 			identifier: method.nonObject
 			count: 1
-			path: src/Bundle/DependencyInjection/PagerfantaConfiguration.php
+			path: src/Component/src/Symfony/DependencyInjection/PagerfantaConfiguration.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\PagerfantaExtension\:\:getConfiguration\(\) has parameter \$config with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\PagerfantaExtension\:\:getConfiguration\(\) has parameter \$config with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/PagerfantaExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/PagerfantaExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\SyliusResourceExtension\:\:autoRegisterResources\(\) has parameter \$config with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\SyliusResourceExtension\:\:autoRegisterResources\(\) has parameter \$config with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\SyliusResourceExtension\:\:getAvailableDrivers\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\SyliusResourceExtension\:\:getAvailableDrivers\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\SyliusResourceExtension\:\:getConfiguration\(\) has parameter \$config with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\SyliusResourceExtension\:\:getConfiguration\(\) has parameter \$config with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\SyliusResourceExtension\:\:getResourceFilesToWatch\(\) has parameter \$config with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\SyliusResourceExtension\:\:getResourceFilesToWatch\(\) has parameter \$config with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\SyliusResourceExtension\:\:getResourceFilesToWatch\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\SyliusResourceExtension\:\:getResourceFilesToWatch\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\SyliusResourceExtension\:\:loadPersistence\(\) has parameter \$drivers with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\SyliusResourceExtension\:\:loadPersistence\(\) has parameter \$drivers with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\SyliusResourceExtension\:\:loadResources\(\) has parameter \$loadedResources with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\SyliusResourceExtension\:\:loadResources\(\) has parameter \$loadedResources with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\SyliusResourceExtension\:\:registerMetadataConfiguration\(\) has parameter \$config with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\DependencyInjection\\SyliusResourceExtension\:\:registerMetadataConfiguration\(\) has parameter \$config with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$mapping has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$resources has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 2
-			path: src/Bundle/DependencyInjection/SyliusResourceExtension.php
+			path: src/Component/src/Symfony/DependencyInjection/SyliusResourceExtension.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\ContainerRepositoryFactory\:\:getOrCreateRepository\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\ContainerRepositoryFactory\:\:getOrCreateRepository\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/ContainerRepositoryFactory.php
+			path: src/Component/src/Doctrine/ORM/ContainerRepositoryFactory.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\ContainerRepositoryFactory\:\:getOrCreateRepository\(\) return type with generic class Doctrine\\ORM\\EntityRepository does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\ContainerRepositoryFactory\:\:getOrCreateRepository\(\) return type with generic class Doctrine\\ORM\\EntityRepository does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/ContainerRepositoryFactory.php
+			path: src/Component/src/Doctrine/ORM/ContainerRepositoryFactory.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\ContainerRepositoryFactory\:\:getRepository\(\) return type with generic class Doctrine\\ORM\\EntityRepository does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\ContainerRepositoryFactory\:\:getRepository\(\) return type with generic class Doctrine\\ORM\\EntityRepository does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/ContainerRepositoryFactory.php
+			path: src/Component/src/Doctrine/ORM/ContainerRepositoryFactory.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$repository contains generic class Doctrine\\ORM\\EntityRepository but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/ContainerRepositoryFactory.php
+			path: src/Component/src/Doctrine/ORM/ContainerRepositoryFactory.php
 
 		-
-			message: '#^Property Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\ContainerRepositoryFactory\:\:\$managedRepositories with generic class Doctrine\\ORM\\EntityRepository does not specify its types\: T$#'
+			message: '#^Property Sylius\\Resource\\Doctrine\\ORM\\ContainerRepositoryFactory\:\:\$managedRepositories with generic class Doctrine\\ORM\\EntityRepository does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/ContainerRepositoryFactory.php
+			path: src/Component/src/Doctrine/ORM/ContainerRepositoryFactory.php
 
 		-
 			message: '#^PHPDoc tag @mixin contains generic class Doctrine\\ORM\\EntityRepository but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/CreatePaginatorTrait.php
+			path: src/Component/src/Doctrine/ORM/CreatePaginatorTrait.php
 
 		-
-			message: '#^Class Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\EntityRepository extends generic class Doctrine\\ORM\\EntityRepository but does not specify its types\: T$#'
+			message: '#^Class Sylius\\Resource\\Doctrine\\ORM\\EntityRepository extends generic class Doctrine\\ORM\\EntityRepository but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/EntityRepository.php
+			path: src/Component/src/Doctrine/ORM/EntityRepository.php
 
 		-
-			message: '#^Class Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\EntityRepository implements generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface but does not specify its types\: T$#'
+			message: '#^Class Sylius\\Resource\\Doctrine\\ORM\\EntityRepository implements generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/EntityRepository.php
+			path: src/Component/src/Doctrine/ORM/EntityRepository.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\EntityRepository\:\:applyCriteria\(\) has parameter \$criteria with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EntityRepository\:\:applyCriteria\(\) has parameter \$criteria with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Doctrine/ORM/EntityRepository.php
+			path: src/Component/src/Doctrine/ORM/EntityRepository.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\EntityRepository\:\:applySorting\(\) has parameter \$sorting with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EntityRepository\:\:applySorting\(\) has parameter \$sorting with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Doctrine/ORM/EntityRepository.php
+			path: src/Component/src/Doctrine/ORM/EntityRepository.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\EntityRepository\:\:getArrayPaginator\(\) has parameter \$objects with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EntityRepository\:\:getArrayPaginator\(\) has parameter \$objects with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Doctrine/ORM/EntityRepository.php
+			path: src/Component/src/Doctrine/ORM/EntityRepository.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\EntityRepository\:\:getArrayPaginator\(\) return type with generic interface Pagerfanta\\PagerfantaInterface does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EntityRepository\:\:getArrayPaginator\(\) return type with generic interface Pagerfanta\\PagerfantaInterface does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/EntityRepository.php
+			path: src/Component/src/Doctrine/ORM/EntityRepository.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\EntityRepository\:\:getPaginator\(\) return type with generic interface Pagerfanta\\PagerfantaInterface does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EntityRepository\:\:getPaginator\(\) return type with generic interface Pagerfanta\\PagerfantaInterface does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/EntityRepository.php
+			path: src/Component/src/Doctrine/ORM/EntityRepository.php
 
 		-
 			message: '#^Call to static method Webmozart\\Assert\\Assert\:\:stringNotEmpty\(\) with class\-string will always evaluate to true\.$#'
 			identifier: staticMethod.alreadyNarrowedType
 			count: 1
-			path: src/Bundle/Doctrine/ORM/Form/Builder/DefaultFormBuilder.php
+			path: src/Component/src/Doctrine/ORM/Form/Builder/DefaultFormBuilder.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\Form\\Builder\\DefaultFormBuilder\:\:build\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\Form\\Builder\\DefaultFormBuilder\:\:build\(\) has parameter \$options with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Doctrine/ORM/Form/Builder/DefaultFormBuilder.php
+			path: src/Component/src/Doctrine/ORM/Form/Builder/DefaultFormBuilder.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ORM\\Form\\Builder\\DefaultFormBuilder\:\:doBuild\(\) has parameter \$classMetadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\Form\\Builder\\DefaultFormBuilder\:\:doBuild\(\) has parameter \$classMetadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/Form/Builder/DefaultFormBuilder.php
+			path: src/Component/src/Doctrine/ORM/Form/Builder/DefaultFormBuilder.php
 
 		-
 			message: '#^PHPDoc tag @mixin contains generic class Doctrine\\ORM\\EntityRepository but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ORM/ResourceRepositoryTrait.php
+			path: src/Component/src/Doctrine/ORM/ResourceRepositoryTrait.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Doctrine\\ResourceMappingDriverChain\:\:convertResourceMappedSuperclass\(\) has parameter \$metadata with generic interface Doctrine\\Persistence\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ResourceMappingDriverChain\:\:convertResourceMappedSuperclass\(\) has parameter \$metadata with generic interface Doctrine\\Persistence\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Doctrine/ResourceMappingDriverChain.php
+			path: src/Component/src/Doctrine/ResourceMappingDriverChain.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\EventListener\\AbstractDoctrineListener\:\:isResource\(\) has parameter \$metadata with generic interface Doctrine\\Persistence\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\EventListener\\AbstractDoctrineListener\:\:isResource\(\) has parameter \$metadata with generic interface Doctrine\\Persistence\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/EventListener/AbstractDoctrineListener.php
+			path: src/Component/src/Doctrine/EventListener/AbstractDoctrineListener.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\EventListener\\ORMMappedSuperClassSubscriber\:\:setAssociationMappings\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EventListener\\ORMMappedSuperClassSubscriber\:\:setAssociationMappings\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/EventListener/ORMMappedSuperClassSubscriber.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMMappedSuperClassSubscriber.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\EventListener\\ORMMappedSuperClassSubscriber\:\:unsetAssociationMappings\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EventListener\\ORMMappedSuperClassSubscriber\:\:unsetAssociationMappings\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/EventListener/ORMMappedSuperClassSubscriber.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMMappedSuperClassSubscriber.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\EventListener\\ORMRepositoryClassSubscriber\:\:setCustomRepositoryClass\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EventListener\\ORMRepositoryClassSubscriber\:\:setCustomRepositoryClass\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/EventListener/ORMRepositoryClassSubscriber.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMRepositoryClassSubscriber.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$repository contains generic class Doctrine\\ORM\\EntityRepository but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/EventListener/ORMRepositoryClassSubscriber.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMRepositoryClassSubscriber.php
 
 		-
 			message: '#^PHPDoc tag @var with type class\-string\<Doctrine\\ORM\\EntityRepository\>\|null is not subtype of native type string\.$#'
 			identifier: varTag.nativeType
 			count: 1
-			path: src/Bundle/EventListener/ORMRepositoryClassSubscriber.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMRepositoryClassSubscriber.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\EventListener\\ORMTranslatableListener\:\:hasUniqueConstraint\(\) has parameter \$columns with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EventListener\\ORMTranslatableListener\:\:hasUniqueConstraint\(\) has parameter \$columns with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/EventListener/ORMTranslatableListener.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMTranslatableListener.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\EventListener\\ORMTranslatableListener\:\:hasUniqueConstraint\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EventListener\\ORMTranslatableListener\:\:hasUniqueConstraint\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/EventListener/ORMTranslatableListener.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMTranslatableListener.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\EventListener\\ORMTranslatableListener\:\:mapTranslatable\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EventListener\\ORMTranslatableListener\:\:mapTranslatable\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/EventListener/ORMTranslatableListener.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMTranslatableListener.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\EventListener\\ORMTranslatableListener\:\:mapTranslation\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Doctrine\\ORM\\EventListener\\ORMTranslatableListener\:\:mapTranslation\(\) has parameter \$metadata with generic class Doctrine\\ORM\\Mapping\\ClassMetadata but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/EventListener/ORMTranslatableListener.php
+			path: src/Component/src/Doctrine/ORM/EventListener/ORMTranslatableListener.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\ExpressionLanguage\\ExpressionLanguage\:\:__construct\(\) has parameter \$providers with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\ExpressionLanguage\\ExpressionLanguage\:\:__construct\(\) has parameter \$providers with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/ExpressionLanguage/ExpressionLanguage.php
+			path: src/Component/src/Symfony/ExpressionLanguage/ExpressionLanguage.php
 
 		-
 			message: '#^PHPDoc tag @var with type Psr\\Cache\\CacheItemPoolInterface is not subtype of native type Symfony\\Component\\ExpressionLanguage\\ParserCache\\ParserCacheAdapter\.$#'
 			identifier: varTag.nativeType
 			count: 1
-			path: src/Bundle/ExpressionLanguage/ExpressionLanguage.php
+			path: src/Component/src/Symfony/ExpressionLanguage/ExpressionLanguage.php
 
 		-
-			message: '#^Class Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\CollectionToStringTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
+			message: '#^Class Sylius\\Resource\\Symfony\\Form\\DataTransformer\\CollectionToStringTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/CollectionToStringTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/CollectionToStringTransformer.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\CollectionToStringTransformer\:\:reverseTransform\(\) return type with generic interface Doctrine\\Common\\Collections\\Collection does not specify its types\: TKey, T$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\DataTransformer\\CollectionToStringTransformer\:\:reverseTransform\(\) return type with generic interface Doctrine\\Common\\Collections\\Collection does not specify its types\: TKey, T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/CollectionToStringTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/CollectionToStringTransformer.php
 
 		-
 			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/Bundle/Form/DataTransformer/CollectionToStringTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/CollectionToStringTransformer.php
 
 		-
-			message: '#^Class Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\RecursiveTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
+			message: '#^Class Sylius\\Resource\\Symfony\\Form\\DataTransformer\\RecursiveTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/RecursiveTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/RecursiveTransformer.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\RecursiveTransformer\:\:__construct\(\) has parameter \$decoratedTransformer with generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\DataTransformer\\RecursiveTransformer\:\:__construct\(\) has parameter \$decoratedTransformer with generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/RecursiveTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/RecursiveTransformer.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\RecursiveTransformer\:\:reverseTransform\(\) has parameter \$value with generic interface Doctrine\\Common\\Collections\\Collection but does not specify its types\: TKey, T$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\DataTransformer\\RecursiveTransformer\:\:reverseTransform\(\) has parameter \$value with generic interface Doctrine\\Common\\Collections\\Collection but does not specify its types\: TKey, T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/RecursiveTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/RecursiveTransformer.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\RecursiveTransformer\:\:reverseTransform\(\) return type with generic interface Doctrine\\Common\\Collections\\ReadableCollection does not specify its types\: TKey, T$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\DataTransformer\\RecursiveTransformer\:\:reverseTransform\(\) return type with generic interface Doctrine\\Common\\Collections\\ReadableCollection does not specify its types\: TKey, T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/RecursiveTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/RecursiveTransformer.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\RecursiveTransformer\:\:transform\(\) has parameter \$value with generic interface Doctrine\\Common\\Collections\\Collection but does not specify its types\: TKey, T$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\DataTransformer\\RecursiveTransformer\:\:transform\(\) has parameter \$value with generic interface Doctrine\\Common\\Collections\\Collection but does not specify its types\: TKey, T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/RecursiveTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/RecursiveTransformer.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\RecursiveTransformer\:\:transform\(\) return type with generic interface Doctrine\\Common\\Collections\\ReadableCollection does not specify its types\: TKey, T$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\DataTransformer\\RecursiveTransformer\:\:transform\(\) return type with generic interface Doctrine\\Common\\Collections\\ReadableCollection does not specify its types\: TKey, T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/RecursiveTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/RecursiveTransformer.php
 
 		-
-			message: '#^Property Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\RecursiveTransformer\:\:\$decoratedTransformer with generic interface Symfony\\Component\\Form\\DataTransformerInterface does not specify its types\: TValue, TTransformedValue$#'
+			message: '#^Property Sylius\\Resource\\Symfony\\Form\\DataTransformer\\RecursiveTransformer\:\:\$decoratedTransformer with generic interface Symfony\\Component\\Form\\DataTransformerInterface does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/RecursiveTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/RecursiveTransformer.php
 
 		-
-			message: '#^Class Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\ResourceToIdentifierTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
+			message: '#^Class Sylius\\Resource\\Symfony\\Form\\DataTransformer\\ResourceToIdentifierTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: TValue, TTransformedValue$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/ResourceToIdentifierTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/ResourceToIdentifierTransformer.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\ResourceToIdentifierTransformer\:\:__construct\(\) has parameter \$repository with generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\DataTransformer\\ResourceToIdentifierTransformer\:\:__construct\(\) has parameter \$repository with generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/ResourceToIdentifierTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/ResourceToIdentifierTransformer.php
 
 		-
 			message: '#^Parameter \#4 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/Bundle/Form/DataTransformer/ResourceToIdentifierTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/ResourceToIdentifierTransformer.php
 
 		-
-			message: '#^Property Sylius\\Bundle\\ResourceBundle\\Form\\DataTransformer\\ResourceToIdentifierTransformer\:\:\$repository with generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface does not specify its types\: T$#'
+			message: '#^Property Sylius\\Resource\\Symfony\\Form\\DataTransformer\\ResourceToIdentifierTransformer\:\:\$repository with generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/DataTransformer/ResourceToIdentifierTransformer.php
+			path: src/Component/src/Symfony/Form/DataTransformer/ResourceToIdentifierTransformer.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\EventSubscriber\\AddCodeFormSubscriber\:\:__construct\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\EventSubscriber\\AddCodeFormSubscriber\:\:__construct\(\) has parameter \$options with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Form/EventSubscriber/AddCodeFormSubscriber.php
+			path: src/Component/src/Symfony/Form/EventSubscriber/AddCodeFormSubscriber.php
 
 		-
-			message: '#^Property Sylius\\Bundle\\ResourceBundle\\Form\\EventSubscriber\\AddCodeFormSubscriber\:\:\$options type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sylius\\Resource\\Symfony\\Form\\EventSubscriber\\AddCodeFormSubscriber\:\:\$options type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Form/EventSubscriber/AddCodeFormSubscriber.php
+			path: src/Component/src/Symfony/Form/EventSubscriber/AddCodeFormSubscriber.php
 
 		-
 			message: '#^PHPDoc tag @var for variable \$default has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Form/Extension/HttpFoundation/HttpFoundationRequestHandler.php
+			path: src/Component/src/Symfony/Form/Extension/HttpFoundation/HttpFoundationRequestHandler.php
 
 		-
-			message: '#^Property Sylius\\Bundle\\ResourceBundle\\Form\\Registry\\FormTypeRegistry\:\:\$formTypes type has no value type specified in iterable type array\.$#'
+			message: '#^Property Sylius\\Resource\\Symfony\\Form\\Registry\\FormTypeRegistry\:\:\$formTypes type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Form/Registry/FormTypeRegistry.php
+			path: src/Component/src/Symfony/Form/Registry/FormTypeRegistry.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Form\\Type\\ResourceToIdentifierType\:\:__construct\(\) has parameter \$repository with generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface but does not specify its types\: T$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Form\\Type\\ResourceToIdentifierType\:\:__construct\(\) has parameter \$repository with generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/Type/ResourceToIdentifierType.php
+			path: src/Component/src/Symfony/Form/Type/ResourceToIdentifierType.php
 
 		-
-			message: '#^Property Sylius\\Bundle\\ResourceBundle\\Form\\Type\\ResourceToIdentifierType\:\:\$repository with generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface does not specify its types\: T$#'
+			message: '#^Property Sylius\\Resource\\Symfony\\Form\\Type\\ResourceToIdentifierType\:\:\$repository with generic interface Sylius\\Resource\\Doctrine\\Persistence\\RepositoryInterface does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
-			path: src/Bundle/Form/Type/ResourceToIdentifierType.php
+			path: src/Component/src/Symfony/Form/Type/ResourceToIdentifierType.php
 
 		-
 			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Grid\\Controller\\ResourcesResolver\:\:getResources\(\) has no return type specified\.$#'
@@ -1561,10 +1561,10 @@ parameters:
 			path: src/Bundle/Grid/View/LegacyGridViewFactory.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\ResourceBundleInterface\:\:getSupportedDrivers\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\ResourceBundleInterface\:\:getSupportedDrivers\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/ResourceBundleInterface.php
+			path: src/Component/src/Symfony/ResourceBundleInterface.php
 
 		-
 			message: '#^Cannot call method scalarNode\(\) on Symfony\\Component\\Config\\Definition\\Builder\\NodeParentInterface\|null\.$#'
@@ -1690,19 +1690,19 @@ parameters:
 			message: '#^Call to static method Webmozart\\Assert\\Assert\:\:nullOrString\(\) with string\|null will always evaluate to true\.$#'
 			identifier: staticMethod.alreadyNarrowedType
 			count: 1
-			path: src/Bundle/Storage/CookieStorage.php
+			path: src/Component/src/Storage/CookieStorage.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Storage\\CookieStorage\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Storage\\CookieStorage\:\:all\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Storage/CookieStorage.php
+			path: src/Component/src/Storage/CookieStorage.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Storage\\SessionStorage\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Sylius\\Resource\\Storage\\SessionStorage\:\:all\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Storage/SessionStorage.php
+			path: src/Component/src/Storage/SessionStorage.php
 
 		-
 			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Twig\\Context\\LegacyContextFactory\:\:create\(\) return type has no value type specified in iterable type array\.$#'
@@ -1711,10 +1711,10 @@ parameters:
 			path: src/Bundle/Twig/Context/LegacyContextFactory.php
 
 		-
-			message: '#^Method Sylius\\Bundle\\ResourceBundle\\Validator\\UniqueWithinCollectionConstraintValidator\:\:validate\(\) has parameter \$value with no value type specified in iterable type iterable\.$#'
+			message: '#^Method Sylius\\Resource\\Symfony\\Validator\\UniqueWithinCollectionConstraintValidator\:\:validate\(\) has parameter \$value with no value type specified in iterable type iterable\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Bundle/Validator/UniqueWithinCollectionConstraintValidator.php
+			path: src/Component/src/Symfony/Validator/UniqueWithinCollectionConstraintValidator.php
 
 		-
 			message: '#^Method Sylius\\Resource\\Annotation\\SyliusCrudRoutes\:\:__construct\(\) has parameter \$criteria with no value type specified in iterable type array\.$#'

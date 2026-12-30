@@ -25,16 +25,16 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\GridBundle\SyliusGridBundle;
 use Sylius\Bundle\ResourceBundle\Controller\ResourceController;
-use Sylius\Bundle\ResourceBundle\DependencyInjection\SyliusResourceExtension;
-use Sylius\Bundle\ResourceBundle\Doctrine\ResourceMappingDriverChain;
-use Sylius\Bundle\ResourceBundle\Form\Type\DefaultResourceType;
 use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\BookWithAliasResource;
 use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\BookWithApplicationNameResource;
 use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\DummyResource;
 use Sylius\Bundle\ResourceBundle\Tests\DependencyInjection\Dummy\NoDriverResource;
 use Sylius\Resource\Doctrine\Common\State\PersistProcessor;
 use Sylius\Resource\Doctrine\Common\State\RemoveProcessor;
+use Sylius\Resource\Doctrine\ResourceMappingDriverChain;
 use Sylius\Resource\Factory\Factory;
+use Sylius\Resource\Symfony\DependencyInjection\SyliusResourceExtension;
+use Sylius\Resource\Symfony\Form\Type\DefaultResourceType;
 
 #[CoversClass(SyliusResourceExtension::class)]
 final class SyliusResourceExtensionTest extends AbstractExtensionTestCase
