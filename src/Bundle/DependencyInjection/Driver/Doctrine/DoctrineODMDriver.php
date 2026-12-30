@@ -19,7 +19,6 @@ use Sylius\Resource\Metadata\MetadataInterface;
 use Sylius\Resource\Model\TranslatableInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
-use Symfony\Component\DependencyInjection\Parameter;
 use Symfony\Component\DependencyInjection\Reference;
 
 final class DoctrineODMDriver extends AbstractDoctrineDriver
@@ -50,7 +49,7 @@ final class DoctrineODMDriver extends AbstractDoctrineDriver
 
         $repositoryClass = in_array(TranslatableInterface::class, $modelInterfaces)
             ? TranslatableRepository::class
-            : new Parameter('sylius.mongodb.odm.repository.class')
+            : '%sylius.mongodb_odm.repository.class%'
         ;
 
         if ($metadata->hasClass('repository')) {
