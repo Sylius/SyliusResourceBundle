@@ -21,7 +21,6 @@ use Sylius\Resource\Metadata\MetadataInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
-use Symfony\Component\DependencyInjection\Parameter;
 use Symfony\Component\DependencyInjection\Reference;
 
 final class DoctrinePHPCRDriver extends AbstractDoctrineDriver
@@ -155,7 +154,7 @@ final class DoctrinePHPCRDriver extends AbstractDoctrineDriver
 
     protected function addRepository(ContainerBuilder $container, MetadataInterface $metadata): void
     {
-        $repositoryClass = new Parameter('sylius.phpcr_odm.repository.class');
+        $repositoryClass = '%sylius.phpcr_odm.repository.class%';
 
         if ($metadata->hasClass('repository')) {
             $repositoryClass = $metadata->getClass('repository');
