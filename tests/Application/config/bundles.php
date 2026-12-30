@@ -19,6 +19,7 @@ use JMS\SerializerBundle\JMSSerializerBundle;
 use Sylius\Bundle\GridBundle\SyliusGridBundle;
 use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
+use Symfony\Bundle\MakerBundle\MakerBundle;
 use Symfony\Bundle\SecurityBundle\SecurityBundle;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use winzou\Bundle\StateMachineBundle\winzouStateMachineBundle;
@@ -31,6 +32,7 @@ $bundles = [
     BabDevPagerfantaBundle::class => ['all' => true],
     TwigBundle::class => ['all' => true, 'test_without_twig' => false],
     SyliusGridBundle::class => ['all' => true, 'test_without_twig' => false],
+    MakerBundle::class => ['dev' => true, 'test' => true],
     Zenstruck\Foundry\ZenstruckFoundryBundle::class => ['dev' => true, 'test' => true],
 ];
 

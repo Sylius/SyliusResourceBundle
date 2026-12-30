@@ -302,6 +302,40 @@ final class SyliusResourceExtensionTest extends AbstractExtensionTestCase
     }
 
     #[Test]
+    public function it_registers_the_resource_maker_when_the_maker_bundle_is_enabled(): void
+    {
+        $this->setParameter('kernel.bundles', ['MakerBundle' => MakerBundle::class, 'SyliusGridBundle' => SyliusGridBundle::class, 'SyliusAdminUiBundle' => 'Sylius\\AdminUi\\Symfony\\SyliusAdminUiBundle']);
+
+        $this->load(['default_form' => ['field_guessing' => true]]);
+
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius_resource.maker.resource', 'maker.command');
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_resource.maker.resource', '$adminUiEnabled', true);
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_resource.maker.resource', '$formFieldGuessingEnabled', true);
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_resource.maker.resource', '$defaultGrid', '%sylius_grid.default_grid%');
+        $this->assertContainerBuilderNotHasService('sylius_resource.console.command.stub_make_resource');
+    }
+
+    #[Test]
+    public function it_registers_the_resource_maker_without_the_optional_bundles(): void
+    {
+        $this->setParameter('kernel.bundles', ['MakerBundle' => MakerBundle::class]);
+
+        $this->load();
+
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_resource.maker.resource', '$adminUiEnabled', false);
+        $this->assertArrayNotHasKey('$defaultGrid', $this->container->getDefinition('sylius_resource.maker.resource')->getArguments());
+    }
+
+    #[Test]
+    public function it_registers_a_stub_command_when_the_maker_bundle_is_not_enabled(): void
+    {
+        $this->load();
+
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius_resource.console.command.stub_make_resource', 'console.command');
+        $this->assertContainerBuilderNotHasService('sylius_resource.maker.resource');
+    }
+
+    #[Test]
     #[DataProvider('provideSyliusResourceServiceIds')]
     public function it_aliases_sylius_resource_service_ids_to_the_current_ones(string $newId, string $currentId): void
     {

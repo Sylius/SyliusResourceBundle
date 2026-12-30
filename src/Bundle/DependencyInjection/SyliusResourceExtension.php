@@ -21,6 +21,7 @@ use Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\Doctrine\DoctrinePHP
 use Sylius\Bundle\ResourceBundle\DependencyInjection\Driver\DriverProvider;
 use Sylius\Bundle\ResourceBundle\Form\Type\DefaultResourceType;
 use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+use Sylius\Component\Grid\DefaultGrid\DefaultGridProvider;
 use Sylius\Component\Resource\Factory\FactoryInterface as LegacyFactoryInterface;
 use Sylius\Resource\Factory\Factory;
 use Sylius\Resource\Factory\FactoryInterface;
@@ -76,6 +77,8 @@ final class SyliusResourceExtension extends Extension implements PrependExtensio
 
         $container->setParameter('sylius.resource.mapping', $config['mapping']);
         $container->setParameter('sylius.resource.settings', $config['settings']);
+
+        $this->registerResourceMaker($bundles, $config['default_form']['field_guessing'], $loader, $container);
 
         $routingPathBcLayer = $config['routing_path_bc_layer'] ?? null;
 
@@ -169,6 +172,29 @@ final class SyliusResourceExtension extends Extension implements PrependExtensio
         $container->addObjectResource(DoctrineORMDriver::class);
         $container->addObjectResource(DoctrineODMDriver::class);
         $container->addObjectResource(DoctrinePHPCRDriver::class);
+    }
+
+    /**
+     * @param array<string, string> $bundles
+     */
+    private function registerResourceMaker(array $bundles, bool $formFieldGuessingEnabled, PhpFileLoader $loader, ContainerBuilder $container): void
+    {
+        if (!array_key_exists('MakerBundle', $bundles)) {
+            $loader->load('services/integrations/maker_stub.php');
+
+            return;
+        }
+
+        $loader->load('services/integrations/maker.php');
+
+        $maker = $container->getDefinition('sylius_resource.maker.resource')
+            ->setArgument('$adminUiEnabled', array_key_exists('SyliusAdminUiBundle', $bundles))
+            ->setArgument('$formFieldGuessingEnabled', $formFieldGuessingEnabled)
+        ;
+
+        if (array_key_exists('SyliusGridBundle', $bundles) && class_exists(DefaultGridProvider::class)) {
+            $maker->setArgument('$defaultGrid', '%sylius_grid.default_grid%');
+        }
     }
 
     /**
